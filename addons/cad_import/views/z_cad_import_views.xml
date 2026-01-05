@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>    <record id="view_z_cad_import_search" model="ir.ui.view">
+        <field name="name">z.cad.import.search</field>
+        <field name="model">z_cad_import_processing</field>
+        <field name="arch" type="xml">
+            <search>
+                <!-- Main search fields -->
+                <field name="z_description" string="Beschreibung" filter_domain="[('z_description','ilike',self)]"/>
+                <field name="z_drawing_number" string="Bauteilnummer" filter_domain="[('z_drawing_number','ilike',self)]"/>
+                <field name="z_object" string="Objekt" filter_domain="[('z_object','ilike',self)]"/>
+                <field name="z_odoo_default_code" string="Odoo-Artikelnummer" filter_domain="[('z_odoo_default_code','ilike',self)]"/>
+                <field name="z_categorie_code" string="Kategorie Code" filter_domain="[('z_categorie_code','ilike',self)]"/>
+                <field name="z_product_id" string="Produkt"/>
+                <field name="z_supplier_id" string="Lieferant"/>
+                <field name="z_mrp_bom_id" string="Stückliste"/>
+                <field name="z_mrp_bom_line_id" string="Stücklistenposition"/>
+                  <!-- Filters -->
+                <separator/>
+                <filter string="Ohne Produkt" name="no_product" domain="[('z_product_id','=',False)]"/>
+                <filter string="Mit Produkt" name="has_product" domain="[('z_product_id','!=',False)]"/>                
+                <filter string="Ohne Zielprodukt" name="no_target_product" domain="[('z_bom_target_product_id','=',False)]"/>
+                <filter string="Mit Warnung" name="has_warning" domain="[('z_warning','!=',False)]"/>
+                <filter string="Mit Anhängen" name="has_attachments" domain="[('z_attachment_ids','!=',False)]"/>
+                
+                <separator/>
+                <filter string="Meine Einträge" name="my_entries" domain="[('z_create_uid','=',uid)]"/>
+                <filter string="Archivierte Einträge" name="archived_entries" domain="[('z_active','=',False)]"/>
+                  <separator/>
+                <filter string="Erstellt heute" name="created_today" 
+                        domain="[('create_date','&gt;=', context_today())]"/>
+                <filter string="Erstellt diese Woche" name="created_this_week" 
+                        domain="[('create_date','&gt;=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d'))]"/>
+                
+                <!-- Group By -->
+                <separator/>
+                <group expand="0" string="Gruppierung">
+                    <filter string="Kategorie" name="group_category" context="{'group_by':'z_product_category_id'}"/>
+                    <filter string="Lieferant" name="group_supplier" context="{'group_by':'z_supplier_id'}"/>
+                    <filter string="Produkt" name="group_product" context="{'group_by':'z_product_id'}"/>
+                    <filter string="Stückliste" name="group_bom" context="{'group_by':'z_mrp_bom_id'}"/>
+                    <filter string="Stücklistenposition" name="group_bom_line" context="{'group_by':'z_mrp_bom_line_id'}"/>
+                    <filter string="Erstellt von" name="group_created_by" context="{'group_by':'create_uid'}"/>
+                    <filter string="Erstelldatum" name="group_create_date" context="{'group_by':'create_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>    <record id="view_z_cad_import_tree" model="ir.ui.view">
+        <field name="name">z.cad.import.tree</field>
+        <field name="model">z_cad_import_processing</field>
+        <field name="arch" type="xml">
+            <tree decoration-warning="not z_product_id" editable="bottom" multi_edit="1">
+                        <field name="create_date" optional="show"/>
+                        <field name="create_uid" optional="show"/>
+                        <field name="z_description"/>
+                        <field name="z_drawing_number"/>
+                        <field name="z_quantity"/>
+                        <field name="z_object"/>
+                        <field name="z_odoo_default_code"/>
+                        <field name="z_categorie_code" optional="hide"/>
+                        <field name="z_product_id"/>
+                        <field name="z_product_category_id"/>
+                        <field name="z_supplier_id"/>
+                        <field name="z_attachment_ids" widget="many2many_binary"/>
+                        <field name="z_send_attachments" optional="show"/>
+                        <field name="z_bom_target_product_id"/>
+                        <field name="z_warning" readonly="1"/>
+                        <field name="z_mrp_bom_id" optional="hide"/>
+                        <field name="z_mrp_bom_line_id" optional="hide" domain="[('bom_id', '=', z_mrp_bom_id)]"/>
+                        <field name="z_mrp_bom_line_quantity" optional="hide"/>
+                        <field name="z_com_tag" optional="hide"/>
+                        <field name="z_mrp_bom_line_com_tag" optional="hide"/>
+            </tree>
+        </field>
+    </record>    <record id="view_z_cad_import_form" model="ir.ui.view">
+        <field name="name">z.cad.import.form</field>
+        <field name="model">z_cad_import_processing</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="z_description"/>
+                        <field name="z_drawing_number"/>
+                        <field name="z_quantity"/>
+                        <field name="z_object"/>
+                        <field name="z_odoo_default_code"/>
+                        <field name="z_categorie_code" optional="hide"/>
+                        <field name="z_product_id"/>
+                        <field name="z_product_category_id"/>
+                        <field name="z_supplier_id"/>
+                        <field name="z_attachment_ids" widget="many2many_binary"/>
+                        <field name="z_send_attachments" optional="show"/>
+                        <field name="z_bom_target_product_id" readonly="1"/>
+                        <field name="z_warning" readonly="1"/>
+                        <field name="z_mrp_bom_id"/>
+                        <field name="z_mrp_bom_line_id" domain="[('bom_id', '=', z_mrp_bom_id)]"/>
+                        <field name="z_mrp_bom_line_quantity"/>
+                        <field name="z_com_tag"/>
+                        <field name="z_mrp_bom_line_com_tag"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>    <!-- Views for z_cad_import_inventor model -->    <record id="view_z_cad_import_inventor_tree" model="ir.ui.view">
+        <field name="name">z.cad.import.inventor.tree</field>
+        <field name="model">z_cad_import_inventor</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="z_description"/>
+                <field name="z_drawing_number"/>
+                <field name="z_quantity"/>
+                <field name="z_object"/>
+                <field name="z_odoo_default_code"/>
+                <field name="z_com_tag"/>
+            </tree>
+        </field>
+    </record>    <record id="view_z_cad_import_inventor_form" model="ir.ui.view">
+        <field name="name">z.cad.import.inventor.form</field>
+        <field name="model">z_cad_import_inventor</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="z_description"/>
+                        <field name="z_drawing_number"/>
+                        <field name="z_quantity"/>
+                        <field name="z_object"/>
+                        <field name="z_odoo_default_code"/>
+                        <field name="z_com_tag"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

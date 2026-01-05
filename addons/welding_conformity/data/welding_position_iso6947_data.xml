@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <record id="welding_position_iso6947_pa" model="z_welding.position.iso6947">
+            <field name="z_abbreviation">PA</field>
+            <field name="name">Wannenlage</field>
+        </record>
+        
+        <record id="welding_position_iso6947_pb" model="z_welding.position.iso6947">
+            <field name="z_abbreviation">PB</field>
+            <field name="name">Horizontal-Quer</field>
+        </record>
+        
+        <record id="welding_position_iso6947_pc" model="z_welding.position.iso6947">
+            <field name="z_abbreviation">PC</field>
+            <field name="name">Horizontal</field>
+        </record>
+        
+        <record id="welding_position_iso6947_pd" model="z_welding.position.iso6947">
+            <field name="z_abbreviation">PD</field>
+            <field name="name">Horizontal-Überkopf</field>
+        </record>
+        
+        <record id="welding_position_iso6947_pe" model="z_welding.position.iso6947">
+            <field name="z_abbreviation">PE</field>
+            <field name="name">Überkopf</field>
+        </record>
+        
+        <record id="welding_position_iso6947_pf" model="z_welding.position.iso6947">
+            <field name="z_abbreviation">PF</field>
+            <field name="name">Steignaht</field>
+        </record>
+        
+        <record id="welding_position_iso6947_pg" model="z_welding.position.iso6947">
+            <field name="z_abbreviation">PG</field>
+            <field name="name">Fallnaht</field>
+        </record>
+        
+        <record id="welding_position_iso6947_ph" model="z_welding.position.iso6947">
+            <field name="z_abbreviation">PH</field>
+            <field name="name">Rohr, waagerecht fest</field>
+        </record>
+        
+        <record id="welding_position_iso6947_pj" model="z_welding.position.iso6947">
+            <field name="z_abbreviation">PJ</field>
+            <field name="name">Rohr, 45° fest</field>
+        </record>
+        
+    </data>
+</odoo>

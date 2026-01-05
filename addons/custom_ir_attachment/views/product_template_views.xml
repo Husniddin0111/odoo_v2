@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Product Template Form -->
+    <record id="view_product_template_form_inherit_attachments" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.attachments</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Attachments">
+                    <field name="attachment_ids" context="{'default_x_product_template': active_id}">
+                        <tree >
+                            <!-- PDF Preview -->
+
+                            <field name="name"/>
+                            <field name="x_valid_until" string="Valid Until"/>
+                            <field name="x_doc_type" string="Type"/>
+                            <!-- Links -->
+<!--                            <field name="x_product_template" readonly="1"/>-->
+<!--                            <field name="x_product"/>-->
+                            <!-- Restrict variants to current template -->
+                            <field name="variant_ids" string="Variants" widget="many2many_tags"
+                                   domain="[('product_tmpl_id', '=', parent.id)]"/>
+                            <field name="datas" string="Attachments" filename="name" widget="pdf_viewer" optional="hide"/>
+<!--                            <button name="action_preview_attachment"-->
+<!--                                string="Preview"-->
+<!--                                type="object"-->
+<!--                                />-->
+                        </tree>
+                        <form>
+                            <group>
+                                <field name="datas" string="Attachments" filename="name" widget="pdf_viewer"/>
+                                <field name="name"/>
+<!--                                <field name="x_product_template" readonly="1"/>-->
+<!--                                <field name="x_product"/>-->
+                                <field name="x_valid_until" string="Valid Until"/>
+                                <field name="x_doc_type" string="Type"/>
+                                <field name="variant_ids" string="Variants" widget="many2many_tags"
+                                       domain="[('product_tmpl_id', '=', parent.id)]"/>
+
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <!-- Product Variant (Product) Form -->
+    <record id="view_product_product_form_inherit_attachments" model="ir.ui.view">
+        <field name="name">product.product.form.inherit.attachments</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Attachments">
+                    <field name="variant_attachment_ids"  domain="[('x_product_template', '=', product_tmpl_id)]"
+                        context="{'default_variant_ids': [(4, active_id)]}"
+                        >
+                        <tree>
+                            <field name="name"/>
+                            <field name="x_valid_until" string="Valid Until"/>
+                            <field name="x_doc_type" string="Type"/>
+                            <field name="variant_ids" string="Variants"
+                                domain="[('product_tmpl_id', '=', parent.id)]"
+                                widget="many2many_tags"
+                                optional="hide"/>
+                            <field name="datas" string="Attachments" filename="name" widget="pdf_viewer" optional="hide"/>
+                        </tree>
+                        <form string="Attachment" target="new">
+                            <group>
+                                <field name="datas" string="Attachments" filename="name" widget="pdf_viewer"/>
+                                <field name="name"/>
+                                <field name="x_valid_until" string="Valid Until"/>
+                                <field name="x_doc_type" string="Type"/>
+                                <field name="variant_ids" string="Variants"
+                                    domain="[('product_tmpl_id', '=', parent.product_tmpl_id)]"
+                                    widget="many2many_tags"/>
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <record id="view_attachment_pdf_preview" model="ir.ui.view">
+        <field name="name">ir.attachment.pdf.preview.form</field>
+        <field name="model">ir.attachment</field>
+        <field name="arch" type="xml">
+            <form string="Preview" create="false" edit="true">
+                <sheet>
+                        <field name="datas" nolabel="1" filename="name" widget="pdf_viewer"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_new_form_attachments" model="ir.ui.view">
+        <field name="name">ir.attachment.form.inherit</field>
+        <field name="model">ir.attachment</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Add Attachment">
+                <group>
+                    <field name="datas" string="Attachments" filename="name" widget="pdf_viewer"/>
+                    <field name="name"/>
+                    <field name="x_valid_until" string="Valid Until" />
+                    <field name="x_doc_type" string="Type"/>
+                    <field name="variant_ids" string="Variants" widget="many2many_tags"
+                       no_create="True"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    </odoo>

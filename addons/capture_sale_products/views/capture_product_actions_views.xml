@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Action: only shows captures linked to current task -->
+  <record id="action_capture_products_by_task" model="ir.actions.act_window">
+    <field name="name">Produk­terfassungen (nach Aufgabe)</field>
+    <field name="res_model">capture.product</field>
+    <field name="view_mode">tree,form</field>
+    <field name="domain">[]</field>
+  </record>
+  
+  <!-- Menu: general overview (submenu of root) -->
+  <menuitem id="menu_capture_products_overview"
+    name="Alle Produkterfassungen"
+    parent="menu_capture_sale_products_root"
+    action="action_capture_products_by_task"
+    sequence="10"/>
+
+</odoo>

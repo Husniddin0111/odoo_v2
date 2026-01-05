@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Welding Procedure Qualification Views -->
+        <record id="welding_procedure_qualification_tree_view" model="ir.ui.view">
+            <field name="name">welding.procedure.qualification.tree</field>
+            <field name="model">z_welding.procedure.qualification</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="z_welding_procedure_id"/>
+                    <field name="z_welding_product_form_id"/>
+                    <field name="z_gruppe_zusatzwerkstoff"/>
+                    <field name="z_welding_material_filler_id"/>
+                    <field name="z_base_material_id"/>
+                    <field name="z_welding_joint_type_id"/>
+                    <field name="z_sheet_thickness_from"/>
+                    <field name="z_sheet_thickness_to"/>
+                    <field name="z_pipe"/>
+                    <field name="z_pipe_diameter_from"/>
+                    <field name="z_pipe_diameter_to"/>
+                    <field name="z_welding_position_iso6947_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="welding_procedure_qualification_form_view" model="ir.ui.view">
+            <field name="name">welding.procedure.qualification.form</field>
+            <field name="model">z_welding.procedure.qualification</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Bezeichnung VP"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Verfahren und Material">
+                                <field name="z_welding_procedure_id"/>
+                                <field name="z_welding_product_form_id"/>
+                                <field name="z_gruppe_zusatzwerkstoff"/>
+                                <field name="z_welding_material_filler_id"/>
+                                <field name="z_base_material_id"/>
+                                <field name="z_welding_joint_type_id"/>
+                            </group>
+                            <group string="Abmessungen und Position">
+                                <field name="z_sheet_thickness_from"/>
+                                <field name="z_sheet_thickness_to"/>
+                                <field name="z_pipe"/>
+                                <field name="z_pipe_diameter_from" invisible="z_pipe != 'yes'"/>
+                                <field name="z_pipe_diameter_to" invisible="z_pipe != 'yes'"/>
+                                <field name="z_welding_position_iso6947_id"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="welding_procedure_qualification_search_view" model="ir.ui.view">
+            <field name="name">welding.procedure.qualification.search</field>
+            <field name="model">z_welding.procedure.qualification</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="z_welding_procedure_id"/>
+                    <field name="z_welding_product_form_id"/>
+                    <field name="z_gruppe_zusatzwerkstoff"/>
+                    <field name="z_welding_material_filler_id"/>
+                    <field name="z_base_material_id"/>
+                    <field name="z_welding_joint_type_id"/>
+                    <field name="z_sheet_thickness_from"/>
+                    <field name="z_sheet_thickness_to"/>
+                    <field name="z_pipe"/>
+                    <field name="z_pipe_diameter_from"/>
+                    <field name="z_pipe_diameter_to"/>
+                    <field name="z_welding_position_iso6947_id"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Schweissverfahren" name="group_procedure" context="{'group_by': 'z_welding_procedure_id'}"/>
+                        <filter string="Produktform" name="group_product_form" context="{'group_by': 'z_welding_product_form_id'}"/>
+                        <filter string="Grundwerkstoff" name="group_base_material" context="{'group_by': 'z_base_material_id'}"/>
+                        <filter string="Zusatzwerkstoff" name="group_filler_material" context="{'group_by': 'z_welding_material_filler_id'}"/>
+                        <filter string="Nahtart" name="group_joint_type" context="{'group_by': 'z_welding_joint_type_id'}"/>
+                        <filter string="Rohr" name="group_pipe" context="{'group_by': 'z_pipe'}"/>
+                        <filter string="Schweissposition" name="group_position" context="{'group_by': 'z_welding_position_iso6947_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="welding_procedure_qualification_action" model="ir.actions.act_window">
+            <field name="name">Verfahrensprüfung (VP)</field>
+            <field name="res_model">z_welding.procedure.qualification</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="welding_procedure_qualification_search_view"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Erstellen Sie eine neue Verfahrensprüfung (VP)
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Treatment Security Group -->
+        <record id="group_treatment_user" model="res.groups">
+            <field name="name">Treatment User</field>
+            <field name="category_id" ref="base.module_category_manufacturing"/>
+            <field name="comment">Benutzer mit Zugriff auf die APP Bearbeitungsschritte</field>
+        </record>
+    </data>
+</odoo>

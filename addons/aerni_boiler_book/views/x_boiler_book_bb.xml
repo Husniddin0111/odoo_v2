@@ -1,0 +1,324 @@
+<odoo>
+<data>
+    <!--=================Server Action for Dokumente öffnen ======================= -->
+    <record id="ir_act_server_2525_2bc44fcc" model="ir.actions.server">
+        <field name="name">Dokumente öffnen</field>
+        <field name="model_id"
+               ref="model_x_boiler_book_bb"/>
+        <field name="state">code</field>
+        <field name="code">
+            <![CDATA[
+log("KPXYZ1")
+
+action = {
+    'view_mode': 'kanban',
+    'view_type': 'form',
+    'views': [[5313, "kanban"], [5314, "form"], [7060, "tree"]],
+    'name': "Kesselbuch Dokumente",
+    'res_model': 'x_bb_document',
+    'type': 'ir.actions.act_window',
+    'res_id': None,
+    'domain': [("x_boiler_book_bb", "in", [record.id])],
+    'context': {
+        'default_x_boiler_book_bb': record.id,
+        'default_x_active': True,
+        },
+}
+]]>
+        </field>
+    </record>
+
+    <!--=================Tree View for x_boiler_book_bb model / kesselbuch ======================= -->
+    <record id="default_tree_view_fo_d94f9b93-f7ba-492c-98c5-e41d009ccfc1" model="ir.ui.view">
+        <field name="name">Default tree view for ir.model(1398,)</field>
+        <field name="model">x_boiler_book_bb</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <tree string="Kesselbuch">
+                <field name="x_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!--=================Form view for x_boiler_book_bb model / kesselbuch ======================= -->
+    <record id="default_form_view_fo_5bac34b9-7eda-4d21-91e3-762ccbcc2ee6" model="ir.ui.view">
+        <field name="name">x_boiler_book_bb.form</field>
+        <field name="model">x_boiler_book_bb</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet string="Kesselbuch">
+                    <group>
+                        <group string="Kesselart  Nummer">
+                            <field name="x_boiler_type"/>
+                            <field name="x_heat_exchanger"/>
+                            <field name="x_boiler_model"/>
+                            <field name="x_installation_type"/>
+                            <field name="x_manufacturing_year"/>
+                            <field name="x_manufacturing_number"/>
+                        </group>
+                        <group string="Kundeninfo">
+                            <field name="x_name"/>
+                            <field name="x_customer" can_create="true" can_write="true"/>
+                            <field name="x_sale_orders" widget="tags"/>
+                        </group>
+
+                    </group>
+                    <group>
+                        <group string="Ausführung">
+                            <field name="x_steam_pressure_control"/>
+                            <field name="x_combustion_system"/>
+                            <field name="x_has_auto_start"/>
+                            <field name="x_72_hour_operation"/>
+                            <field name="x_control_panel"/>
+                            <field name="x_water_softening_system"/>
+                            <field name="x_dosing_pump"/>
+                            <field name="x_testkit_polyamin"/>
+                        </group>
+                        <group string="Einstufung">
+                            <field name="x_category_pressure_equipment"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Leistungsdaten">
+                            <field name="x_max_steam_production_full_load"/>
+                            <field name="x_max_steam_production_partial_load"/>
+                            <field name="x_max_operating_pressure"/>
+                            <field name="x_test_overpressure"/>
+                            <field name="x_nominal_heat_output"/>
+                            <field name="x_capacity"/>
+                            <field name="x_company" invisible="1"/>
+                        </group>
+                        <group string="Abnahme">
+                            <field name="x_certification"/>
+                            <field name="x_boiler_monitoring_type"/>
+                            <field name="x_monitoring_interval"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!--================Kanban View for x_boiler_book_bb Model / kesselbuch ===================== -->
+    <record id="ir_ui_view_5310_2d48b643" model="ir.ui.view">
+        <field name="name">x_boiler_book_bb.kanban</field>
+        <field name="model">x_boiler_book_bb</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <kanban string="Kesselbuch">
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                            <button name="%(aerni_boiler_book.ir_act_server_2525_2bc44fcc)d"
+                                    type="action"
+                                    class="text-left"
+                                    style="background: white; border: none; width: 100%; height: 100%">
+                                <div class="o_kanban_card_content"
+                                     style="display: flex; gap: 10px;">
+                                    <field name="x_name" invisible="x_name == False"/>
+                                    <field name="x_customer" invisible="x_customer == False"/>
+                                </div>
+                            </button>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!--=================Inherit Form View ======================= -->
+    <record id="odoo_studio_x_boiler_937a2286-7f84-447f-9f65-875d789aef9b" model="ir.ui.view">
+        <field name="name">Odoo Studio: x_boiler_book_bb.form customization</field>
+        <field name="model">x_boiler_book_bb</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="default_form_view_fo_5bac34b9-7eda-4d21-91e3-762ccbcc2ee6"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='x_steam_pressure_control']" position="before">
+                <field name="x_active" invisible="True"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--=================Inherit Form View for Chatter ======================= -->
+    <record id="odoo_studio_default__82f0416e-32a1-45da-a0e9-0fe2ee0db867" model="ir.ui.view">
+        <field name="name">Odoo Studio: Default form view for ir.model(1398,) customization</field>
+        <field name="model">x_boiler_book_bb</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="default_form_view_fo_5bac34b9-7eda-4d21-91e3-762ccbcc2ee6"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form[1]/sheet[1]" position="after">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!--=================Inherit Tree View ======================= -->
+    <record id="odoo_studio_default__6df9cd62-1e7d-4594-85bd-070dcd29f19f" model="ir.ui.view">
+        <field name="name">Odoo Studio: Default tree view for ir.model(1398,) customization</field>
+        <field name="model">x_boiler_book_bb</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="default_tree_view_fo_d94f9b93-f7ba-492c-98c5-e41d009ccfc1"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='x_name']" position="before">
+                <field name="x_has_auto_start" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ===================== windows action for x_boiler_book_bb model / kesselbuch===================== -->
+    <record id="kesselbuch_c257c2b1-578c-489b-802a-48bc8366145b" model="ir.actions.act_window">
+        <field name="name">Kesselbuch</field>
+        <field name="res_model">x_boiler_book_bb</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Dies ist Ihre neue Aktion.
+            </p>
+            <p>
+                Standardmäßig enthält sie eine Listen- und eine Formularansicht und möglicherweise
+                andere Ansichtstypen, je nachdem, welche Optionen Sie für Ihr Modell gewählt haben.
+            </p>
+            <p>
+                Sie können mit der Anpassung dieser Bildschirme beginnen, indem Sie auf das
+                Studio-Symbol
+                oben rechts klicken (können Sie auch diese Hilfemeldung dort anpassen).
+            </p>
+        </field>
+        <field name="target">current</field>
+    </record>
+
+    <record id="kesselbuch_15c683c8-b09b-4b44-979e-54e776341ea6" model="ir.actions.act_window">
+        <field name="name">Kesselbuch</field>
+        <field name="res_model">x_boiler_book_bb</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Dies ist Ihre neue Aktion.
+            </p>
+            <p>
+                Standardmäßig enthält sie eine Listen- und eine Formularansicht und möglicherweise
+                andere Ansichtstypen, je nachdem, welche Optionen Sie für Ihr Modell gewählt haben.
+            </p>
+            <p>
+                Sie können mit der Anpassung dieser Bildschirme beginnen, indem Sie auf das
+                Studio-Symbol
+                oben rechts klicken (können Sie auch diese Hilfemeldung dort anpassen).
+            </p>
+        </field>
+        <field name="target">current</field>
+    </record>
+
+
+    <record id="kesselbuch_846e2403-5932-46a2-bc42-c0b67ecc7941" model="ir.actions.act_window">
+        <field name="name">Kesselbuch</field>
+        <field name="res_model">x_boiler_book_bb</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Dies ist Ihre neue Aktion.
+            </p>
+            <p>
+                Standardmäßig enthält sie eine Listen- und eine Formularansicht und möglicherweise
+                andere Ansichtstypen, je nachdem, welche Optionen Sie für Ihr Modell gewählt haben.
+            </p>
+            <p>
+                Sie können mit der Anpassung dieser Bildschirme beginnen, indem Sie auf das
+                Studio-Symbol
+                oben rechts klicken (können Sie auch diese Hilfemeldung dort anpassen).
+            </p>
+        </field>
+        <field name="target">current</field>
+    </record>
+
+
+    <record id="kesselbuch_5f7494a1-291b-4fb7-a9b3-be3515f69cdc" model="ir.actions.act_window">
+        <field name="name">Kesselbuch</field>
+        <field name="res_model">x_boiler_book_bb</field>
+        <field name="view_mode">kanban,form,tree</field>
+        <field name="target">current</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Dies ist Ihre neue Aktion.
+            </p>
+            <p>
+                Standardmäßig enthält sie eine Kanban-Ansicht und möglicherweise
+                andere Ansichtstypen, je nachdem, welche Optionen Sie für Ihr Modell gewählt haben.
+            </p>
+            <p>
+                Sie können mit der Anpassung dieser Bildschirme beginnen, indem Sie auf das
+                Studio-Symbol
+                oben rechts klicken (können Sie auch diese Hilfemeldung dort anpassen).
+            </p>
+        </field>
+    </record>
+    <record id="kesselbuch_d157762d-adeb-44c0-bbcb-18067e5e3843" model="ir.actions.act_window">
+        <field name="name">Kesselbuch</field>
+        <field name="res_model">x_boiler_book_bb</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Dies ist Ihre neue Aktion.
+            </p>
+            <p>
+                Standardmäßig enthält sie eine Listen- und eine Formularansicht und möglicherweise
+                andere Ansichtstypen, je nachdem, welche Optionen Sie für Ihr Modell gewählt haben.
+            </p>
+            <p>
+                Sie können mit der Anpassung dieser Bildschirme beginnen, indem Sie auf das
+                Studio-Symbol
+                oben rechts klicken (können Sie auch diese Hilfemeldung dort anpassen).
+            </p>
+        </field>
+        <field name="target">current</field>
+    </record>
+
+    <record id="kesselbuch_8a4c8694-901b-41ee-b93b-a7428d7a37b3" model="ir.actions.act_window">
+        <field name="name">Kesselbuch</field>
+        <field name="res_model">x_boiler_book_bb</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Dies ist Ihre neue Aktion.
+            </p>
+            <p>
+                Standardmäßig enthält sie eine Listen- und eine Formularansicht und möglicherweise
+                andere Ansichtstypen, je nachdem, welche Optionen Sie für Ihr Modell gewählt haben.
+            </p>
+            <p>
+                Sie können mit der Anpassung dieser Bildschirme beginnen, indem Sie auf das
+                Studio-Symbol
+                oben rechts klicken (können Sie auch diese Hilfemeldung dort anpassen).
+            </p>
+        </field>
+        <field name="target">current</field>
+    </record>
+    <record id="kesselbuch_f8aff1cf-d167-4d1b-a7e8-6d7d0e866e55" model="ir.actions.act_window">
+        <field name="name">Kesselbuch</field>
+        <field name="res_model">x_boiler_book_bb</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Dies ist Ihre neue Aktion.
+            </p>
+            <p>
+                Standardmäßig enthält sie eine Listen- und eine Formularansicht und möglicherweise
+                andere Ansichtstypen, je nachdem, welche Optionen Sie für Ihr Modell gewählt haben.
+            </p>
+            <p>
+                Sie können mit der Anpassung dieser Bildschirme beginnen, indem Sie auf das
+                Studio-Symbol
+                oben rechts klicken (können Sie auch diese Hilfemeldung dort anpassen).
+            </p>
+        </field>
+        <field name="target">current</field>
+    </record>
+
+
+</data>
+        </odoo>

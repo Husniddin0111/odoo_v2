@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_fertigungsauftrag_c" name="Fertigungsauftrag C">
+        <t t-name="mrp.report_mrporder">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page" style="line-height: 1.5;margin-left: -7px;width: 100%;">
+                          <table class="table table-borderless">
+                            <tr>
+                              <td style="width:1000px;"><h2 style="font-size:2.4rem;margin-bottom: 0.5rem;font-weight: 500;line-height: 1.2;"><t t-esc="'Fertigungsauftrag CNC-Technik ' + str(o.name)"/></h2></td>
+                              <td style="align:right;width:430px;"><t t-set="linkqr" t-value="str('/web/image/52734')"/>
+                              <img t-att-src="linkqr" width="60" height="60"/></td>
+                            </tr>
+                            <tr t-if="o.x_mrp_production_child">
+                              <td>
+                                <h3 style="color: #ff0000;font-size: 2rem;margin-top: -14px;">Komponenten VON : 
+                                <t t-foreach="o.x_mrp_production_child" t-as="mrp_production_child">
+                                  <t t-out="mrp_production_child.name"/><span>, </span>
+                                </t>
+                                </h3>
+                              </td>
+                            </tr>
+                            <tr t-if="o.x_mrp_production_parent">
+                              <td>
+                                <h3 style="color: #ff0000;font-size:2.50rem;">Komponenten NACH : 
+                                <t t-foreach="o.x_mrp_production_parent" t-as="x_mrp_production_parent">
+                                  <t t-out="x_mrp_production_parent.name"/><span>, </span>
+                                </t>
+                                </h3>
+                              </td>
+                            </tr>
+                          </table>
+                        
+                        
+                        <br/>
+                        <div class="g-0" style="margin-left: 9px;line-height: 1.5;font-size: 1.2rem;font-weight: 400;margin-top: -21px;">
+                            <div class="row">
+                              
+                              <div class="col-6">
+                                  <div class="row" t-if="o.x_studio_verkaufsauftrag.partner_id.parent_id.name or o.x_studio_verkaufsauftrag.partner_id.name">
+                                    <div class="col-3">
+                                     <strong>Kunde</strong>
+                                    </div>
+                                    <div class="col-7">
+                                      <p class="m-0" t-if="o.x_studio_verkaufsauftrag.partner_id.parent_id.name" t-field="o.x_studio_verkaufsauftrag.partner_id.parent_id.name"/>
+                                      <p class="m-0" t-if="o.x_studio_verkaufsauftrag.partner_id.name" t-field="o.x_studio_verkaufsauftrag.partner_id.name"/>
+                                    </div>
+                                  </div>
+                                  <div class="row" t-if="o.name">
+                                    <div class="col-3">
+                                      <strong>Referenz</strong>
+                                    </div>
+                                    <div class="col-7">
+                                      <t t-if="o.x_studio_verkaufsauftrag.x_studio_betreffend" t-esc="o.x_studio_verkaufsauftrag.x_studio_betreffend"/>
+                                      <t t-if="o.x_studio_verkaufsauftrag.x_studio_betreffend and o.x_studio_verkaufsauftrag.client_order_ref"> <br/> </t>
+                                      <t t-if="o.x_studio_verkaufsauftrag.client_order_ref" t-esc="o.x_studio_verkaufsauftrag.client_order_ref"/>
+                                    </div>
+                                  </div>
+                                  <div class="row" t-if="o.product_id.x_studio_ihre_artikelnummer">
+                                    <div class="col-3">
+                                      <strong>Artikelnr.</strong>
+                                    </div>
+                                    <div class="col-7" t-if="o.product_id.x_studio_ihre_artikelnummer">
+                                      <p class="m-0" t-field="o.product_id.x_studio_ihre_artikelnummer"/>
+                                    </div>
+                                  </div>
+                                  
+                                  <div t-if="o.x_studio_bemerkungen">
+                                    <br/>
+                                    <div class="row">
+                                      <div class="col-3">
+                                        <strong>Bemerk.</strong>
+                                      </div>
+                                      <div class="col-9" style="font-size:14px">
+                                        <div class="m-0" t-field="o.x_studio_bemerkungen"/>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  
+                                  <div t-if="o.product_id.description">
+                                    <br/>
+                                    <div class="row">
+                                      <div class="col-3">
+                                        <strong>Int. Notiz</strong>
+                                      </div>
+                                      <div class="col-9" style="font-size:14px">
+                                        <div class="m-0" t-field="o.product_id.description"/>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  
+                                  
+                                  <div t-if="o.product_id.description_sale">
+                                    <br/>
+                                    <div class="row">
+                                      <div class="col-3">
+                                        <strong>Verkaufst.</strong>
+                                      </div>
+                                      <div class="col-9" style="font-size:17px">
+                                        <div class="m-0" t-field="o.product_id.description_sale"/>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <br/>
+                                  
+                            </div>
+          
+                              <div class="col-6">
+                                  <t t-if="o.x_studio_verkaufsauftrag.x_studio_barcode_id">
+                                    <t t-set="link" t-value="str('/web/image/')+str(o.x_studio_verkaufsauftrag.x_studio_barcode_id)"/>
+                                    <p><img t-att-src="link"/></p>
+                                  </t>
+                                  <div class="row">
+                                    <div class="col-5">
+                                      Auftrags-Nr.
+                                    </div>
+                                    <div class="col-7" t-if="o.x_studio_verkaufsauftrag.name">
+                                      <p class="m-0" t-field="o.x_studio_verkaufsauftrag.name"/>
+                                    </div>
+                                  </div>
+                                  <div class="row">
+                                    <div class="col-5">
+                                      Position
+                                    </div>
+                                    <div class="col-7" t-if="o.x_studio_position">
+                                      <t t-esc="str(o.x_studio_position)"/>
+                                    </div>
+                                  </div>
+                                  <div class="row">
+                                    <div class="col-5">
+                                      Zeichnungs-/Indexnr.
+                                    </div>
+                                    <div class="col-7" t-if="o.product_id.x_studio_zeichnungsnummer">
+                                      <t t-esc="str(o.product_id.x_studio_zeichnungsnummer)"/>
+                                      <t t-if="o.product_id.x_studio_indexnummer" t-esc="' / ' + str(o.product_id.x_studio_indexnummer)"/>
+                                    </div>
+                                  </div>
+                                  
+                                  <div class="row">
+                                    <div class="col-5">
+                                      Objekt
+                                    </div>
+                                    <div class="col-7" t-if="o.product_id.name">
+                                      <p class="m-0" t-field="o.product_id.name"/>
+                                    </div>
+                                  </div>
+                                  <div class="row">
+                                    <div class="col-5">
+                                      Aerni Artikelnr.
+                                    </div>
+                                    <div class="col-7" t-if="o.product_id.default_code">
+                                      <p class="m-0" t-field="o.product_id.default_code"/>
+                                    </div>
+                                  </div>
+                                  <div class="row">
+                                    <div class="col-5">
+                                      Menge
+                                    </div>
+                                    <div class="col-7" t-if="o.product_qty">
+                                      <p class="m-0" t-field="o.product_qty" t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 0}"/>
+                                    </div>
+                                  </div>
+                                  <div class="row" t-if="1==1">
+                                    <div class="col-5">
+                                      Vorgabezeit (h)
+                                    </div>
+                                    <div class="col-7" t-if="o.x_studio_soll_zeith">
+                                      <t class="m-0" t-esc="o.x_studio_soll_zeith" t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 2}"/>
+                                    </div>
+                                  </div>
+                                  
+                                 <div class="row" t-if="o.date_deadline or o.date_start">
+                                  <div class="col-5">
+                                    Start-/ Liefertermin
+                                  </div>
+                                  <div class="col-7" t-if="o.date_deadline or o.date_start">
+                                    <t t-if="o.date_start">
+                                      <t class="m-0" t-esc="o.date_start" t-options="{&quot;widget&quot;: &quot;date&quot;}"/>
+                                    </t>
+                                    <t t-if="o.date_deadline and o.date_start">/</t>
+                                    <t t-if="o.date_deadline">
+                                      <t class="m-0" t-esc="o.date_deadline" t-options="{&quot;widget&quot;: &quot;date&quot;}"/>
+                                    </t>
+                                  </div>
+                                </div>
+
+                                  
+                                 <div class="row" t-if="o.x_date_deadline">
+                                    <div class="col-5">
+                                      Start-/ Liefertermin
+                                    </div>
+                                    <div class="col-7" t-if="o.x_date_deadline">
+                                      <t t-if="o.x_date_deadline">
+                                        <t class="m-0" t-esc="o.x_date_deadline" t-options="{&quot;widget&quot;: &quot;date&quot;}"/>
+                                      </t>
+                                    </div>
+                                  </div>
+                                  
+                                  
+                              </div>
+                            </div>
+                          </div>
+                          
+                          
+                          
+                          <div class="row" t-if="o.x_studio_verkaufsauftrag.partner_shipping_id">
+                                <br/>
+                                  <div class="col-3" style="margin-left: 10px;font-size: 1.2rem;">
+                                    <strong>Lieferadr.</strong>
+                                  </div>
+                                  <div style="font-size: 17px !important;text-align:left;">
+                                    <div class="row" style="margin-left:-130px">
+                                        <div class="m-0" t-field="o.x_studio_verkaufsauftrag.partner_shipping_id.display_name"/>
+                                    </div>
+                                    
+                                    <!--Commented this code/Migration-->
+                                    
+                                    <!--<div class="row" style="margin-left:30px;">-->
+                                    <!--  <t t-if="o.x_studio_verkaufsauftrag.partner_shipping_id.street">-->
+                                    <!--    <div class="m-0" style="width: auto;" t-out="o.x_studio_verkaufsauftrag.partner_shipping_id.street"/>,<span class="inline-block mr-2"/>-->
+                                    <!--  </t>-->
+                                    <!--  <t t-if="o.x_studio_verkaufsauftrag.partner_shipping_id.street2">-->
+                                    <!--    <div class="m-0" style="width: auto;" t-out="o.x_studio_verkaufsauftrag.partner_shipping_id.street2"/>,<span class="inline-block mr-2"/>-->
+                                    <!--  </t>-->
+                                    <!--  <t t-if="o.x_studio_verkaufsauftrag.partner_shipping_id.zip">-->
+                                    <!--    <div class="m-0" style="width: auto;" t-out="o.x_studio_verkaufsauftrag.partner_shipping_id.zip"/>,<span class="inline-block mr-2"/>-->
+                                    <!--  </t>-->
+                                    <!--  <t t-if="o.x_studio_verkaufsauftrag.partner_shipping_id.city">-->
+                                    <!--    <div class="m-0" style="width: auto;" t-out="o.x_studio_verkaufsauftrag.partner_shipping_id.city"/>,<span class="inline-block mr-2"/>-->
+                                    <!--  </t>-->
+                                    <!--  <t t-if="o.x_studio_verkaufsauftrag.partner_shipping_id.state_id">-->
+                                    <!--    <div class="m-0" style="width: auto;" t-out="o.x_studio_verkaufsauftrag.partner_shipping_id.state_id.display_name"/>,<span class="inline-block mr-2"/>-->
+                                    <!--  </t>-->
+                                    <!--  <t t-if="o.x_studio_verkaufsauftrag.partner_shipping_id.country_id">-->
+                                    <!--    <div class="m-0" style="width: auto;" t-out="o.x_studio_verkaufsauftrag.partner_shipping_id.country_id.display_name"/>-->
+                                    <!--  </t>-->
+                                    <!--</div>-->
+                                    
+                                    <!--Added new code by join/Migration-->
+                                    
+                                      <div class="row" style="margin-left:-130px">
+                                        <div t-out="', '.join(filter(None, [o.x_studio_verkaufsauftrag.partner_shipping_id.street, o.x_studio_verkaufsauftrag.partner_shipping_id.street2, o.x_studio_verkaufsauftrag.partner_shipping_id.zip, o.x_studio_verkaufsauftrag.partner_shipping_id.city, o.x_studio_verkaufsauftrag.partner_shipping_id.state_id.display_name if o.x_studio_verkaufsauftrag.partner_shipping_id.state_id else None, o.x_studio_verkaufsauftrag.partner_shipping_id.country_id.name if o.x_studio_verkaufsauftrag.partner_shipping_id.country_id else None]))"/>
+                                      </div>
+                                  </div>
+                              </div>
+                          
+                          
+                          <style>
+                              .table tr td{
+                                border-left:hidden !important;
+                                border-right:hidden !important;
+                              }
+                          </style>
+                          
+                          <div style="font-size: 18px;margin-left: 9px;">
+                            <t t-if="o.workorder_ids">
+                              <div style="border-bottom: 2px solid black;"/>
+                              <table class="table table-sm o_main_table">
+                                <thead>
+                                    <tr>
+                                        <td>
+                                            <strong>Auszuführende Arbeiten</strong>
+                                        </td>
+                                        <td>Ort</td>
+                                        <td colspan="2" style="text-align: left">1 Stück-Prüfung</td>
+                                        <td colspan="2" style="text-align: center">Zwischenprüfung</td>
+                                    </tr>
+                                </thead>
+                                <tbody style="border-top: 1px solid white;">
+                                    <tr>
+                                       <td>0.) Material rüsten</td>
+                                       <td/>
+                                       <td>❒</td>
+                                       <td style="color:#e3e3e3">Dat/Vis</td>
+                                       <td style="color:#e3e3e3">[Gut Teil]</td>
+                                       <td style="color:#e3e3e3">Dat/Vis</td>
+                                      </tr>
+                                    <t t-set="count" t-value="1"/>
+                                    <t t-foreach="o.workorder_ids" t-as="i">
+                                     <tr>
+                                       <!--<td><t t-out="str(count) + '.) ' + i.name"/><t t-if="i.note" t-out="'&lt;br/&gt;' + i.note"/> </td> Commented this line because of an error-->
+                                       <td><t t-out="str(count) + '.) ' + i.name"/></td>
+                                       <td><t t-out="i.workcenter_id.name[:4]+'.'"/></td>
+                                       <td>❒</td>
+                                       <td style="color:#e3e3e3">Dat/Vis</td>
+                                       <td style="color:#e3e3e3">[Gut Teil]</td>
+                                       <td style="color:#e3e3e3">Dat/Vis</td>
+                                      </tr>
+                                      <t t-set="count" t-value="count + 1"/>
+                                    </t>
+                                    <tr> </tr>
+                                    <tr>
+                                      <td style="border-bottom:hidden;" colspan="2" rowspan="3">Bemerkungen:</td>
+                                      <td colspan="3" style="text-align:center;cell-margin:1px">Endprüfung</td>
+                                    </tr>
+                                    <tr>
+                                      <td style="color:#e3e3e3;">Gut Teil</td>
+                                      <td colspan="2" style="color:#e3e3e3;text-align:center">Dat/Vis</td>
+                                    </tr>
+                                    <tr style="border-bottom:hidden">
+                                      <td colspan="1">te in ________ min</td>
+                                      <td colspan="2">tr in ________ min</td>
+                                    </tr>
+                                </tbody>
+                              </table>
+                            </t>
+                            
+                            <t t-if="o.move_raw_ids">
+                                <style>
+                                    .remove_tr tr:last-child{
+                                        border-bottom:hidden !important;
+                                    }
+                                </style>
+                              <div style="border-bottom: 2px solid black;"/>
+                              <table class="table table-sm o_main_table">
+                                <thead>
+                                  <td><strong>Komponenten</strong></td>
+                                  <td colspan="1" style="text-align: left">Lieferant</td>
+                                  <td colspan="1" style="text-align: left">Datum</td>
+                                  <td colspan="1" style="text-align: left">Menge</td>
+                                </thead>
+                                <tbody class="remove_tr" style="border-top: 1px solid white;">
+                                  <t t-set="count" t-value="1"/>
+                                  <t t-foreach="o.move_raw_ids" t-as="i">
+                                    <t t-set="purchase_description" t-if="not i.product_id.description_purchase" t-value=""/>
+                                    <t t-set="purchase_description" t-if="i.product_id.description_purchase" t-value="str(i.product_id.description_purchase)+'&lt;/div&gt;'"/>
+                                   <tr>
+                                     <td><t t-out="str(count) + '.) ' + i.product_id.name"/><em><span style="color: #999999;"><t t-out="'&lt;br/&gt;'+str(purchase_description)"/></span></em></td>
+                                      <td><t t-if="i.x_studio_lieferant" t-out="i.x_studio_lieferant"/></td>
+                                      <td><t t-if="i.x_studio_anlieferungsdatum" t-out="i.x_studio_anlieferungsdatum"/></td>
+                                      <td><t t-out="i.product_uom_qty" t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 2}"/></td>
+                                    </tr>
+                                    <t t-set="count" t-value="count + 1"/>
+                                  </t>
+                                </tbody>
+                              </table>
+                            </t>
+                            
+                            <div style="page-break-before:always;"/>
+                            <div style="page-break-inside: avoid">
+                              <table class="table table-sm o_main_table" style="page-break">
+                                <thead style="border-left:hidden !important;border-right:hidden !important;">
+                                  <th style="width:25%;text-align:left;border-left:hidden !important;border-right:hidden !important;">Begleitschein</th>
+                                  <th style="width:65%;text-align:left;border-left:hidden !important;border-right:hidden !important;">Kommission Aerni AG: <t t-esc="o.x_studio_verkaufsauftrag.analytic_account_id.name"/>/<t t-esc="o.x_studio_verkaufsauftrag.name"/></th>
+                                  <th/>
+                                  <th style="width:10%" t-if="1==2"><t t-set="linklogo" t-value="str('/web/image/693')"/><img t-att-src="linklogo" height="30"/></th>
+                                </thead>
+                                <tbody style="border-top: 1px solid rgba(0, 0, 0, 0.15);">
+                                  <tr><td>Kunde</td><td style="text-align:left" colspan="2"><p class="m-0" t-if="o.x_studio_verkaufsauftrag.partner_id.parent_id.name" t-field="o.x_studio_verkaufsauftrag.partner_id.parent_id.name"/><p class="m-0" t-if="o.x_studio_verkaufsauftrag.partner_id.name" t-field="o.x_studio_verkaufsauftrag.partner_id.name"/></td></tr>
+                                  <t t-if="o.x_studio_verkaufsauftrag.client_order_ref"><tr><td>Kundenauftragsnummer</td><td style="text-align:left" colspan="2"><p class="m-0" t-field="o.x_studio_verkaufsauftrag.client_order_ref"/></td></tr></t>
+                                  <t t-if="o.x_studio_verkaufsauftrag.x_studio_betreffend"><tr><td>Kundenbetreff</td><td style="text-align:left" colspan="2"><p class="m-0" t-field="o.x_studio_verkaufsauftrag.x_studio_betreffend"/></td></tr></t>
+                                  <tr><td>Artikelnummer</td><td style="text-align:left" colspan="2"><t t-if="o.product_id.x_studio_ihre_artikelnummer" t-esc="str(o.product_id.x_studio_ihre_artikelnummer)"/></td></tr>
+                                  <tr><td>Zeichnungsnummer / Index</td><td style="text-align:left" colspan="2">
+                                    <t t-if="o.product_id.x_studio_zeichnungsnummer">
+                                      <t t-esc="str(o.product_id.x_studio_zeichnungsnummer)"/>
+                                      <t t-if="o.product_id.x_studio_indexnummer" t-esc="' / ' + str(o.product_id.x_studio_indexnummer)">
+                                    </t></t>
+                                  </td></tr>
+                                  <tr><td>Benennung</td><td style="text-align:left" colspan="2"><t t-if="o.product_id.name"><t t-esc="o.product_id.name"/></t></td></tr>
+                                  <tr><td>Position</td><td style="text-align:left" colspan="2"><t t-if="o.x_studio_position"><t t-esc="o.x_studio_position"/></t></td></tr>
+                                  <tr style="border-bottom: 2px solid black;"><td>Anzahl</td><td style="text-align:left" colspan="2"><p class="m-0" t-field="o.product_qty" t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 0}"/></td></tr>
+                                </tbody>   
+                                </table>
+                            </div>
+                          </div>
+                          
+        </div>
+            </t></t></t>
+        </t>
+    </template>
+</odoo>

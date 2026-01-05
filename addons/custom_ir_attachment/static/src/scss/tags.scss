@@ -1,0 +1,12 @@
+.o_field_many2many_tags {
+    flex-flow: row wrap !important;
+
+    .badge {
+        .o_badge_text,
+        .o_tag_badge_text {
+            white-space: normal !important;
+            word-break: break-word !important;
+            max-width: 100% !important;
+        }
+    }
+}

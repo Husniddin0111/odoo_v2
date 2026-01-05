@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Inherit product.template form view -->
+        <record id="product_template_form_view_inherit_welding" model="ir.ui.view">
+            <field name="name">product.template.form.welding</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="inside">
+                    <group name="welding_group" string="Schweissen">
+                        <group>
+                            <field name="z_welding_feasibility_status"/>
+                        </group>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

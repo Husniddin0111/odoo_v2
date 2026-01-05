@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        
+        <!-- Main Menu Item -->
+        <menuitem id="menu_treatment_root"
+                  name="Bearbeitungsschritte"
+                  sequence="20"
+                  web_icon="treatment,static/description/icon.png"/>
+        
+        <!-- Submenu Item -->
+        <menuitem id="menu_treatment"
+                  name="Bearbeitungsschritte"
+                  parent="menu_treatment_root"
+                  action="action_treatment"
+                  sequence="10"/>
+        
+    </data>
+</odoo>

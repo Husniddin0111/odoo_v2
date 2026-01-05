@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="mrp_production_form_view_inherit" model="ir.ui.view">
+        <field name="name">mrp.production.form.view.inherit.aerni.mrp.extention</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="material_delivery" decoration-danger="material_delivery == 'Not Available'"/>
+                <field name="origin"/>
+                <field name="x_date_deadline" decoration-danger="date_deadline and date_deadline &lt; current_date"
+                       decoration-bf="date_deadline and date_deadline &lt; current_date"/>
+                <field name="x_studio_aerni_termin" string="Aerni-Termin" force_save="True" readonly="1"/>
+                <field name="x_studio_anlieferung_rohmaterial" string="Anlieferung Rohmaterial"/>
+                <field name="x_studio_status_anlieferung_rohmaterial" string="Status Anlieferung Rohmaterial"/>
+                <field name="x_studio_verkaufsauftrag"/>
+                <field name="x_frame_order"/>
+                <field name="x_rework"/>
+                <field name="x_studio_kostenstelle" string="Kostenstelle" required="1"/>
+                <field name="x_studio_workcenters" string="Arbeitsplätze" help="Kostenstellen der Arbeitsplätze"/>
+                <field name="x_studio_bearbeitung" string="Bearbeitung" force_save="True" readonly="1"/>
+                <field name="x_studio_empfang_vorbereitet" string="Empfang Vorbereitet"/>
+                <field name="x_studio_material_gerichtet" string="Material gerichtet" widget="date"/>
+                <field name="x_studio_kommissionierung" force_save="True"/>
+                <field name="x_studio_odoo_notiz" string="Odoo Notiz"
+                       help="Kann in der Fertigungsauftragsübersicht als Spalte eingeblendet werden. Taucht nicht auf dem ausgedruckten Fertigunsauftrag auf."/>
+                <field name="x_studio_barcode_id" string="Barcode_ID" force_save="True" readonly="1" invisible="1"/>
+                <field invisible="1" name="x_studio_aktiv_filename"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

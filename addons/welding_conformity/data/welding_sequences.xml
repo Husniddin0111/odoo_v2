@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Sequence for Welding Feasibility -->
+        <record id="seq_welding_feasibility" model="ir.sequence">
+            <field name="name">Welding Feasibility</field>
+            <field name="code">z_welding.feasibility</field>
+            <field name="prefix">WF</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Sequence for Welding Procedure Specification -->
+        <record id="seq_welding_procedure_specification" model="ir.sequence">
+            <field name="name">Welding Procedure Specification</field>
+            <field name="code">z_welding.procedure.specification</field>
+            <field name="prefix">WPS</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Sequence for Welding Certificate Employee -->
+        <record id="seq_welding_certificate_employee" model="ir.sequence">
+            <field name="name">Welding Certificate Employee</field>
+            <field name="code">z_welding.certificate.employee</field>
+            <field name="prefix">WCE</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+    </data>
+</odoo>

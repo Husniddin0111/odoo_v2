@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- This file can contain any additional data needed for the treatment module -->
+        <!-- Currently empty but follows the established pattern -->
+    </data>
+</odoo>

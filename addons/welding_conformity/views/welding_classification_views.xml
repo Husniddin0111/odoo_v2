@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Welding Inspection Classification Views -->
+    <record id="welding_inspection_classification_tree_view" model="ir.ui.view">
+        <field name="name">welding.inspection.classification.tree</field>
+        <field name="model">z_welding.inspection.classification</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="z_abbreviation"/>
+                <field name="name"/>
+                <field name="display_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_inspection_classification_form_view" model="ir.ui.view">
+        <field name="name">welding.inspection.classification.form</field>
+        <field name="model">z_welding.inspection.classification</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_abbreviation"/>
+                        <field name="display_name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Construction Type Views -->
+    <record id="welding_construction_type_tree_view" model="ir.ui.view">
+        <field name="name">welding.construction.type.tree</field>
+        <field name="model">z_welding.construction.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_description"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_construction_type_form_view" model="ir.ui.view">
+        <field name="name">welding.construction.type.form</field>
+        <field name="model">z_welding.construction.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

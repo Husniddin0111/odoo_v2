@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <record id="welding_inspection_classification_cl1" model="z_welding.inspection.classification">
+            <field name="z_abbreviation">CL1</field>
+            <field name="name">CL1</field>
+        </record>
+        
+        <record id="welding_inspection_classification_cl2" model="z_welding.inspection.classification">
+            <field name="z_abbreviation">CL2</field>
+            <field name="name">CL2</field>
+        </record>
+        
+        <record id="welding_inspection_classification_cl3" model="z_welding.inspection.classification">
+            <field name="z_abbreviation">CL3</field>
+            <field name="name">CL3</field>
+        </record>
+        
+    </data>
+</odoo>

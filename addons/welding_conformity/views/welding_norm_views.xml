@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Welding Norm Views -->
+    <record id="welding_norm_tree_view" model="ir.ui.view">
+        <field name="name">welding.norm.tree</field>
+        <field name="model">z_welding.norm</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="z_abbreviation"/>
+                <field name="name"/>
+                <field name="display_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_norm_form_view" model="ir.ui.view">
+        <field name="name">welding.norm.form</field>
+        <field name="model">z_welding.norm</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_abbreviation"/>
+                        <field name="display_name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Quality Level ISO 5817 Views -->
+    <record id="welding_quality_level_iso5817_tree_view" model="ir.ui.view">
+        <field name="name">welding.quality.level.iso5817.tree</field>
+        <field name="model">z_welding.quality.level.iso5817</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_description"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_quality_level_iso5817_form_view" model="ir.ui.view">
+        <field name="name">welding.quality.level.iso5817.form</field>
+        <field name="model">z_welding.quality.level.iso5817</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding PED Category Views -->
+    <record id="welding_ped_category_tree_view" model="ir.ui.view">
+        <field name="name">welding.ped.category.tree</field>
+        <field name="model">z_welding.ped.category</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="z_abbreviation"/>
+                <field name="name"/>
+                <field name="display_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_ped_category_form_view" model="ir.ui.view">
+        <field name="name">welding.ped.category.form</field>
+        <field name="model">z_welding.ped.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_abbreviation"/>
+                        <field name="display_name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

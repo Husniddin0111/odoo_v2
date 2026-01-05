@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report Action (explicit ir.actions.report record) -->
+    <record id="action_report_wps" model="ir.actions.report">
+        <field name="name">WPS</field>
+        <field name="model">z_welding.procedure.specification</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">welding_conformity.report_wps</field>
+        <field name="report_file">welding_conformity.report_wps</field>
+        <field name="print_report_name">(object.name or 'WPS') + '.pdf'</field>
+        <field name="attachment_use">True</field>
+    <!-- Bind to the model so it shows in the Print (Drucken) menu -->
+    <field name="binding_model_id" ref="welding_conformity.model_z_welding_procedure_specification"/>
+    <field name="binding_type">report</field>
+    <!-- Optional: make it available also from list view -->
+    <field name="binding_view_types">form,tree</field>
+    </record>
+
+    <!-- Main QWeb Template using standard external layout -->
+    <template id="report_wps">
+        <main class="o_report_layout">
+        <t t-foreach="docs" t-as="doc">
+        <t t-call="web.external_layout">
+            <t t-set="head">
+                <style type="text/css">
+                    /* Ultra-compact styling for single page */
+                    @font-face {
+                        font-family: 'ReportSans';
+                        src: url('/web/static/src/fonts/DejaVuSans.ttf') format('truetype');
+                        font-weight: normal;
+                        font-style: normal;
+                    }
+                    /* Base Styles */
+                    body { font-size: 9px; line-height: 1.1; margin: 0; padding: 0; }
+                    .page { margin: 0; padding: 5px; }
+                    
+                    /* Typography */
+                    h2 { font-size: 18px; margin: 0 0 3px 0; }
+                    h3, h4 { font-size: 10px; margin: 1px 0; }
+                    .h6 { font-size: 10px; font-weight: 600; margin: 1px 0; }
+                    .small { font-size: 9px; }
+                    em { font-size: 9px; }
+                    strong { font-size: 9px; }
+                    
+                    /* Bootstrap Grid System */
+                    .row { margin: 1px 0; }
+                    .col-4 { width: 31%; display: inline-block; vertical-align: top; margin: 0 1%; }
+                    .col-5 { width: 40%; display: inline-block; vertical-align: top; font-size: 9px !important; }
+                    .col-6 { width: 48%; display: inline-block; vertical-align: top; margin: 0 1%; }
+                    .col-7 { width: 58%; display: inline-block; vertical-align: top; font-size: 9px !important; }
+                    .col-12 { width: 100%; }
+                    
+                    /* Utility Classes */
+                    .mt-1 { margin-top: 2px; }
+                    .mt-2 { margin-top: 3px; }
+                    .text-center { text-align: center; }
+                    .text-muted { color: #666; }
+                    .text-end { text-align: right; }
+                    
+                    /* Custom Elements */
+                    .o_report_image_box { border: 0; padding: 2px; min-height: 40px; max-height: 60px; }
+
+                    /* Section styling */
+                    .section-box { padding: 6px; margin-top: 4px; } /* Unused - kept for potential future use */
+                    .section-title { border-bottom: 1px solid silver; padding-bottom: 2px; margin-bottom: 4px; }
+                </style>
+            </t>
+            <div class="page" style="font-size: 9px;">
+                <h2 class="text-center" style="font-size: 18px; margin: 0 0 3px 0;">Schweisstechnik <t t-if="doc.name"><span t-esc="doc.name"/></t></h2>
+                <div class="row" style="margin-top: 4px;">
+                    <div class="col-6" style="border-right: 1px solid silver; padding-right: 6px;">
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Kunde/<br/>customer</div>
+                            <div class="col-7"><span t-esc="doc.z_partner_id.display_name or ''"/></div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Bauteil/<br/>component</div>
+                            <div class="col-7"><span t-esc="doc.z_product_id.display_name or ''"/></div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Schweissverf./<br/>welding process</div>
+                            <div class="col-7"><span t-esc="doc.z_welding_procedure_id.display_name or ''"/></div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">WPAR-Nr./<br/>WPAR no.</div>
+                            <div class="col-7"><span t-esc="doc.z_welding_procedure_qualification_id.name or ''"/></div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Hersteller/<br/>manufacturer</div>
+                            <div class="col-7">Aerni AG</div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Nahtart/<br/>seam type</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_welding_joint_type_ids">
+                                    <span t-esc="', '.join(doc.z_welding_joint_type_ids.mapped('name'))"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Fugenform/<br/>fugal form</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_fugal_form_id">
+                                    <span t-esc="doc.z_fugal_form_id.name"/><span t-if="doc.z_fugal_form_levels"> / <t t-esc="dict(doc._fields['z_fugal_form_levels'].selection).get(doc.z_fugal_form_levels)"/></span>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Nahtvorbereitung/<br/>joint preparation</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_joint_preparation_ids">
+                                    <span t-esc="', '.join(doc.z_joint_preparation_ids.mapped('z_name'))"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6" style="padding-left: 6px;">
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Tropfenübergang/<br/>particle transfer</div>
+                            <div class="col-7"><span t-esc="doc.z_welding_arc_type_id.display_name or ''"/></div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Zeichnungsnummer/<br/>drawing number</div>
+                            <div class="col-7"><span t-esc="doc.z_drawing_number or ''"/></div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Grundwerkstoff/<br/>base material<br/>EN 10025-2 (ISO 15608)</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_base_material_id">
+                                    <span t-esc="doc.z_base_material_id.display_name"/><t t-if="doc.z_group_ids"> (<span t-esc="', '.join(doc.z_group_ids.mapped('name'))"/>)</t>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Werkstückdicke/<br/>workpiece thickness (mm)</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_workpiece_thickness_min or doc.z_workpiece_thickness_max">
+                                    <t t-esc="doc.z_workpiece_thickness_min or ''"/> - <t t-esc="doc.z_workpiece_thickness_max or ''"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Aussendurchmesser/<br/>outer diameter (mm)</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_outer_diameter">
+                                    <span t-esc="doc.z_outer_diameter"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Schweissposition/<br/>welding position (ISO 6947)</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_welding_position_ids">
+                                    <span t-esc="', '.join(doc.z_welding_position_ids.mapped('name'))"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Nahtausführung/<br/>seam execution</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_weld_execution_type_ids">
+                                    <span t-esc="', '.join(doc.z_weld_execution_type_ids.mapped('name'))"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-1" style="margin-top: 4px;">
+                    <div class="col-6">
+                        <h3 class="h6" style="font-size: 10px;"><strong>Gestaltung der Verbindung</strong> / <em>creation of the connection</em></h3>
+                        <div class="o_report_image_box">
+                            <img t-if="doc.z_image_connection_creation_preview" t-att-src="image_data_uri(doc.z_image_connection_creation_preview)" style="width:100%; max-height:60px; object-fit:contain;"/>
+                            <div t-else="" class="text-muted small">—</div>
+                        </div>
+                        <div class="mt-1">
+                            <div t-if="doc.z_image_connection_description" t-raw="doc.z_image_connection_description"/>
+                            <div t-else="" class="text-muted small">—</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <h3 class="h6" style="font-size: 10px;"><strong>Schweissfolge</strong> / <em>welding sequence</em></h3>
+                        <div class="o_report_image_box">
+                            <img t-if="doc.z_image_welding_sequence_preview" t-att-src="image_data_uri(doc.z_image_welding_sequence_preview)" style="width:100%; max-height:60px; object-fit:contain;"/>
+                            <div t-else="" class="text-muted small">—</div>
+                        </div>
+                        <div class="mt-1">
+                            <div t-if="doc.z_image_welding_sequence_description" t-raw="doc.z_image_welding_sequence_description"/>
+                            <div t-else="" class="text-muted small">—</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-1" style="margin-top: 4px;">
+                    <div class="col-12">
+                        <h3 class="h6" style="font-size: 10px;"><strong>Schweissnaht Spezifikationen</strong> / <em>weld joint specifications</em></h3>
+                        <table class="table table-sm o_main_table">
+                            <colgroup>
+                                <col style="width:12%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                <col style="width:10%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                <col style="width:8%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                <col style="width:12%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                <col style="width:12%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                <col style="width:10%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                <col style="width:12%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                <col style="width:12%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                <col style="width:12%; border-bottom: 1px solid silver"/>
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                     <th style="width:12%; text-align:left; font-size: 10px; border: 1px solid silver;">Bezeichnung<br/><em>description</em></th>
+                                     <th style="width:10%; text-align:center; font-size: 10px; border: 1px solid silver;">Raupe<br/><em>bead</em></th>
+                                     <th style="width:8%; text-align:center; font-size: 10px; border: 1px solid silver;">Draht<br/><em>wire</em><br/><small>Ø mm</small></th>
+                                     <th style="width:12%; text-align:center; font-size: 10px; border: 1px solid silver;">Strom<br/><em>current</em><br/><small>A</small></th>
+                                     <th style="width:12%; text-align:center; font-size: 10px; border: 1px solid silver;">Spannung<br/><em>voltage</em><br/><small>V</small></th>
+                                     <th style="width:10%; text-align:center; font-size: 10px; border: 1px solid silver;">Polung<br/><em>polarity</em></th>
+                                     <th style="width:12%; text-align:center; font-size: 10px; border: 1px solid silver;">Drahtvorschub<br/><em>wire feed</em><br/><small>m/min</small></th>
+                                     <th style="width:12%; text-align:center; font-size: 10px; border: 1px solid silver;">Vorschubg.<br/><em>travel speed</em><br/><small>cm/min</small></th>
+                                     <th style="width:12%; text-align:center; font-size: 10px; border: 1px solid silver;">Streckenenergie<br/><em>heat input</em><br/><small>kJ/cm</small></th>
+                                </tr>
+                            </thead>
+                            <tbody style="font-size:9px; border: 1px solid silver;">
+                                <tr t-foreach="doc.z_welding_joint_specification_ids" t-as="s">
+                                    <td style="text-align: left; border: 1px solid silver; font-size: 9px;"><span t-esc="s.name"/></td>
+                                    <td style="text-align: center; border: 1px solid silver; font-size: 9px;">
+                                        <t t-if="s.z_welding_bead_ids">
+                                            <t t-foreach="s.z_welding_bead_ids" t-as="bead">
+                                                <span t-esc="bead.name"/>
+                                                <t t-if="not bead_last">, </t>
+                                            </t>
+                                        </t>
+                                        <t t-else=""></t>
+                                    </td>
+                                    <td style="text-align: center; border: 1px solid silver; font-size: 9px;"><span t-esc="s.z_welding_filler_diameter or ''"/></td>
+                                    <td style="text-align: center; border: 1px solid silver; font-size: 9px;"><span t-esc="('%s - %s' % (s.z_amperage_min, s.z_amperage_max)) if (s.z_amperage_min and s.z_amperage_max) else (s.z_amperage_min or s.z_amperage_max or '')"/></td>
+                                    <td style="text-align: center; border: 1px solid silver; font-size: 9px;"><span t-esc="('%s - %s' % (s.z_tension_min, s.z_tension_max)) if (s.z_tension_min and s.z_tension_max) else (s.z_tension_min or s.z_tension_max or '')"/></td>
+                                    <td style="text-align: center; border: 1px solid silver; font-size: 9px;"><span t-esc="s.z_current_type_id.display_name or ''"/></td>
+                                    <td style="text-align: center; border: 1px solid silver; font-size: 9px;"><span t-esc="('%s - %s' % (s.z_wire_feed_min, s.z_wire_feed_max)) if (s.z_wire_feed_min and s.z_wire_feed_max) else (s.z_wire_feed_min or s.z_wire_feed_max or '')"/></td>
+                                    <td style="text-align: center; border: 1px solid silver; font-size: 9px;"><span t-esc="('%s - %s' % (s.z_feed_rate_min, s.z_feed_rate_max)) if (s.z_feed_rate_min and s.z_feed_rate_max) else (s.z_feed_rate_min or s.z_feed_rate_max or '')"/></td>
+                                    <td style="text-align: center; border: 1px solid silver; font-size: 9px;"><span t-esc="('%s - %s' % (s.z_heat_input_min, s.z_heat_input_max)) if (s.z_heat_input_min and s.z_heat_input_max) else (s.z_heat_input_min or s.z_heat_input_max or '')"/></td>
+                                </tr>
+                                <tr t-if="not doc.z_welding_joint_specification_ids">
+                                    <td colspan="9" class="text-center text-muted" style="font-size: 10px; border: 1px solid silver;">Keine Spezifikationen vorhanden / <em>no specifications available</em></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Materials Section -->
+                <div class="row mt-1" style="margin-top: 4px;">
+                    <div class="col-6">
+                        <h3 class="h6" style="font-size: 10px; margin: 0 0 2px 0;"><strong>Werkstoffe</strong> / <em>materials</em></h3>
+                    </div>
+                    <div class="col-6">
+                        <h3 class="h6" style="font-size: 10px; margin: 0 0 2px 0;"><strong>Gase</strong> / <em>gases</em></h3>
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-6" style="border-right: 1px solid silver; padding-right: 6px;">
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Zusatzwerkst./<br/>filler material</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_welding_material_filler_id">
+                                    <span t-esc="doc.z_welding_material_filler_id.display_name"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Markenname/<br/>brand name</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_welding_material_filler_purchase_id">
+                                    <span t-esc="doc.z_welding_material_filler_purchase_id.display_name"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Elektrode/<br/>electrode</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_welding_electrode_id">
+                                    <span t-esc="doc.z_welding_electrode_id.display_name"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6" style="padding-left: 6px;">
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Schutzgas/<br/>protective gas</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_protective_gas_id">
+                                    <span t-esc="doc.z_protective_gas_id.display_name"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Durchfluss Schutzgas/<br/>protective gas flow (l/min)</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_protective_gas_flow_rate_min or doc.z_protective_gas_flow_rate_max">
+                                    <t t-esc="doc.z_protective_gas_flow_rate_min or ''"/> - <t t-esc="doc.z_protective_gas_flow_rate_max or ''"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Formiergas/<br/>forming gas</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_forming_gas_id">
+                                    <span t-esc="doc.z_forming_gas_id.display_name"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Durchfluss Formiergas/<br/>forming gas flow (l/min)</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_forming_gas_flow_rate_min or doc.z_forming_gas_flow_rate_max">
+                                    <t t-esc="doc.z_forming_gas_flow_rate_min or ''"/> - <t t-esc="doc.z_forming_gas_flow_rate_max or ''"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temperature Section -->
+                <h3 class="h6 mt-1 section-title" style="font-size: 10px; margin-top: 4px;"><strong>Temperaturen</strong> / <em>temperatures</em></h3>
+                <div class="row mt-1">
+                    <div class="col-6" style="border-right: 1px solid silver; padding-right: 6px;">
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Vorwärmtemperatur/<br/>preheat temp. (°C)</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_preheat_temperature">
+                                    <span t-esc="doc.z_preheat_temperature"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Zwischenlagentemp./<br/>interpass temp. (°C)</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_intermediate_temperature_min or doc.z_intermediate_temperature_max">
+                                    <t t-esc="doc.z_intermediate_temperature_min or ''"/> - <t t-esc="doc.z_intermediate_temperature_max or ''"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6" style="padding-left: 6px;">
+                        <h3 class="h6" style="font-size: 10px;">Weitere Informationen<br/><em>additional information</em></h3>
+                        <div t-if="doc.z_comment" t-raw="doc.z_comment"/>
+                        <div t-else="" class="text-muted small">—</div>
+                    </div>
+                </div>
+
+                <!-- Additional Specifications Section -->
+                <h3 class="h6 mt-1 section-title" style="font-size: 10px; margin-top: 4px;"><strong>Zusätzliche Spezifikationen</strong> / <em>additional specifications</em></h3>
+                <div class="row mt-1">
+                    <div class="col-6" style="border-right: 1px solid silver; padding-right: 6px;">
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Trocknung Schweisszusatz/<br/>filler material drying</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_material_filler_drying_id">
+                                    <span t-esc="doc.z_material_filler_drying_id.name"/>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Vorbereitung Oberfläche/<br/>surface preparation</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_surface_preparation_ids">
+                                    <t t-foreach="doc.z_surface_preparation_ids" t-as="surface_prep"><span t-esc="surface_prep.display_name"/><t t-if="not surface_prep_last">, </t></t>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6" style="padding-left: 6px;">
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Nahtreinigung/<br/>seam cleaning</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_seam_cleaning_ids">
+                                    <t t-foreach="doc.z_seam_cleaning_ids" t-as="seam_clean"><span t-esc="seam_clean.display_name"/><t t-if="not seam_clean_last">, </t></t>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                        <div class="row" style="border-bottom: 1px solid silver;">
+                            <div class="col-5">Schweissraupe/<br/>welding bead</div>
+                            <div class="col-7">
+                                <span t-if="doc.z_welding_bead_ids">
+                                    <t t-foreach="doc.z_welding_bead_ids" t-as="weld_bead"><span t-esc="weld_bead.name"/><t t-if="not weld_bead_last">, </t></t>
+                                </span>
+                                <span t-else=""></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Signature Section -->
+                <div class="row mt-1" style="margin-top: 4px;">
+                    <div class="col-4 text-center">
+                        <div style="height: 30px; margin-bottom: 3px; display: flex; align-items: end; justify-content: center;">
+                        </div>
+                        <div style="border-bottom: 1px solid #000; min-height: 20px; margin-bottom: 2px; display: flex; align-items: end; justify-content: center;">
+                            <span style="margin-bottom: 2px; font-size: 8px;">Waldkirch</span>
+                        </div>
+                        <strong style="font-size: 8px;">Ort</strong><br/>
+                        <em style="font-size: 10px;">Location</em>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div style="height: 30px; margin-bottom: 3px; display: flex; align-items: end; justify-content: center;">
+                        </div>
+                        <div style="border-bottom: 1px solid #000; min-height: 20px; margin-bottom: 2px; display: flex; align-items: end; justify-content: center;">
+                            <span style="margin-bottom: 2px; font-size: 8px;">
+                                <t t-if="doc.z_date">
+                                    <t t-set="_d" t-value="doc.z_date"/>
+                                    <span t-esc="_d.strftime('%d.%m.%Y')"/>
+                                </t>
+                                <t t-else="">___________</t>
+                            </span>
+                        </div>
+                        <strong style="font-size: 8px;">Datum</strong><br/>
+                        <em style="font-size: 10px;">Date</em>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div style="height: 30px; margin-bottom: 3px; display: flex; align-items: end; justify-content: center;">
+                            <t t-if="doc.z_signature">
+                                <img t-att-src="image_data_uri(doc.z_signature)" style="max-width: 60px; max-height: 30px; object-fit: contain; border: 1px solid #ccc; padding: 1px;"/>
+                            </t>
+                        </div>
+                        <div style="border-bottom: 1px solid #000; min-height: 20px; margin-bottom: 2px; display: flex; align-items: end; justify-content: center;">
+                            <span style="margin-bottom: 2px; font-size: 8px;">
+                                <t t-esc="doc.z_welding_supervisor_id.display_name or '___________'"/>
+                            </span>
+                        </div>
+                        <strong style="font-size: 8px;">Schweissaufsicht</strong><br/>
+                        <em style="font-size: 10px;">Welding Supervisor</em>
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-4">
+                        <small style="font-size: 7px;">Version September 2025 1</small>
+                    </div>
+                    <div class="col-4 text-center">
+                        <small style="font-size: 7px;">SEG</small>
+                    </div>
+                    <div class="col-4">
+                        <small class="text-end" style="font-size: 7px; display: block;">Form_016</small>
+                    </div>
+                </div>
+            </div>
+    </t>
+    </t>
+    </main>
+    </template>
+</odoo>

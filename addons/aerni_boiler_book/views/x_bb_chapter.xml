@@ -1,0 +1,39 @@
+<odoo>
+
+    <!-- ===================== Tree view===================== -->
+    <record id="default_tree_view_fo_9cdd5816-b28b-4f42-91a2-a5ee3d499c81" model="ir.ui.view">
+        <field name="name">Default tree view for ir.model(1963,)</field>
+        <field name="model">x_bb_chapter</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <tree string="Kesselbuch Kapitel">
+                <field name="x_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ===================== INHERITANCE===================== -->
+    <record id="odoo_studio_default__aadaf788-3732-4997-a6e2-aa72b3bb7fd7" model="ir.ui.view">
+        <field name="name">Odoo Studio: Default tree view for ir.model(1963,) customization</field>
+        <field name="model">x_bb_chapter</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="default_tree_view_fo_9cdd5816-b28b-4f42-91a2-a5ee3d499c81"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='x_name']" position="before">
+                <field name="x_sequence" optional="show" widget="handle"/>
+                <field name="x_sequence" optional="show"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- ===================== windows action===================== -->
+    <record id="kesselbuch_kapitel_65ab9ce9-4ba7-4f3e-8866-ec0b1f514628"
+            model="ir.actions.act_window">
+        <field name="name">Kapitel</field>
+        <field name="res_model">x_bb_chapter</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+</odoo>

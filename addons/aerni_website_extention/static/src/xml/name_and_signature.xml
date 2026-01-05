@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="web.NameAndSignature" t-inherit="web.NameAndSignature" t-inherit-mode="extension">
+        <xpath expr="." position="inside">
+                <style>
+                    .o_web_sign_auto_button,
+                    .o_web_sign_auto_select_style {
+                        display: none !important;
+                    }
+                </style>
+        </xpath>
+    </t>
+</templates>

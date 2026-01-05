@@ -1,0 +1,223 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* aerni_fieldservice_extention
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-06 05:40+0000\n"
+"PO-Revision-Date: 2025-11-06 05:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "(ID"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid ""
+"<span style=\"font-size: 10px;color: #fff;text-transform: uppercase;text-align: center;font-weight: bold; line-height: 20px;transform: rotate(45deg);width: 100px; display: block;background: green;position: absolute;top: 19px; right: -21px;\">\n"
+"                                Signed\n"
+"                            </span>"
+msgstr "<span style=\"font-size: 10px;color: #fff;text-transform: uppercase;text-align: center;font-weight: bold; line-height: 20px;transform: rotate(45deg);width: 100px; display: block;background: green;position: absolute;top: 19px; right: -21px;\">\n"
+"                                Unterzeichnet\n"
+"                            </span>"
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "<span>Disc.%</span>"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "<span>✔</span>"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "<strong class=\"mr16\">Subtotal</strong>"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "<strong>Customer:</strong>"
+msgstr "Kunde:"
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "<strong>Subtotal</strong>"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "<strong>Summe</strong>"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "<strong>Total</strong>"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "<strong>Workers:</strong>"
+msgstr "Mitarbeiter:"
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Abendessen"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Amount"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Arbeitsbericht"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Arbeitszeit (h)"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Aufgabe:"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Betreff"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Bezeichnung"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Date"
+msgstr "Datum"
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Dauer (h)"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Description"
+msgstr "Beschreibung"
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Erstellt von:"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Kommentar"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Material"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Mitarbeiter"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Mittagessen"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Quantity"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Reisezeit (h)"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Signature"
+msgstr "Signatur"
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Spesen"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Status"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Stunden"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model:ir.model,name:aerni_fieldservice_extention.model_report_industry_fsm_report_worksheet_custom
+msgid "Task Worksheet Custom Report"
+msgstr "Arbeitsblatt für Aufgabe Benutzerdefinierter Bericht"
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Timesheets"
+msgstr "Zeiterfassungen"
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid ""
+"Total\n"
+"                                                        Price"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Unit Price"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Wert"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Worksheet"
+msgstr "Arbeitsblatt"
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Zeiten"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Übernachtung"
+msgstr ""
+
+#. module: aerni_fieldservice_extention
+#: model_terms:ir.ui.view,arch_db:aerni_fieldservice_extention.worksheet_custom_page
+msgid "Überprüfungen"
+msgstr ""

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="edit_project" model="ir.ui.view">
+        <field name="name">project.project.view.kanban.inherit.aerni.project.extention</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Zeitberichte">
+                    <style>
+                        .o_cell{
+                            width: max-content !important;
+                        }
+                    </style>
+                    <group>
+                        <group >
+                            <button name="action_generate_time_statement"
+                                    type="object"
+                                    string="Zeitbericht erstellen"
+                                    class="btn-primary"
+                                    icon="fa-file-excel-o"
+                                    style="width: max-content;"/>
+                        </group>
+                        <group>
+                            <field name="time_report_attachment_ids" widget="many2many_binary"
+                                   string="Generated Reports" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <record id="welding_procedure_111" model="z_welding.procedure">
+            <field name="name">111 – Lichtbogenhandschweissen (E-Hand)</field>
+        </record>
+        
+        <record id="welding_procedure_131" model="z_welding.procedure">
+            <field name="name">131 – MIG-Schweissen mit Massivdraht (Metall-Inertgas)</field>
+        </record>
+        
+        <record id="welding_procedure_135" model="z_welding.procedure">
+            <field name="name">135 – MAG-Schweissen mit Massivdraht (Metall-Aktivgas)</field>
+        </record>
+        
+        <record id="welding_procedure_135_robot" model="z_welding.procedure">
+            <field name="name">135 Roboter – MAG-Schweissen mit Massivdraht, robotergestützt</field>
+        </record>
+        
+        <record id="welding_procedure_141" model="z_welding.procedure">
+            <field name="name">141 – WIG-Schweissen (Wolfram-Inertgas)</field>
+        </record>
+        
+        <record id="welding_procedure_145" model="z_welding.procedure">
+            <field name="name">145 – MAG-Schweissen mit Fülldraht</field>
+        </record>
+        
+    </data>
+</odoo>

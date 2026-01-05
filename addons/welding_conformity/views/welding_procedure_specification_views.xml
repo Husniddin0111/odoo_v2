@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Welding Procedure Specification Views -->
+    <record id="welding_procedure_specification_tree_view" model="ir.ui.view">
+        <field name="name">welding.procedure.specification.tree</field>
+        <field name="model">z_welding.procedure.specification</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" optional="show"/>
+                <field name="z_welding_procedure_id" optional="show"/>
+                <field name="z_welding_joint_type_ids" optional="show" widget="many2many_tags"/>
+                <field name="z_base_material_id" optional="show"/>
+                <field name="z_product_id" optional="show"/>
+                <field name="z_workpiece_thickness_min" optional="show"/>
+                <field name="z_workpiece_thickness_max" optional="show"/>
+                <field name="z_date" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_procedure_specification_form_view" model="ir.ui.view">
+        <field name="name">welding.procedure.specification.form</field>
+        <field name="model">z_welding.procedure.specification</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="z_is_signed" invisible="1"/>
+                    <div class="oe_button_box" invisible="not z_is_signed">
+                        <div class="o_stat_button">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <i class="fa fa-check-circle text-success"/> Unterschrieben
+                                </span>
+                                <span class="o_stat_text">
+                                    am <field name="z_signature_date" readonly="1"/> von <field name="z_signature_user_id" readonly="1"/>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Grunddaten">
+                            <field name="z_welding_procedure_id"/>
+                            <field name="z_partner_id"/>
+                            <field name="z_product_id"/>
+                            <field name="z_drawing_number"/>
+                            <field name="z_date"/>
+                            <field name="z_welding_supervisor_id"/>
+                        </group>
+                        <group string="Material und Qualifikation">
+                            <field name="z_base_material_id"/>
+                            <field name="z_welding_procedure_qualification_id"/>
+                            <field name="z_group_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Naht und Fugenform">
+                            <field name="z_welding_joint_type_ids" widget="many2many_tags"/>
+                            <field name="z_fugal_form_id"/>
+                            <field name="z_fugal_form_levels"/>
+                            <field name="z_joint_preparation_ids" widget="many2many_tags"/>
+                            <field name="z_welding_arc_type_id"/>
+                        </group>
+                        <group string="Werkstück-Eigenschaften">
+                            <field name="z_workpiece_thickness_min"/>
+                            <field name="z_workpiece_thickness_max"/>
+                            <field name="z_outer_diameter"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Schweissposition und Ausführung">
+                            <field name="z_welding_position_ids" widget="many2many_tags"/>
+                            <field name="z_weld_execution_type_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group col="2">
+                            <group string="Verbindung">
+                                <field name="z_image_connection_creation_id"/>
+                                <field name="z_image_connection_creation_preview" widget="image" nolabel="1" colspan="2" class="o_field_image w-100" style="max-width: 800px; max-height: 800px; width: 100%; height: auto; object-fit: contain;"/>
+                                <field name="z_image_connection_description" nolabel="1" colspan="2"/>
+                            </group>
+                            <group string="Schweissfolge">
+                                <field name="z_image_welding_sequence_id"/>
+                                <field name="z_image_welding_sequence_preview" widget="image" nolabel="1" colspan="2" class="o_field_image w-100" style="max-width: 800px; max-height: 800px; width: 100%; height: auto; object-fit: contain;"/>
+                                <field name="z_image_welding_sequence_description" nolabel="1" colspan="2"/>
+                            </group>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Zusatzwerkstoff und Gase">
+                            <group>
+                                <group string="Zusatzwerkstoff">
+                                    <field name="z_welding_material_filler_id"/>
+                                    <field name="z_welding_material_filler_detail_ids" widget="many2many_tags"/>
+                                    <field name="z_welding_material_filler_purchase_id"/>
+                                    <field name="z_welding_electrode_id"/>
+                                </group>
+                                <group string="Schutzgas">
+                                    <field name="z_protective_gas_id"/>
+                                    <field name="z_protective_gas_flow_rate_min"/>
+                                    <field name="z_protective_gas_flow_rate_max"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Formiergas">
+                                    <field name="z_forming_gas_id"/>
+                                    <field name="z_forming_gas_flow_rate_min"/>
+                                    <field name="z_forming_gas_flow_rate_max"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Temperaturen und Behandlung">
+                            <group>
+                                <group string="Temperaturen">
+                                    <field name="z_preheat_temperature"/>
+                                    <field name="z_intermediate_temperature_min"/>
+                                    <field name="z_intermediate_temperature_max"/>
+                                </group>
+                                <group string="Zusätzliche Spezifikationen">
+                                    <field name="z_material_filler_drying_id"/>
+                                    <field name="z_welding_bead_ids" widget="many2many_tags"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Vorbereitung und Reinigung">
+                                    <field name="z_surface_preparation_ids" widget="many2many_tags"/>
+                                    <field name="z_seam_cleaning_ids" widget="many2many_tags"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Schweissnaht Spezifikationen">
+                            <field name="z_welding_joint_specification_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="z_welding_bead_ids" widget="many2many_tags"/>
+                                    <field name="z_welding_filler_diameter"/>
+                                    <field name="z_amperage_min"/>
+                                    <field name="z_amperage_max"/>
+                                    <field name="z_tension_min"/>
+                                    <field name="z_tension_max"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Weitere Informationen">
+                            <field name="z_comment"/>
+                        </page>
+                        <page string="Signatur">
+                            <group>
+                                <group string="Signatur">
+                                    <field name="z_signature" widget="image" readonly="1" invisible="not z_signature"/>
+                                    <p class="oe_edit_only">Meine gespeicherte Unterschrift:
+                                        <button name="action_set_signature" string="setzen" type="object" class="btn btn-primary" 
+                                                context="{'type': 'unterschrift_schweissaufsicht'}"/>
+                                        <button name="action_change_signature" style="margin-left: 100px" string="ändern" type="object" 
+                                                class="btn btn-primary" context="{'type': 'unterschrift_aendern'}"/>
+                                    </p>
+                                </group>
+                                <group string="Signatur Details" invisible="not z_signature">
+                                    <field name="z_signature_date" readonly="1"/>
+                                    <field name="z_signature_user_id" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="welding_procedure_specification_search_view" model="ir.ui.view">
+        <field name="name">welding.procedure.specification.search</field>
+        <field name="model">z_welding.procedure.specification</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="z_welding_procedure_id"/>
+                <field name="z_partner_id"/>
+                <field name="z_product_id"/>
+                <field name="z_drawing_number"/>
+                <group expand="0" string="Group By">
+                    <filter string="Schweissverfahren" name="group_welding_procedure" context="{'group_by': 'z_welding_procedure_id'}"/>
+                    <filter string="Kunde" name="group_partner" context="{'group_by': 'z_partner_id'}"/>
+                    <filter string="Datum" name="group_date" context="{'group_by': 'z_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Welding Procedure Specification Images Views -->
+    <record id="welding_procedure_specification_images_tree_view" model="ir.ui.view">
+        <field name="name">welding.procedure.specification.images.tree</field>
+        <field name="model">z_welding.procedure.specification.images</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_type"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_procedure_specification_images_form_view" model="ir.ui.view">
+        <field name="name">welding.procedure.specification.images.form</field>
+        <field name="model">z_welding.procedure.specification.images</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_type"/>
+                        <field name="z_image" widget="image"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

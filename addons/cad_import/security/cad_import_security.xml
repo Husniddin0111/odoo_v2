@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- CAD Import Security Group -->
+        <record id="group_cad_import_user" model="res.groups">
+            <field name="name">CAD Import User</field>
+            <field name="category_id" ref="base.module_category_manufacturing"/>
+            <field name="comment">Benutzer mit Zugriff auf die APP CAD-Import</field>
+        </record>
+    </data>
+</odoo>

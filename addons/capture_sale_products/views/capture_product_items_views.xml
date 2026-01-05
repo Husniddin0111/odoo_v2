@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Tree view for capture.product.items -->
+        <record id="capture_product_items_tree_view" model="ir.ui.view">
+            <field name="name">capture.product.items.tree</field>
+            <field name="model">capture.product.items</field>
+            <field name="arch" type="xml">
+                <tree string="Produkterfassung Verkauf Positionen" editable="bottom" multi_edit="1"
+                    delete="1" decoration-warning="not z_product_id">
+                    <field name="create_date" string="Erstellt am" readonly="1" />
+                    <field name="create_uid" string="Erstellt von" readonly="1" />
+
+                    <field name="z_position" />
+                    <field name="name" string="Bezeichnung" />
+                    <field name="z_description" string="Beschreibung" />
+                    <field name="z_drawing_number" string="Zeichnungsnummer" />
+                    <field name="z_index" string="Indexnummer" />
+                    <field name="z_material_certificate" string="Materialzeugnis" />
+                    <field name="z_customer_article_number" string="Kundenartikelnummer" />
+                    <field name="z_quantity" string="Menge" />
+                    <field name="z_delivery_date" string="Liefertermin" />
+                    <field name="z_product_id" string="Produkt" />
+                    <field name="z_product_index" string="Produkt-Index" optional="hide" />
+                    <field name="z_product_categ_id" string="Produktkategorie" />
+                    <field name="z_capture_product_id" invisible="1" />
+                    <!-- <field name="z_target_product_id"
+                        string="Target Product"
+                        optional="hide" /> -->
+
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form view for capture.product.items -->
+        <record id="capture_product_items_form_view" model="ir.ui.view">
+            <field name="name">capture.product.items.form</field>
+            <field name="model">capture.product.items</field>
+            <field name="arch" type="xml">
+                <form string="Produkterfassung Verkauf Position">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="z_position" />
+                                <field name="name" string="Bezeichnung" />
+                                <field name="z_description" string="Beschreibung" />
+                                <field name="z_drawing_number" string="Zeichnungsnummer" />
+                                <field name="z_index" string="Indexnummer" />
+                            </group>
+                            <group>
+                                <field name="z_material_certificate" string="Materialzeugnis" />
+                                <field name="z_customer_article_number" string="Kundenartikelnummer" />
+                                <field name="z_quantity" string="Menge" />
+                                <field name="z_delivery_date" string="Liefertermin" />
+                                <field name="z_product_id" string="Produkt" />
+                                <field name="z_product_index" string="Produkt-Index" />
+                                <field name="z_product_categ_id" string="Produktkategorie" />
+                                <field name="z_capture_product_id" />
+                                <!-- <field name="z_target_product_id"
+                                    invisible="z_capture_product_id.z_attachment_type != 'bom'" /> -->
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <!-- Action for capture.product.items -->
+        <record id="capture_product_items_action" model="ir.actions.act_window">
+            <field name="name">Verkaufs-Produkterfassung – Positionen</field>
+            <field name="res_model">capture.product.items</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="capture_product_items_tree_view" />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Keine Positionen vorhanden
+                </p>
+                <p>
+                    Hier werden die Positionen aus den verarbeiteten Dokumenten angezeigt.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu item for capture.product.items (optional) -->
+        <menuitem id="capture_product_items_menu"
+            name="Positionen"
+            parent="sale.sale_menu_root"
+            action="capture_product_items_action"
+            sequence="10" />
+
+    </data>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        
+        <!-- Main Menu Item -->
+        <menuitem id="menu_supplier_contracts_root"
+                  name="Lieferantenverträge"
+                  sequence="15"
+                  web_icon="supplier_contracts,static/description/icon.png"/>
+        
+        <!-- Submenu Item -->
+        <menuitem id="menu_supplier_contracts"
+                  name="Lieferantenverträge"
+                  parent="menu_supplier_contracts_root"
+                  action="action_supplier_contracts"
+                  sequence="10"/>
+        
+    </data>
+</odoo>

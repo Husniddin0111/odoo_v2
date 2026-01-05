@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Bulk Upload Wizard Form View -->
+    <record id="view_bulk_upload_wizard_form" model="ir.ui.view">
+        <field name="name">bulk.upload.wizard.form</field>
+        <field name="model">bulk.upload.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bulk CAD Drawing Upload">
+                            <header>
+                <field name="state" widget="statusbar"
+                       statusbar_visible="upload,validate,confirm"/>
+                <!-- Reset button for Upload Files stage -->
+                <button name="action_reset_upload" string="Reset" type="object"
+                        invisible="state != 'upload'" class="btn-secondary"/>
+            </header>
+                
+                <sheet>
+                    <!-- Hidden field for rules toggle state -->
+                    <field name="upload_rules_expanded" invisible="1"/>
+                    
+                    <!-- Upload State -->
+                    <div invisible="state != 'upload'">
+                        <group>
+                            <field name="uploaded_files" widget="many2many_binary"
+                                   options="{'accepted_file_extensions': 'pdf,dxf,stp,step,iam,ipt,idw'}"
+                                   string="Upload CAD Files"/>
+                        </group>
+                        
+                        <div class="alert alert-warning" role="status">
+                            <strong>📋 File Processing Rules</strong>
+                            <button type="object" name="action_toggle_upload_rules" string="[Show Details ▼]"
+                                    class="btn-link btn-sm ml-2" invisible="upload_rules_expanded"/>
+                            <button type="object" name="action_toggle_upload_rules" string="[Hide Details ▲]"
+                                    class="btn-link btn-sm ml-2" invisible="not upload_rules_expanded"/>
+                            
+                            <div invisible="not upload_rules_expanded" class="mt-2">
+                                 <strong>📋 File Requirements:</strong><br/>
+                                 • <strong>Supported formats:</strong> PDF, DXF, STP, STEP, IAM, IPT, IDW<br/>
+                                 • <strong>File size:</strong> Maximum 50MB per file<br/>
+                                 • <strong>Naming:</strong> Drawing number must be first 12 characters<br/><br/>
+                                 
+                                 <strong>🔢 Drawing Number Formats:</strong><br/>
+                                 • 7562.00.000 (dots) • 27790-120601 (hyphens)<br/>
+                                 • 7562_00_000 (underscores) • 756200000 (no separators)<br/><br/>
+                                 
+                                 <strong>✅ Validation Process:</strong><br/>
+                                 • <strong>Automatic check:</strong> System searches for existing products by drawing number<br/>
+                                 • <strong>File management:</strong> Multiple file types allowed per drawing number<br/>
+                                 • <strong>Error handling:</strong> Shows clear messages for missing products<br/><br/>
+                                 
+                                 <strong>⚙️ Upload Workflow:</strong><br/>
+                                 • <strong>Bulk upload:</strong> Process multiple files simultaneously<br/>
+                                 • <strong>Auto-mapping:</strong> Valid files automatically linked to products<br/>
+                                 • <strong>Manual mapping:</strong> Invalid files can be manually assigned<br/>
+                                 • <strong>File management:</strong> Remove individual files before confirming<br/><br/>
+                                 
+                                 <strong>💡 Best Practices:</strong><br/>
+                                 • Ensure drawing numbers match existing products in Odoo<br/>
+                                 • Use consistent naming conventions for easier processing<br/>
+                                 • Review validation results before confirming upload
+                             </div>
+                         </div>
+                     </div>
+                    
+                    <!-- Validation State -->
+                    <div invisible="state != 'validate'">
+                                                 <group>
+                             <field name="file_validation_ids" readonly="1" string="">
+                                 <tree editable="bottom">
+                                    <field name="file_name" readonly="1"/>
+                                    <field name="drawing_number" readonly="1"/>
+                                    <field name="file_size" readonly="1" widget="integer" options="{'thousands_sep': ',', 'decimal_precision': 0}"/>
+                                    <field name="is_valid" readonly="1"/>
+                                    <field name="error_message" readonly="1"/>
+                                                                        <field name="product_id"
+                                           readonly="is_valid"/>
+                                                                        <button name="action_search_product" string="Search Product"
+                                            type="object"
+                                            invisible="is_valid"
+                                            class="btn-secondary"/>
+                                    <button name="action_remove_file" string="Remove" 
+                                            type="object" 
+                                            class="btn-danger"
+                                            confirm="Are you sure you want to remove this file from the validation list?"/>
+                                </tree>
+                            </field>
+                        </group>
+                        
+                        <div class="alert alert-info" role="status" invisible="not file_validation_ids">
+                            <strong>Validation Summary:</strong><br/>
+                            • <span class="text-success">✓ Valid files</span>: <field name="valid_files_count" readonly="1"/> (auto-mapped)<br/>
+                            • <span class="text-warning">⚠ Mappable files</span>: <field name="mappable_files_count" readonly="1"/> (need manual mapping)<br/>
+                            • <span class="text-danger">✗ Error files</span>: <field name="error_files_count" readonly="1"/> (cannot be processed)<br/>
+                            • <span class="text-info">📊 Total files</span>: <field name="total_files_count" readonly="1"/>
+                            
+                            <div class="mt-2">
+                                <button name="action_remove_error_files" string="Remove All Invalid Files" 
+                                        type="object" class="btn-danger btn-sm"
+                                        confirm="Are you sure you want to remove all files that are not valid (including files that need manual mapping)?"/>
+                                <span class="text-muted"> - Click to remove all files that are not automatically mapped</span>
+                            </div>
+                        </div>
+                        
+
+                    </div>
+                    
+                    <!-- Confirm State -->
+                    <div invisible="state != 'confirm'">
+                        <div class="alert alert-success" role="status">
+                            <strong>Upload Completed Successfully!</strong><br/>
+                            All files have been processed and attached to their respective products.
+                        </div>
+                    </div>
+                </sheet>
+                
+                <footer>
+                    <button name="action_process_uploaded_files" string="Process Files" type="object" 
+                            invisible="state != 'upload'" class="btn-primary"/>
+                    <button name="action_reset" string="Back" type="object" 
+                            invisible="state != 'validate'" class="btn-secondary"/>
+                    <button name="action_confirm_upload" string="Confirm Upload" type="object" 
+                            invisible="state != 'validate'" class="btn-primary"/>
+                    <button name="action_ok" string="OK" type="object" 
+                            invisible="state != 'confirm'" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" 
+                            invisible="state == 'confirm'"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Product Search Wizard Form View -->
+    <record id="view_bulk_upload_product_search_form" model="ir.ui.view">
+        <field name="name">bulk.upload.product.search.form</field>
+        <field name="model">bulk.upload.product.search</field>
+        <field name="arch" type="xml">
+            <form string="Search Product">
+                <sheet>
+                    <!-- Search Options -->
+                    <group string="Search Options">
+                        <field name="search_term" placeholder="Enter product name, drawing number, or internal reference..." class="oe_inline"/>
+                        <field name="active_only" class="oe_inline"/>
+                        <button name="action_manual_search" string="Search" type="object" 
+                                class="btn-primary" invisible="not search_term"/>
+                    </group>
+                    
+                    <!-- Search Filters -->
+                    <group string="Search Filters" invisible="not search_term">
+                        <field name="search_by_name" class="oe_inline"/>
+                        <field name="search_by_drawing" class="oe_inline"/>
+                        <field name="search_by_code" class="oe_inline"/>
+                        <field name="search_by_category" class="oe_inline"/>
+                        <field name="category_id" class="oe_inline" invisible="not search_by_category"/>
+                    </group>
+                    
+                    <!-- Search Results -->
+                    <field name="search_results" readonly="1" invisible="not search_results">
+                        <tree>
+                            <field name="name"/>
+                            <field name="x_studio_zeichnungsnummer"/>
+                            <field name="default_code"/>
+                            <field name="categ_id"/>
+                            <field name="active"/>
+                        </tree>
+                    </field>
+                    
+                    <!-- Product Selection -->
+                    <group invisible="not search_results" string="Select Product">
+                        <field name="selected_product_id" 
+                               domain="[('id', 'in', search_results)]"
+                               options="{'no_create': True}"/>
+                    </group>
+                    
+                    <!-- No Results Message -->
+                    <div class="alert alert-warning" role="status" invisible="search_results or not search_results">
+                        <strong>No products found</strong><br/>
+                        Try adjusting your search term or filters. You can search by:
+                        <ul>
+                            <li>Product name</li>
+                            <li>Drawing number</li>
+                            <li>Internal reference code</li>
+                            <li>Product category</li>
+                        </ul>
+                    </div>
+                </sheet>
+                
+                <footer>
+                    <button name="action_back_to_validate" string="Back" type="object" 
+                            class="btn-secondary"/>
+                    <button name="action_select_product" string="Select Product" type="object" 
+                            class="btn-primary" 
+                            invisible="not selected_product_id"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Bulk Upload Wizard Action -->
+    <record id="action_bulk_upload_wizard" model="ir.actions.act_window">
+        <field name="name">Bulk Upload CAD Drawings</field>
+        <field name="res_model">bulk.upload.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_z_cad_import_processing"/>
+        <field name="binding_type">action</field>
+    </record>
+</odoo>

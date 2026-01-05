@@ -1,0 +1,37 @@
+<odoo>
+
+    <!-- Parent  Menu kessaelbuch-->
+    <menuitem id="kesselbuch_e905714d-e8b3-43fe-ad69-1487cadaca26" name="Kesselbuch" sequence="14"
+              groups="res_groups_172_ee6ac9fb"/>
+
+    <!--  sub menus Kesselbuch  -->
+    <menuitem id="kesselbuch_kesselbuc_b59c4246-ecd4-4e47-bf51-71477b0ba3df" name="Kesselbuch"
+              parent="kesselbuch_e905714d-e8b3-43fe-ad69-1487cadaca26"
+              action="kesselbuch_5f7494a1-291b-4fb7-a9b3-be3515f69cdc" sequence="1"/>
+
+    <!--  sub menus Dokumentt  -->
+    <menuitem id="kesselbuch_dokumentt_4ecb4b8c-bbd8-4e6a-83c8-ef51b594e06d" name="Dokumenttyp"
+              parent="kesselbuch_e905714d-e8b3-43fe-ad69-1487cadaca26"
+              action="dokumenttyp_cf3b4a3a-1eab-49fb-bfb9-f280e27e2eb2" sequence="2"/>
+
+    <!--  sub menus Baugruppe  -->
+    <menuitem id="kesselbuch_baugruppe_3e99947c-eabf-4c9a-a6b1-9610b060d893" name="Baugruppe"
+              parent="kesselbuch_e905714d-e8b3-43fe-ad69-1487cadaca26"
+              action="baugruppe_e9cdcdc9-a814-4732-8b41-36d4493a7868" sequence="3"/>
+
+    <!--  sub menus Komponenente  -->
+    <menuitem id="kesselbuch_komponent_035b391e-dfa0-4c7e-8894-318db678974b" name="Komponente"
+              parent="kesselbuch_e905714d-e8b3-43fe-ad69-1487cadaca26"
+              action="komponente_58c6dae0-9d0d-4f97-a3a4-516f5a867a45" sequence="4"/>
+
+    <!--  sub menus kapitel-->
+    <menuitem id="kesselbuch_kesselbuc_d7425ecf-d92e-4421-96a9-b07aba77f044"
+              name="Kesselbuch Kapitel"
+              parent="kesselbuch_e905714d-e8b3-43fe-ad69-1487cadaca26"
+              action="kesselbuch_kapitel_65ab9ce9-4ba7-4f3e-8866-ec0b1f514628" sequence="5"/>
+
+    <!--  sub menus Alle Dokumente  -->
+    <menuitem id="kesselbuch_alle_doku_9b2fce4b-0d3a-4c9b-8d81-ce24f736bccd" name="Alle Dokumente"
+              parent="kesselbuch_e905714d-e8b3-43fe-ad69-1487cadaca26"
+              action="alle_dokumente_0d6e9c57-3ebf-4bf4-9ca5-53db3e24468d" sequence="6"/>
+</odoo>

@@ -1,0 +1,90 @@
+<odoo>
+  <data>
+    <record id="view_form_project_task_attachments" model="ir.ui.view">
+      <field name="name">project.task.form.inherit.z_attachments</field>
+      <field name="model">project.task</field>
+      <field name="inherit_id" ref="project.view_task_form2" />
+      <field name="arch" type="xml">
+        <xpath expr="//page[@name='extra_info']" position="after">
+          <field name="x_mrp_production" invisible="1" />
+          <page string="Anhänge" name="z_attachments_page"
+            groups="capture_sale_products.group_capture_special_users">
+            <field name="z_attachments" context="{'default_z_task_id': id}">
+              <tree>
+                <field name="name" string="Dateiname" />
+                <field name="z_attachment_type" string="Anhangtyp" />
+                <field name="z_attachment_file_type" string="Dateityp" readonly="1" />
+                <field name="z_capture_state" string="Erfassungsstatus" readonly="1" />
+                <field name="z_active_for_capture" string="Aktiv für Beauftragen" />
+                <field name="create_date" string="Erstellt am" />
+                <!-- Capture öffnen -->
+                <!-- <button name="action_open_capture_product"
+                  string="Öffnen"
+                  type="object"
+                  class="btn-secondary"
+                  icon="fa-archive"
+                  modifiers='{"invisible": [["z_capture_state","=","none"]]}' /> -->
+
+                <!-- Beauftragen BOM -->
+                <!-- <button name="action_beauftragen"
+                  string="Beauftragen"
+                  type="object"
+                  class="btn-primary"
+                  modifiers='{
+                      "invisible": [
+                          ["z_active_for_capture","=",false],
+                          ["z_capture_state","not in",["none","new"]]
+                      ]
+                  }'/> -->
+
+              </tree>
+              <form>
+                <group>
+                  <field name="name" string="Dateiname" />
+                  <field name="datas" filename="name" string="Datei" />
+                  <field name="z_attachment_type" string="Anhangtyp" options="{'no_create': False}" />
+                  <field name="z_attachment_file_type" string="Dateityp" readonly="1" />
+                  <field name="z_capture_state" string="Erfassungsstatus" readonly="1" />
+                  <field name="z_active_for_capture" string="Aktiv für Beauftragen" />
+                </group>
+              </form>
+            </field>
+            <xpath expr="//div[@name='button_box']" position="inside">
+              <!-- Primary action (big colored) -->
+              <button name="action_submit_and_fetch_parseur"
+                type="object"
+                class="btn-primary o_form_button"
+                string="Beauftragen" />
+              <button name="action_open_all_capture_positions"
+                type="object"
+                class="oe_stat_button"
+                icon="fa-list-ul"
+                string="Alle Produktpositionen" />
+              <button name="action_open_capture_products"
+                type="object"
+                class="btn-primary"
+                string="Capture öffnen"
+                modifiers='{"invisible":[["z_capture_product_count","=",0]]}'
+                icon="fa-archive" />
+            </xpath>
+
+            <notebook>
+              <page string="Erfasste Produkte">
+                <field name="z_capture_product_ids"
+                  context="{'default_project_task_id': context.get('active_id')}">
+                  <tree>
+                    <field name="z_name" />
+                    <field name="z_partner_id" />
+                    <field name="z_company_id" />
+                    <field name="z_state" />
+                    <field name="z_bom_id" />
+                  </tree>
+                </field>
+              </page>
+            </notebook>
+          </page>
+        </xpath>
+      </field>
+    </record>
+  </data>
+</odoo>

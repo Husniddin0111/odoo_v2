@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Server Action: Create New Products -->    
+    <record id="action_create_product_from_cad_import" model="ir.actions.server">
+        <field name="name">1. Produkt aus CAD-Import erstellen</field>
+        <field name="model_id" ref="model_z_cad_import_processing"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+                records.create_product_from_cad_import()
+            ]]></field>
+        <field name="binding_type">action</field>
+        <field name="binding_model_id" ref="model_z_cad_import_processing"/>
+    </record>
+
+    <!-- Server Action: Create BOM Target Product -->
+    <record id="action_create_bom_target_product" model="ir.actions.server">
+        <field name="name">2. Zielproduckt für Stückliste füllen</field>
+        <field name="model_id" ref="model_z_cad_import_processing"/>
+        <field name="state">code</field>
+        <field name="binding_model_id" ref="model_z_cad_import_processing"/>
+        <field name="binding_type">action</field>
+        <field name="code"><![CDATA[
+            records.create_bom_target_product()
+        ]]></field>
+        <field name="binding_model_id" ref="model_z_cad_import_processing"/>
+    </record>
+
+    <!-- Server Action: Create Bills of Materials -->
+    <record id="action_create_bills_of_materials" model="ir.actions.server">
+        <field name="name">3. Stücklisten Erstellen</field>
+        <field name="model_id" ref="model_z_cad_import_processing"/>
+        <field name="state">code</field>
+        <field name="binding_model_id" ref="model_z_cad_import_processing"/>
+        <field name="binding_type">action</field>
+        <field name="code"><![CDATA[
+            records.create_bills_of_materials()
+        ]]></field>
+    </record>
+
+    <!-- Server Action: Load BOM Lines -->
+    <record id="action_load_bom_lines" model="ir.actions.server">
+        <field name="name">A Stücklistenpositionen laden</field>
+        <field name="model_id" ref="model_z_cad_import_processing"/>
+        <field name="state">code</field>
+        <field name="binding_model_id" ref="model_z_cad_import_processing"/>
+        <field name="binding_type">action</field>
+        <field name="code"><![CDATA[
+            records.load_bom_lines()
+        ]]></field>
+    </record>
+
+    <!-- Server Action: Output Missing BOM Lines -->
+    <record id="action_output_missing_bom_lines" model="ir.actions.server">
+        <field name="name">B Fehlende Stücklistenpositionen ausgeben</field>
+        <field name="model_id" ref="model_z_cad_import_processing"/>
+        <field name="state">code</field>
+        <field name="binding_model_id" ref="model_z_cad_import_processing"/>
+        <field name="binding_type">action</field>
+        <field name="code"><![CDATA[
+            action = records.output_missing_bom_lines()
+        ]]></field>
+    </record>
+
+    <!-- Server Action: Update BOM -->
+    <record id="action_update_bom" model="ir.actions.server">
+        <field name="name">C Stückliste aktualisieren</field>
+        <field name="model_id" ref="model_z_cad_import_processing"/>
+        <field name="state">code</field>
+        <field name="binding_model_id" ref="model_z_cad_import_processing"/>
+        <field name="binding_type">action</field>
+        <field name="code"><![CDATA[
+            records.update_bom()
+        ]]></field>
+    </record>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- FA Workshop Report Action -->
+    <record id="action_report_fertigungsauftrag_w" model="ir.actions.report">
+        <field name="name">Fertigungsauftrag W</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fa_workshop_reports.report_fertigungsauftrag_w</field>
+        <field name="report_file">fa_workshop_reports.report_fertigungsauftrag_w</field>
+        <field name="print_report_name">'FA_W - ' + (object.name or 'Unknown') + '.pdf'</field>
+        <field name="attachment_use">True</field>
+        <!-- Bind to mrp.production model so it appears in Print menu -->
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_type">report</field>
+        <field name="binding_view_types">form,tree</field>
+    </record>
+
+    <!-- CNC Report Action (for reference/copying elements) -->
+    <record id="action_report_fertigungsauftrag_c" model="ir.actions.report">
+        <field name="name">Fertigungsauftrag C</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fa_workshop_reports.report_fertigungsauftrag_c</field>
+        <field name="report_file">fa_workshop_reports.report_fertigungsauftrag_c</field>
+        <field name="print_report_name">'FA_C - ' + (object.name or 'Unknown') + '.pdf'</field>
+        <field name="attachment_use">True</field>
+        <!-- Bind to mrp.production model so it appears in Print menu -->
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_type">report</field>
+        <field name="binding_view_types">form,tree</field>
+    </record>
+</odoo>

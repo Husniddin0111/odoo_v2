@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <record id="welding_ped_category_sep" model="z_welding.ped.category">
+            <field name="name">SEP</field>
+            <field name="z_description">Sound Engineering Practice, unterhalb Kategorisierung</field>
+        </record>
+        
+        <record id="welding_ped_category_i" model="z_welding.ped.category">
+            <field name="name">I</field>
+            <field name="z_description">geringe Gefährdung, einfache Prüfung</field>
+        </record>
+        
+        <record id="welding_ped_category_ii" model="z_welding.ped.category">
+            <field name="name">II</field>
+            <field name="z_description">mittlere Gefährdung, Notified Body</field>
+        </record>
+        
+        <record id="welding_ped_category_iii" model="z_welding.ped.category">
+            <field name="name">III</field>
+            <field name="z_description">hohe Gefährdung, umfangreiche Prüfung</field>
+        </record>
+        
+        <record id="welding_ped_category_iv" model="z_welding.ped.category">
+            <field name="name">IV</field>
+            <field name="z_description">höchste Gefährdung, umfassendste Prüfpflichten</field>
+        </record>
+        
+    </data>
+</odoo>

@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report Action for Feasibility -->
+    <record id="action_report_feasibility" model="ir.actions.report">
+        <field name="name">Machbarkeitsprüfung</field>
+        <field name="model">z_welding.feasibility</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">welding_conformity.report_feasibility</field>
+        <field name="report_file">welding_conformity.report_feasibility</field>
+        <field name="print_report_name">(object.name or 'Machbarkeitsprüfung') + '.pdf'</field>
+        <field name="attachment_use">True</field>
+        <field name="binding_model_id" ref="welding_conformity.model_z_welding_feasibility"/>
+        <field name="binding_type">report</field>
+        <field name="binding_view_types">form,tree</field>
+    </record>
+
+    <!-- Main QWeb Template for Feasibility -->
+    <template id="report_feasibility">
+        <main class="o_report_layout">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="head">
+                        <style type="text/css">
+                            /* Ultra-compact styling for single page */
+                            @font-face {
+                                font-family: 'ReportSans';
+                                src: url('/web/static/src/fonts/DejaVuSans.ttf') format('truetype');
+                                font-weight: normal;
+                                font-style: normal;
+                            }
+                            /* Base Styles */
+                            body { font-size: 9px; line-height: 1.1; margin: 0; padding: 0; }
+                            .page { margin: 0; padding: 5px; }
+                            
+                            /* Typography */
+                            h2 { font-size: 18px; margin: 0 0 3px 0; }
+                            h3, h4 { font-size: 10px; margin: 1px 0; }
+                            .h6 { font-size: 10px; font-weight: 600; margin: 1px 0; }
+                            .small { font-size: 9px; }
+                            em { font-size: 9px; }
+                            strong { font-size: 9px; }
+                            
+                            /* Bootstrap Grid System */
+                            .row { margin: 1px 0; }
+                            .col-3 { width: 23%; display: inline-block; vertical-align: top; margin: 0 1%; }
+                            .col-4 { width: 31%; display: inline-block; vertical-align: top; margin: 0 1%; }
+                            .col-5 { width: 45%; display: inline-block; vertical-align: top; font-size: 9px !important; }
+                            .col-6 { width: 48%; display: inline-block; vertical-align: top; margin: 0 1%; }
+                            .col-7 { width: 53%; display: inline-block; vertical-align: top; font-size: 9px !important; }
+                            
+                            /* Utility Classes */
+                            .mt-1 { margin-top: 2px; }
+                            .mt-2 { margin-top: 3px; }
+                            .text-center { text-align: center; }
+                            .text-muted { color: #666; }
+                        </style>
+                    </t>
+                    <div class="page" style="font-size: 9px;">
+                        <h2 class="text-center" style="font-size: 18px; margin: 0 0 3px 0;">Schweisstechnische <t t-if="doc.name"><span t-esc="doc.name"/></t></h2>
+                        
+                        <!-- Basic Information Section -->
+                        <div class="row mt-1">
+                            <div class="col-6">
+                                <div class="row">
+                                    <div class="col-5">Auftrag/<br/>Sales Order</div>
+                                    <div class="col-7"><span t-esc="doc.z_sale_order_id.name or ''"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">Produkt/<br/>Product</div>
+                                    <div class="col-7"><span t-esc="doc.z_product_id.display_name or ''"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">Form/<br/>Product Form</div>
+                                    <div class="col-7"><span t-esc="doc.z_welding_product_form_id.name or ''"/></div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="row">
+                                    <div class="col-5">Zeichnungsnummer/<br/>Drawing Number</div>
+                                    <div class="col-7"><span t-esc="doc.z_drawing_number or ''"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">Index/<br/>Index</div>
+                                    <div class="col-7"><span t-esc="doc.z_index_number or ''"/></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Norm and Standards Section -->
+                        <h4 class="mt-1" style="font-size: 10px;"><strong>Normen und Standards</strong></h4>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="row">
+                                    <div class="col-5">Normenbezug/<br/>Standard Reference</div>
+                                    <div class="col-7">
+                                        <span t-if="doc.z_welding_norm_id">
+                                            <span t-esc="doc.z_welding_norm_id.name"/>
+                                        </span>
+                                        <span t-else=""></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">Klassifikationsstufe/<br/>Classification Level</div>
+                                    <div class="col-7">
+                                        <span t-if="doc.z_welding_inspection_classification_id">
+                                            <span t-esc="doc.z_welding_inspection_classification_id.name"/>
+                                        </span>
+                                        <span t-else=""></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">Prüfklasse/<br/>Test Class</div>
+                                    <div class="col-7">
+                                        <span t-if="doc.z_welding_construction_type_id">
+                                            <span t-esc="doc.z_welding_construction_type_id.name"/>
+                                        </span>
+                                        <span t-else=""></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="row">
+                                    <div class="col-5">Schweissnahtgüteklasse/<br/>Weld Quality Class</div>
+                                    <div class="col-7">
+                                        <span t-if="doc.z_welding_joint_quality_id">
+                                            <span t-esc="doc.z_welding_joint_quality_id.name"/>
+                                        </span>
+                                        <span t-else=""></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">Bewertungsgruppe/<br/>Quality Level EN ISO 5817</div>
+                                    <div class="col-7">
+                                        <span t-if="doc.z_welding_quality_level_iso5817_id">
+                                            <span t-esc="doc.z_welding_quality_level_iso5817_id.name"/>
+                                        </span>
+                                        <span t-else=""></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">DGRL Kategorie/<br/>PED Category</div>
+                                    <div class="col-7">
+                                        <span t-if="doc.z_welding_ped_category_id">
+                                            <span t-esc="doc.z_welding_ped_category_id.name"/>
+                                        </span>
+                                        <span t-else=""></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Procedure Parameters Section -->
+                        <h3 class="h6 mt-1" style="font-size: 10px;"><strong>Verfahrensparameter</strong> / <em>procedure parameters</em></h3>
+                        <t t-if="doc.z_procedure_parameter_ids">
+                            <table class="table table-sm o_main_table">
+                                <colgroup>
+                                    <col style="width:23%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                    <col style="width:11%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                    <col style="width:9%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                    <col style="width:17%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                    <col style="width:13%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                    <col style="width:14%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                    <col style="width:13%; border-bottom: 1px solid silver"/>
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                         <th style="width:23%; text-align:left; font-size: 10px; border: 1px solid silver;">Werkstoff<br/><em>Base Material</em></th>
+                                         <th style="width:11%; text-align:center; font-size: 10px; border: 1px solid silver;">Verfahren<br/><em>Welding Process</em></th>
+                                         <th style="width:9%; text-align:center; font-size: 10px; border: 1px solid silver;">Nahtart<br/><em>Joint Type</em></th>
+                                         <th style="width:17%; text-align:center; font-size: 10px; border: 1px solid silver;">Schweisszusatz<br/><em>Filler Material</em></th>
+                                         <th style="width:13%; text-align:center; font-size: 10px; border: 1px solid silver;">Schweisserpr.<br/><em>Welder Certif.</em></th>
+                                         <th style="width:14%; text-align:center; font-size: 10px; border: 1px solid silver;">Verfahrenspr.<br/><em>Proc. Qualif.</em></th>
+                                         <th style="width:13%; text-align:center; font-size: 10px; border: 1px solid silver;">Arbeitsprobe<br/><em>Work Sample</em></th>
+                                    </tr>
+                                </thead>
+                                <tbody style="font-size:9px; border: 1px solid silver;">
+                                    <tr t-foreach="doc.z_procedure_parameter_ids" t-as="param">
+                                        <td style="text-align: left; border: 1px solid silver;">
+                                            <t t-if="param.z_base_material_id">
+                                                <t t-set="din_name" t-value="param.z_base_material_id.x_name_din or ''"/>
+                                                <t t-set="x_name" t-value="param.z_base_material_id.x_name or ''"/>
+                                                <t t-set="group_names" t-value="', '.join(param.z_group_ids.mapped('name')) if param.z_group_ids else ''"/>
+                                                <t t-set="material_display" t-value="''"/>
+                                                
+                                                <!-- Build material display -->
+                                                <t t-if="din_name and x_name">
+                                                    <t t-set="material_display" t-value="din_name + ' / ' + x_name"/>
+                                                </t>
+                                                <t t-elif="din_name">
+                                                    <t t-set="material_display" t-value="din_name"/>
+                                                </t>
+                                                <t t-elif="x_name">
+                                                    <t t-set="material_display" t-value="x_name"/>
+                                                </t>
+                                                
+                                                <!-- Combine material and group -->
+                                                <t t-if="material_display and group_names">
+                                                    <span t-esc="material_display + ' / ' + group_names"/>
+                                                </t>
+                                                <t t-elif="material_display">
+                                                    <span t-esc="material_display"/>
+                                                </t>
+                                                <t t-elif="group_names">
+                                                    <span t-esc="group_names"/>
+                                                </t>
+                                                <t t-else=""></t>
+                                            </t>
+                                            <t t-else="">
+                                                <t t-set="group_names" t-value="', '.join(param.z_group_ids.mapped('name')) if param.z_group_ids else ''"/>
+                                                <t t-if="group_names">
+                                                    <span t-esc="group_names"/>
+                                                </t>
+                                                <t t-else=""></t>
+                                            </t>
+                                        </td>
+                                        <td style="text-align: center; border: 1px solid silver;"><span t-esc="(param.z_welding_procedure_id.name or '')[:9]"/></td>
+                                        <td style="text-align: center; border: 1px solid silver;"><span t-esc="', '.join(param.z_welding_joint_type_ids.mapped('name')) if param.z_welding_joint_type_ids else ''"/></td>
+                                        <td style="text-align: center; border: 1px solid silver;">
+                                            <t t-set="filler_materials" t-value="[]"/>
+                                            <t t-if="param.z_welding_filler_material_ids">
+                                                <t t-set="filler_materials" t-value="filler_materials + param.z_welding_filler_material_ids.mapped('name')"/>
+                                            </t>
+                                            <t t-if="param.z_welding_filler_material_purchase_ids">
+                                                <t t-set="filler_materials" t-value="filler_materials + param.z_welding_filler_material_purchase_ids.mapped('name')"/>
+                                            </t>
+                                            <span t-esc="', '.join(filler_materials) if filler_materials else ''"/>
+                                        </td>
+                                        <td style="text-align: center; border: 1px solid silver;"><span t-esc="', '.join(param.z_welding_certificate_template_ids.mapped('name')) if param.z_welding_certificate_template_ids else ''"/></td>
+                                        <td style="text-align: center; border: 1px solid silver;"><span t-esc="param.z_welding_procedure_qualification_id.name or ''"/></td>
+                                        <td style="text-align: center; border: 1px solid silver;"><span t-esc="param.z_welding_work_sample_id.name or ''"/></td>
+                                    </tr>
+                                    <tr t-if="not doc.z_procedure_parameter_ids">
+                                        <td colspan="7" class="text-center text-muted" style="font-size: 10px; white-space: nowrap; border: 1px solid silver;">Keine Verfahrensparameter definiert / <em>no procedure parameters available</em></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <table class="table table-sm o_main_table">
+                                <tbody style="border: 1px solid silver;">
+                                    <tr>
+                                        <td class="text-center text-muted" style="font-size: 10px; white-space: nowrap; border: 1px solid silver;">Keine Verfahrensparameter definiert / <em>no procedure parameters available</em></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <!-- Testing Methods Section -->
+                        <h3 class="h6 mt-1" style="font-size: 10px;"><strong>Prüfverfahren</strong> / <em>testing methods</em></h3>
+                        <t t-if="doc.z_welding_testing_ids">
+                            <table class="table table-sm o_main_table">
+                                <colgroup>
+                                    <col style="width:40%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                    <col style="width:15%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                    <col style="width:20%; border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                    <col style="width:25%; border-bottom: 1px solid silver"/>
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                         <th style="width:40%; text-align:left; font-size: 10px; border: 1px solid silver;">Prüfverfahren<br/><em>Testing Method</em></th>
+                                         <th style="width:15%; text-align:center; font-size: 10px; border: 1px solid silver;">Anteil<br/><em>Percentage %</em></th>
+                                         <th style="width:20%; text-align:center; font-size: 10px; border: 1px solid silver;">Durchführung<br/><em>Execution</em></th>
+                                         <th style="width:25%; text-align:center; font-size: 10px; border: 1px solid silver;">Verantwortlich<br/><em>Responsible</em></th>
+                                    </tr>
+                                </thead>
+                                <tbody style="font-size:9px; border: 1px solid silver;">
+                                    <tr t-foreach="doc.z_welding_testing_ids" t-as="test">
+                                        <td style="text-align: left; border: 1px solid silver;"><span t-esc="test.name or ''"/></td>
+                                        <td style="text-align: center; border: 1px solid silver;">
+                                            <t t-if="test.z_percentage">
+                                                <span t-esc="'{:.0f}%'.format(test.z_percentage)"/>
+                                            </t>
+                                            <t t-else=""></t>
+                                        </td>
+                                        <td style="text-align: center; border: 1px solid silver;"><span t-esc="dict(test._fields['z_source'].selection).get(test.z_source) if test.z_source else ''"/></td>
+                                        <td style="text-align: center; border: 1px solid silver;"><span t-esc="test.z_partner_id.name or ''"/></td>
+                                    </tr>
+                                    <tr t-if="not doc.z_welding_testing_ids">
+                                        <td colspan="4" class="text-center text-muted" style="font-size: 10px; white-space: nowrap; border: 1px solid silver;">Keine Prüfverfahren definiert / <em>no testing methods available</em></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <table class="table table-sm o_main_table">
+                                <tbody style="border: 1px solid silver;">
+                                    <tr>
+                                        <td class="text-center text-muted" style="font-size: 10px; white-space: nowrap; border: 1px solid silver;">Keine Prüfverfahren definiert / <em>no testing methods available</em></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <!-- Assessment Section -->
+                        <h4 class="mt-1" style="font-size: 10px;"><strong>Bewertung</strong></h4>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="row">
+                                    <div class="col-5">mit Abnahme/<br/>With Acceptance</div>
+                                    <div class="col-7">
+                                        <span t-if="doc.z_with_conformity">
+                                            <span t-esc="dict(doc._fields['z_with_conformity'].selection).get(doc.z_with_conformity)"/>
+                                        </span>
+                                        <span t-else=""></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">Abnahme durch/<br/>Accepted by</div>
+                                    <div class="col-7">
+                                        <span t-if="doc.z_conformity_confirmed_by_id">
+                                            <span t-esc="doc.z_conformity_confirmed_by_id.name"/>
+                                        </span>
+                                        <span t-else=""></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">zusätzliche Kosten/<br/>Additional Costs</div>
+                                    <div class="col-7">
+                                        <span t-if="doc.z_extra_costs">
+                                            <span t-esc="dict(doc._fields['z_extra_costs'].selection).get(doc.z_extra_costs)"/>
+                                        </span>
+                                        <span t-else=""></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="row">
+                                    <div class="col-5">sofort herstellbar/<br/>Immediately Producible</div>
+                                    <div class="col-7">
+                                        <span t-if="doc.z_is_immediately_producible">
+                                            <span t-esc="dict(doc._fields['z_is_immediately_producible'].selection).get(doc.z_is_immediately_producible)"/>
+                                        </span>
+                                        <span t-else=""></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">herstellbar m. Mehraufwand/<br/>Producible with Extra Effort</div>
+                                    <div class="col-7">
+                                        <span t-if="doc.z_extra_effort_required">
+                                            <span t-esc="dict(doc._fields['z_extra_effort_required'].selection).get(doc.z_extra_effort_required)"/>
+                                        </span>
+                                        <span t-else=""></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">zusätzlicher Zeitaufwand (h)/<br/>Additional Time Effort (h)</div>
+                                    <div class="col-7">
+                                        <span t-if="doc.z_extra_effort_duration_hours">
+                                            <span t-esc="doc.z_extra_effort_duration_hours"/>
+                                        </span>
+                                        <span t-else=""></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">zusätzliche Kosten ca./<br/>Additional Costs approx.</div>
+                                    <div class="col-7">
+                                        <span t-if="doc.z_extra_effort_costs">
+                                            <span t-esc="'CHF {:,.2f}'.format(doc.z_extra_effort_costs).replace(',', &quot;'&quot;)"/>
+                                        </span>
+                                        <span t-else=""></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notes Section -->
+                        <h4 class="mt-1" style="font-size: 10px;"><strong>Bemerkungen und Notizen</strong></h4>
+                        <div class="mt-1">
+                            <t t-if="doc.z_notes">
+                                <div t-field="doc.z_notes"/>
+                            </t>
+                            <t t-else="">
+                                <p><em>Keine Bemerkungen vorhanden.</em></p>
+                            </t>
+                        </div>
+
+                        <!-- Signature Section -->
+                        <div class="row mt-1">
+                            <div class="col-3 text-center">
+                                <div style="height: 30px; margin-bottom: 3px; display: flex; align-items: end; justify-content: center;">
+                                </div>
+                                <div style="border-bottom: 1px solid #000; min-height: 20px; margin-bottom: 2px; display: flex; align-items: end; justify-content: center;">
+                                    <span style="margin-bottom: 2px; font-size: 8px;">Waldkirch</span>
+                                </div>
+                                <strong style="font-size: 8px;">Ort</strong><br/>
+                                <em style="font-size: 10px;">Location</em>
+                            </div>
+                            <div class="col-3 text-center">
+                                <div style="height: 30px; margin-bottom: 3px; display: flex; align-items: end; justify-content: center;">
+                                </div>
+                                <div style="border-bottom: 1px solid #000; min-height: 20px; margin-bottom: 2px; display: flex; align-items: end; justify-content: center;">
+                                    <span style="margin-bottom: 2px; font-size: 8px;">
+                                        <t t-if="doc.z_date">
+                                            <t t-set="_d" t-value="doc.z_date"/>
+                                            <span t-esc="_d.strftime('%d.%m.%Y')"/>
+                                        </t>
+                                        <t t-else="">___________</t>
+                                    </span>
+                                </div>
+                                <strong style="font-size: 8px;">Datum</strong><br/>
+                                <em style="font-size: 10px;">Date</em>
+                            </div>
+                            <div class="col-3 text-center">
+                                <div style="height: 30px; margin-bottom: 3px; display: flex; align-items: end; justify-content: center;">
+                                    <t t-if="doc.z_signature_performed_by">
+                                        <img t-att-src="image_data_uri(doc.z_signature_performed_by)" style="max-width: 60px; max-height: 30px; object-fit: contain; border: 1px solid #ccc; padding: 1px;"/>
+                                    </t>
+                                </div>
+                                <div style="border-bottom: 1px solid #000; min-height: 20px; margin-bottom: 2px; display: flex; align-items: end; justify-content: center;">
+                                    <span style="margin-bottom: 2px; font-size: 8px;">
+                                        <t t-esc="doc.z_done_by_id.name or '___________'"/>
+                                    </span>
+                                </div>
+                                <strong style="font-size: 8px;">Durchgeführt von</strong><br/>
+                                <em style="font-size: 10px;">Performed by</em><br/>
+                                <small style="font-size: 10px;"><t t-esc="doc.z_done_by_role or ''"/></small>
+                            </div>
+                            <div class="col-3 text-center">
+                                <div style="height: 30px; margin-bottom: 3px; display: flex; align-items: end; justify-content: center;">
+                                </div>
+                                <div style="border-bottom: 1px solid #000; min-height: 20px; margin-bottom: 2px; display: flex; align-items: end; justify-content: center;">
+                                    <span style="margin-bottom: 2px; font-size: 8px;">
+                                        <t t-esc="doc.z_approved_by_id.name or '___________'"/>
+                                    </span>
+                                </div>
+                                <strong style="font-size: 8px;">Freigaben durch</strong><br/>
+                                <em style="font-size: 10px;">Approved by</em><br/>
+                                <small style="font-size: 10px;"><t t-esc="doc.z_approved_by_role or ''"/></small>
+                            </div>
+                        </div>
+                        <div class="row mt-1">
+                            <div class="col-4">
+                                <small style="font-size: 7px;">Version September 2025 1</small>
+                            </div>
+                            <div class="col-4 text-center">
+                                <small style="font-size: 7px;">SEG</small>
+                            </div>
+                            <div class="col-4 text-center">
+                               <small style="font-size: 7px;">Form_020</small>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </main>
+    </template>
+</odoo>

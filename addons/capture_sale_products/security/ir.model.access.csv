@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_project_task_items_user,access_project_task_items_user,model_project_task_items,base.group_user,1,1,1,1
+access_capture_product,access_capture_product,model_capture_product,base.group_user,1,1,1,1
+access_capture_product_items,access_capture_product_items,model_capture_product_items,base.group_user,1,1,1,1
+access_capture_product_instructions_wizard,access_capture_product_instructions_wizard,model_capture_product_instructions_wizard,base.group_user,1,1,1,1
+access_capture_manufacture_step,access_capture_manufacture_step,model_capture_manufacture_step,base.group_user,1,1,1,1

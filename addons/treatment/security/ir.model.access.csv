@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_x_treatment_user,x_treatment_user,model_x_treatment,treatment.group_treatment_user,1,1,1,1
+access_x_treatment_admin,x_treatment_admin,model_x_treatment,base.group_system,1,1,1,1

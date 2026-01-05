@@ -1,0 +1,59 @@
+<odoo>
+
+    <!-- ===================== Form view===================== -->
+    <record id="default_form_view_fo_1640d7c5-7ce2-4a4d-a97b-298b971fccbd" model="ir.ui.view">
+        <field name="name">Default form view for ir.model(1400,)</field>
+        <field name="model">x_bb_component</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet string="Kesselbuch Komponente">
+                    <group col="4">
+                        <field name="x_name"/>
+                        <separator/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ===================== INHERITANCE===================== -->
+    <record id="odoo_studio_default__05d756fe-6bc5-47aa-9b18-18b12b696d36" model="ir.ui.view">
+        <field name="name">Odoo Studio: Default form view for ir.model(1400,) customization</field>
+        <field name="model">x_bb_component</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="default_form_view_fo_1640d7c5-7ce2-4a4d-a97b-298b971fccbd"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form[1]/sheet[1]" position="after">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ===================== windows action===================== -->
+    <record id="komponente_58c6dae0-9d0d-4f97-a3a4-516f5a867a45" model="ir.actions.act_window">
+        <field name="name">Komponente</field>
+        <field name="res_model">x_bb_component</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Dies ist Ihre neue Aktion.
+            </p>
+            <p>
+                Standardmäßig enthält sie eine Listen- und eine Formularansicht und möglicherweise
+                andere Ansichtstypen, je nachdem, welche Optionen Sie für Ihr Modell gewählt haben.
+            </p>
+            <p>
+                Sie können mit der Anpassung dieser Bildschirme beginnen, indem Sie auf das
+                Studio-Symbol
+                oben rechts klicken (können Sie auch diese Hilfemeldung dort anpassen).
+            </p>
+        </field>
+    </record>
+
+</odoo>

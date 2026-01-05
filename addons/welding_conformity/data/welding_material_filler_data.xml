@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <record id="welding_material_filler_fm1" model="z_welding.material.filler">
+            <field name="z_abbreviation">FM1</field>
+            <field name="name">Unlegierte Stähle</field>
+        </record>
+        
+        <record id="welding_material_filler_fm2" model="z_welding.material.filler">
+            <field name="z_abbreviation">FM2</field>
+            <field name="name">Hochfeste Stähle</field>
+        </record>
+        
+        <record id="welding_material_filler_fm3" model="z_welding.material.filler">
+            <field name="z_abbreviation">FM3</field>
+            <field name="name">Niedriglegierte Stähle</field>
+        </record>
+        
+        <record id="welding_material_filler_fm4" model="z_welding.material.filler">
+            <field name="z_abbreviation">FM4</field>
+            <field name="name">Legierte Stähle</field>
+        </record>
+        
+        <record id="welding_material_filler_fm5" model="z_welding.material.filler">
+            <field name="z_abbreviation">FM5</field>
+            <field name="name">Nichtrostende Stähle</field>
+        </record>
+        
+        <record id="welding_material_filler_fm6" model="z_welding.material.filler">
+            <field name="z_abbreviation">FM6</field>
+            <field name="name">Nickelbasislegierungen</field>
+        </record>
+        
+        <record id="welding_material_filler_fm7" model="z_welding.material.filler">
+            <field name="z_abbreviation">FM7</field>
+            <field name="name">Kupferbasislegierungen</field>
+        </record>
+        
+        <record id="welding_material_filler_fm8" model="z_welding.material.filler">
+            <field name="z_abbreviation">FM8</field>
+            <field name="name">Aluminiumlegierungen</field>
+        </record>
+        
+        <record id="welding_material_filler_fm9" model="z_welding.material.filler">
+            <field name="z_abbreviation">FM9</field>
+            <field name="name">Titanlegierungen</field>
+        </record>
+        
+        <record id="welding_material_filler_fm10" model="z_welding.material.filler">
+            <field name="z_abbreviation">FM10</field>
+            <field name="name">Speziallegierungen</field>
+        </record>
+        
+        <record id="welding_material_filler_fm11" model="z_welding.material.filler">
+            <field name="z_abbreviation">FM11</field>
+            <field name="name">Füllmaterial für Gusswerkstoffe</field>
+        </record>
+        
+        <record id="welding_material_filler_fm12" model="z_welding.material.filler">
+            <field name="z_abbreviation">FM12</field>
+            <field name="name">Füllmaterial für Buntmetalle</field>
+        </record>
+        
+        <record id="welding_material_filler_fm13" model="z_welding.material.filler">
+            <field name="z_abbreviation">FM13</field>
+            <field name="name">Füllmaterial für Sonderanwendungen</field>
+        </record>
+        
+    </data>
+</odoo>

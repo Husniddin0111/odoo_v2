@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="x_helpdesk_activities_form_view_inherit" model="ir.ui.view">
+        <field name="name">x_helpdesk_activities.view.form.inherit.aerni.helpdesk.extention</field>
+        <field name="model">x_helpdesk_activities</field>
+        <field name="inherit_id" ref="__export__.ir_ui_view_4869_81cd412a"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='x_note']" position="after">
+                <field name="x_target_role_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_x_roles_tree" model="ir.ui.view">
+        <field name="name">x.roles.tree</field>
+        <field name="model">x_roles</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="x_name" optional="show"/>
+                <field name="x_responsible" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_x_roles_form" model="ir.ui.view">
+        <field name="name">x.roles.form</field>
+        <field name="model">x_roles</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="x_name"/>
+                        <field name="x_responsible"/>
+                        <field name="x_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_x_roles" model="ir.actions.act_window">
+        <field name="name">Rollen</field>
+        <field name="res_model">x_roles</field>
+        <field name="view_mode">tree,form</field>
+        <field name="mobile_view_mode">kanban</field>
+        <field name="view_ids"
+               eval="[(5, 0, 0),
+                          (0, 0, {'view_mode': 'tree', 'view_id': ref('view_x_roles_tree')}),
+                          (0, 0, {'view_mode': 'form', 'view_id': ref('view_x_roles_form')})]"/>
+    </record>
+
+    <menuitem id="menu_x_roles" name="Rollen" parent="helpdesk.helpdesk_menu_config" action="action_x_roles"
+              sequence="4"/>
+</odoo>

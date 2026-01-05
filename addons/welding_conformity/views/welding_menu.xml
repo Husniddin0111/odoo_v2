@@ -1,0 +1,526 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Main Menu -->
+    <menuitem id="menu_welding_conformity_root" 
+              name="Schweissfachmann" 
+              parent="mrp.menu_mrp_root" 
+              groups="welding_conformity.group_welding_conformity_user"
+              sequence="50"/>
+
+    <!-- Machbarkeitsprüfung -->
+    <menuitem id="menu_welding_feasibility" 
+              name="Machbarkeitsprüfung" 
+              parent="menu_welding_conformity_root" 
+              sequence="10"/>
+
+    <record id="action_welding_feasibility" model="ir.actions.act_window">
+        <field name="name">Machbarkeitsprüfung</field>
+        <field name="res_model">z_welding.feasibility</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Erstellen Sie eine neue Machbarkeitsprüfung für Schweissarbeiten
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_welding_feasibility_main" 
+              name="Machbarkeitsprüfung" 
+              parent="menu_welding_feasibility" 
+              action="action_welding_feasibility" 
+              sequence="10"/>
+
+    <record id="action_welding_feasibility_template" model="ir.actions.act_window">
+        <field name="name">Prüfverfahren Vorlage</field>
+        <field name="res_model">z_welding.feasibility.template</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_feasibility_template" 
+              name="Prüfverfahren Vorlage" 
+              parent="menu_welding_feasibility" 
+              action="action_welding_feasibility_template" 
+              sequence="20"/>
+
+    <record id="action_welding_feasibility_testing" model="ir.actions.act_window">
+        <field name="name">Prüfverfahren</field>
+        <field name="res_model">z_welding.feasibility.testing</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_feasibility_testing" 
+              name="Prüfverfahren" 
+              parent="menu_welding_feasibility" 
+              action="action_welding_feasibility_testing" 
+              sequence="30"/>
+
+    <record id="action_welding_feasibility_procedure_parameter" model="ir.actions.act_window">
+        <field name="name">Machbarkeitsprüfung Verfahrensparameter</field>
+        <field name="res_model">z_welding.feasibility.procedure_parameter</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Erstellen Sie neue Verfahrensparameter für Machbarkeitsprüfungen
+            </p>
+        </field>
+    </record>
+
+    <record id="action_welding_feasibility_procedure_parameter_template" model="ir.actions.act_window">
+        <field name="name">Verfahrensparameter Vorlagen</field>
+        <field name="res_model">z_welding.feasibility.procedure_parameter.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Erstellen Sie Vorlagen für Verfahrensparameter
+            </p>
+        </field>
+    </record>
+
+    
+
+    <menuitem id="menu_welding_feasibility_procedure_parameter_template" 
+              name="Verfahrensparameter Vorlagen" 
+              parent="menu_welding_feasibility" 
+              action="action_welding_feasibility_procedure_parameter_template" 
+              sequence="45"/>
+
+
+    <menuitem id="menu_welding_feasibility_procedure_parameter" 
+              name="Verfahrensparameter" 
+              parent="menu_welding_feasibility" 
+              action="action_welding_feasibility_procedure_parameter" 
+              sequence="40"/>
+
+
+    <!-- Technische Spezifikationen -->
+    <menuitem id="menu_welding_technical" 
+              name="Technische Spezifikationen" 
+              parent="menu_welding_conformity_root" 
+              sequence="20"/>
+
+    <record id="action_welding_product_form" model="ir.actions.act_window">
+        <field name="name">Produktform</field>
+        <field name="res_model">z_welding.product.form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_product_form" 
+              name="Produktform" 
+              parent="menu_welding_technical" 
+              action="action_welding_product_form" 
+              sequence="10"/>
+
+    <record id="action_welding_fugal_form" model="ir.actions.act_window">
+        <field name="name">Fugenform</field>
+        <field name="res_model">z_welding.fugal.form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_fugal_form" 
+              name="Fugenform" 
+              parent="menu_welding_technical" 
+              action="action_welding_fugal_form" 
+              sequence="20"/>
+
+    <record id="action_welding_procedure" model="ir.actions.act_window">
+        <field name="name">Schweissverfahren</field>
+        <field name="res_model">z_welding.procedure</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_procedure" 
+              name="Schweissverfahren" 
+              parent="menu_welding_technical" 
+              action="action_welding_procedure" 
+              sequence="30"/>
+
+    <record id="action_welding_arc_type" model="ir.actions.act_window">
+        <field name="name">Lichtbogenarten</field>
+        <field name="res_model">z_welding.arc.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_arc_type" 
+              name="Lichtbogenarten" 
+              parent="menu_welding_technical" 
+              action="action_welding_arc_type" 
+              sequence="40"/>
+
+    <record id="action_weld_execution_type" model="ir.actions.act_window">
+        <field name="name">Nahtausführung</field>
+        <field name="res_model">z_weld.execution.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_weld_execution_type" 
+              name="Nahtausführung" 
+              parent="menu_welding_technical" 
+              action="action_weld_execution_type" 
+              sequence="50"/>
+
+    <!-- Schweissanweisungen -->
+    <menuitem id="menu_welding_specifications" 
+              name="Schweissanweisungen" 
+              parent="menu_welding_conformity_root" 
+              sequence="30"/>
+
+    <record id="action_welding_procedure_specification" model="ir.actions.act_window">
+        <field name="name">Schweissanweisung (WPS)</field>
+        <field name="res_model">z_welding.procedure.specification</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Erstellen Sie eine neue Schweissanweisung (WPS)
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_welding_procedure_specification" 
+              name="Schweissanweisung (WPS)" 
+              parent="menu_welding_specifications" 
+              action="action_welding_procedure_specification" 
+              sequence="10"/>
+
+    <menuitem id="menu_welding_procedure_qualification" 
+              name="Verfahrensprüfung (VP)" 
+              parent="menu_welding_specifications" 
+              action="welding_procedure_qualification_action" 
+              sequence="15"/>
+
+    <record id="action_welding_procedure_specification_images" model="ir.actions.act_window">
+        <field name="name">Schweissanweisung-Bilder</field>
+        <field name="res_model">z_welding.procedure.specification.images</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_procedure_specification_images" 
+              name="Schweissanweisung-Bilder" 
+              parent="menu_welding_specifications" 
+              action="action_welding_procedure_specification_images" 
+              sequence="20"/>
+
+    <!-- Materialien -->
+    <menuitem id="menu_welding_materials" 
+              name="Materialien" 
+              parent="menu_welding_conformity_root" 
+              sequence="40"/>
+
+    <record id="action_x_ipk_material" model="ir.actions.act_window">
+        <field name="name">Grundwerkstoff</field>
+        <field name="res_model">x_ipk_material</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_x_ipk_material" 
+              name="Grundwerkstoff" 
+              parent="menu_welding_materials" 
+              action="action_x_ipk_material" 
+              sequence="10"/>
+
+    <record id="action_welding_material_filler" model="ir.actions.act_window">
+        <field name="name">Zusatzwerkstoff</field>
+        <field name="res_model">z_welding.material.filler</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_material_filler" 
+              name="Zusatzwerkstoff" 
+              parent="menu_welding_materials" 
+              action="action_welding_material_filler" 
+              sequence="20"/>
+
+    <record id="action_welding_material_filler_detail" model="ir.actions.act_window">
+        <field name="name">Zusatzwerkstoff Detail</field>
+        <field name="res_model">z_welding.material.filler.detail</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_material_filler_detail" 
+              name="Zusatzwerkstoff Detail" 
+              parent="menu_welding_materials" 
+              action="action_welding_material_filler_detail" 
+              sequence="25"/>
+
+    <record id="action_welding_material_filler_purchase" model="ir.actions.act_window">
+        <field name="name">Zusatzwerkstoff Einkauf</field>
+        <field name="res_model">z_welding.material.filler.purchase</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_material_filler_purchase" 
+              name="Zusatzwerkstoff Einkauf" 
+              parent="menu_welding_materials" 
+              action="action_welding_material_filler_purchase" 
+              sequence="30"/>
+
+    <record id="action_welding_gas" model="ir.actions.act_window">
+        <field name="name">Gas</field>
+        <field name="res_model">z_welding.gas</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_gas" 
+              name="Gas" 
+              parent="menu_welding_materials" 
+              action="action_welding_gas" 
+              sequence="40"/>
+
+    <record id="action_welding_electrode" model="ir.actions.act_window">
+        <field name="name">Elektrode</field>
+        <field name="res_model">z_welding.electrode</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_electrode" 
+              name="Elektrode" 
+              parent="menu_welding_materials" 
+              action="action_welding_electrode" 
+              sequence="50"/>
+
+    <!-- Schweisserprüfungen -->
+    <menuitem id="menu_welding_certificates" 
+              name="Schweisserprüfungen" 
+              parent="menu_welding_conformity_root" 
+              sequence="50"/>
+
+    <record id="action_welding_certificate_template" model="ir.actions.act_window">
+        <field name="name">Schweisserprüfung Vorlage</field>
+        <field name="res_model">z_welding.certificate.template</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_certificate_template" 
+              name="Schweisserprüfung Vorlage" 
+              parent="menu_welding_certificates" 
+              action="action_welding_certificate_template" 
+              sequence="10"/>
+
+    <record id="action_welding_certificate_employee" model="ir.actions.act_window">
+        <field name="name">Schweisserprüfung</field>
+        <field name="res_model">z_welding.certificate.employee</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_certificate_employee" 
+              name="Schweisserprüfung" 
+              parent="menu_welding_certificates" 
+              action="action_welding_certificate_employee" 
+              sequence="20"/>
+
+    <record id="action_welding_work_sample" model="ir.actions.act_window">
+        <field name="name">Arbeitsprobe</field>
+        <field name="res_model">z_welding.work.sample</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_work_sample" 
+              name="Arbeitsprobe" 
+              parent="menu_welding_certificates" 
+              action="action_welding_work_sample" 
+              sequence="30"/>
+
+    <record id="action_welding_signing" model="ir.actions.act_window">
+        <field name="name">Unterzeichnungen</field>
+        <field name="res_model">z_welding.signing</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_signing" 
+              name="Unterzeichnungen" 
+              parent="menu_welding_certificates" 
+              action="action_welding_signing" 
+              sequence="35"/>
+
+    <record id="action_welding_procedure_qualification" model="ir.actions.act_window">
+        <field name="name">Verfahrensprüfung (VP)</field>
+        <field name="res_model">z_welding.procedure.qualification</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_procedure_qualification" 
+              name="Verfahrensprüfung (VP)" 
+              parent="menu_welding_certificates" 
+              action="action_welding_procedure_qualification" 
+              sequence="40"/>
+
+    <!-- Klassifikationen -->
+    <menuitem id="menu_welding_classifications" 
+              name="Klassifikationen" 
+              parent="menu_welding_conformity_root" 
+              sequence="60"/>
+
+    <record id="action_welding_inspection_classification" model="ir.actions.act_window">
+        <field name="name">Klassifikationsstufe</field>
+        <field name="res_model">z_welding.inspection.classification</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_inspection_classification" 
+              name="Klassifikationsstufe" 
+              parent="menu_welding_classifications" 
+              action="action_welding_inspection_classification" 
+              sequence="10"/>
+
+    <record id="action_welding_construction_type" model="ir.actions.act_window">
+        <field name="name">Prüfklasse</field>
+        <field name="res_model">z_welding.construction.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_construction_type" 
+              name="Prüfklasse" 
+              parent="menu_welding_classifications" 
+              action="action_welding_construction_type" 
+              sequence="20"/>
+
+    <record id="action_welding_feasibility_group" model="ir.actions.act_window">
+        <field name="name">Gruppe Überprüfung</field>
+        <field name="res_model">z_welding.feasibility.group</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_feasibility_group" 
+              name="Gruppe Überprüfung" 
+              parent="menu_welding_classifications" 
+              action="action_welding_feasibility_group" 
+              sequence="30"/>
+
+    <!-- Normen -->
+    <menuitem id="menu_welding_norms" 
+              name="Normen" 
+              parent="menu_welding_conformity_root" 
+              sequence="70"/>
+
+    <record id="action_welding_norm" model="ir.actions.act_window">
+        <field name="name">Normen</field>
+        <field name="res_model">z_welding.norm</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_norm" 
+              name="Normen" 
+              parent="menu_welding_norms" 
+              action="action_welding_norm" 
+              sequence="10"/>
+
+    <record id="action_welding_norm_classification" model="ir.actions.act_window">
+        <field name="name">Normen und Klassifikationen</field>
+        <field name="res_model">z_welding.norm.classification</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Erstellen Sie Klassifikationen für Normen
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_welding_norm_classification" 
+              name="Normen und Klassifikationen" 
+              parent="menu_welding_norms" 
+              action="action_welding_norm_classification" 
+              sequence="20"/>
+
+    <record id="action_welding_quality_level_iso5817" model="ir.actions.act_window">
+        <field name="name">Bewertungsgruppe EN ISO 5817</field>
+        <field name="res_model">z_welding.quality.level.iso5817</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_quality_level_iso5817" 
+              name="Bewertungsgruppe EN ISO 5817" 
+              parent="menu_welding_norms" 
+              action="action_welding_quality_level_iso5817" 
+              sequence="30"/>
+
+    <record id="action_welding_ped_category" model="ir.actions.act_window">
+        <field name="name">DGRL-Kategorie</field>
+        <field name="res_model">z_welding.ped.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_ped_category" 
+              name="DGRL-Kategorie" 
+              parent="menu_welding_norms" 
+              action="action_welding_ped_category" 
+              sequence="40"/>
+
+    <record id="action_welding_position_iso6947" model="ir.actions.act_window">
+        <field name="name">Schweissposition ISO 6947</field>
+        <field name="res_model">z_welding.position.iso6947</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="welding_position_iso6947_search_view"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Erstellen Sie eine neue Schweissposition nach ISO 6947
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_welding_position_iso6947" 
+              name="Schweissposition ISO 6947" 
+              parent="menu_welding_norms" 
+              action="action_welding_position_iso6947" 
+              sequence="50"/>
+
+    <!-- Schweissnähte -->
+    <menuitem id="menu_welding_joints" 
+              name="Schweissnähte" 
+              parent="menu_welding_conformity_root" 
+              sequence="80"/>
+
+    <record id="action_welding_joint_type" model="ir.actions.act_window">
+        <field name="name">Schweissnahtarten</field>
+        <field name="res_model">z_welding.joint.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_joint_type" 
+              name="Schweissnahtarten" 
+              parent="menu_welding_joints" 
+              action="action_welding_joint_type" 
+              sequence="10"/>
+
+    <record id="action_welding_joint_specification" model="ir.actions.act_window">
+        <field name="name">Schweissnaht Spezifikation</field>
+        <field name="res_model">z_welding.joint.specification</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_joint_specification" 
+              name="Schweissnaht Spezifikation" 
+              parent="menu_welding_joints" 
+              action="action_welding_joint_specification" 
+              sequence="20"/>
+
+    <record id="action_welding_joint_specification_current_type" model="ir.actions.act_window">
+        <field name="name">Schweissnaht Polung</field>
+        <field name="res_model">z_welding.joint.specification.current_type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_joint_specification_current_type" 
+              name="Schweissnaht Polung" 
+              parent="menu_welding_joints" 
+              action="action_welding_joint_specification_current_type" 
+              sequence="30"/>
+
+    <record id="action_welding_joint_quality" model="ir.actions.act_window">
+        <field name="name">Schweissnahtgüteklasse</field>
+        <field name="res_model">z_welding.joint.quality</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_welding_joint_quality" 
+              name="Schweissnahtgüteklasse" 
+              parent="menu_welding_joints" 
+              action="action_welding_joint_quality" 
+              sequence="40"/>
+
+    <menuitem id="menu_welding_joint_preparation" 
+              name="Nahtvorbereitung" 
+              parent="menu_welding_joints" 
+              action="action_welding_joint_preparation" 
+              sequence="50"/>
+
+</odoo>

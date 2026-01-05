@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- User Signature Views -->
+    <record id="user_signature_form_view" model="ir.ui.view">
+        <field name="name">x_user.signature.form</field>
+        <field name="model">x_user.signature</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="x_user" readonly="1"/>
+                        <field name="x_signature" widget="signature" string="Ihre Unterschrift"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Speichern" special="save" type="object" class="btn-primary"/>
+                    <button string="Abbrechen" special="cancel" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_user_signature" model="ir.actions.act_window">
+        <field name="name">Benutzer Unterschriften</field>
+        <field name="res_model">x_user.signature</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Welding Joint Type Views -->
+    <record id="welding_joint_type_tree_view" model="ir.ui.view">
+        <field name="name">welding.joint.type.tree</field>
+        <field name="model">z_welding.joint.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="z_abbreviation"/>
+                <field name="name"/>
+                <field name="z_mit_hv"/>
+                <field name="display_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_joint_type_form_view" model="ir.ui.view">
+        <field name="name">welding.joint.type.form</field>
+        <field name="model">z_welding.joint.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_abbreviation"/>
+                        <field name="z_mit_hv"/>
+                        <field name="display_name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Joint Specification Views -->
+    <record id="welding_joint_specification_tree_view" model="ir.ui.view">
+        <field name="name">welding.joint.specification.tree</field>
+        <field name="model">z_welding.joint.specification</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_welding_bead_ids" widget="many2many_tags"/>
+                <field name="z_welding_filler_diameter"/>
+                <field name="z_amperage_min"/>
+                <field name="z_amperage_max"/>
+                <field name="z_tension_min"/>
+                <field name="z_tension_max"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_joint_specification_form_view" model="ir.ui.view">
+        <field name="name">welding.joint.specification.form</field>
+        <field name="model">z_welding.joint.specification</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Grunddaten">
+                            <field name="name"/>
+                            <field name="z_welding_bead_ids" widget="many2many_tags"/>
+                            <field name="z_welding_filler_diameter"/>
+                            <field name="z_current_type_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Stromstärke">
+                            <field name="z_amperage_min"/>
+                            <field name="z_amperage_max"/>
+                        </group>
+                        <group string="Spannung">
+                            <field name="z_tension_min"/>
+                            <field name="z_tension_max"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Draht-Vorschub">
+                            <field name="z_wire_feed_min"/>
+                            <field name="z_wire_feed_max"/>
+                        </group>
+                        <group string="Vorschubgeschwindigkeit">
+                            <field name="z_feed_rate_min"/>
+                            <field name="z_feed_rate_max"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Streckenenergie">
+                            <field name="z_heat_input_min"/>
+                            <field name="z_heat_input_max"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Joint Specification Current Type Views -->
+    <record id="welding_joint_specification_current_type_tree_view" model="ir.ui.view">
+        <field name="name">welding.joint.specification.current_type.tree</field>
+        <field name="model">z_welding.joint.specification.current_type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="z_abbreviation"/>
+                <field name="name"/>
+                <field name="display_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_joint_specification_current_type_form_view" model="ir.ui.view">
+        <field name="name">welding.joint.specification.current_type.form</field>
+        <field name="model">z_welding.joint.specification.current_type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_abbreviation"/>
+                        <field name="display_name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Joint Quality Views -->
+    <record id="welding_joint_quality_tree_view" model="ir.ui.view">
+        <field name="name">welding.joint.quality.tree</field>
+        <field name="model">z_welding.joint.quality</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_description"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_joint_quality_form_view" model="ir.ui.view">
+        <field name="name">welding.joint.quality.form</field>
+        <field name="model">z_welding.joint.quality</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

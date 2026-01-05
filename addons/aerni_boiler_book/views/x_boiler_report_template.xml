@@ -1,0 +1,222 @@
+<odoo>
+    <!--====================================== Kesselbuch Report ======================================================-->
+
+    <!--============ Document report for Kesselbuch ==========================-->
+    <template id="studio_report_docume_929b52e3-2601-4cb3-b6bf-60f775fa4f41_document">
+        <t t-name="studio_report_document">
+            <div class="page">
+                <style>
+                    body {
+                    position: relative;
+                    }
+                    .corner-circle {
+                    position: absolute;
+                    width: 5mm;
+                    height: 5mm;
+                    border: 1px solid #000; /* Outline with a solid border */
+                    background-color: transparent; /* Circle color */
+                    border-radius: 50%; /* Makes it a circle */
+                    }
+                    /* Positioning Circles */
+                    .top-left {
+                    top: 6mm;
+                    left: 6mm;
+                    }
+                    .top-right {
+                    top: 6mm;
+                    right: 6mm;
+                    }
+                    .bottom-left {
+                    left: 6mm;
+                    }
+                    .bottom-right {
+                    right: 6mm;
+                    }
+                    .table th,
+                    .table td {
+                    border-left: hidden !important;
+                    border-right: hidden !important;
+                    }
+                </style>
+                <div style="text-align: center;">
+                    <img t-if="doc.x_company.logo" t-att-src="image_data_uri(doc.x_company.logo)"
+                         alt="Logo"
+                         style="width: 150px; height: 45px;"/>
+                    <br/>
+                </div>
+                <br/>
+                <div style="text-align: center; font-size: larger;">
+                    <t t-esc="doc.x_company.street"/>
+                    <t t-esc="doc.x_company.street2"/>
+                    <t t-esc="doc.x_company.city"/>
+                    <t t-esc="doc.x_company.state_id.name"/>
+                    <br/>
+                    <t t-esc="doc.x_company.zip"/>
+                    <span style="margin-left: 10px;"/>
+                    <t t-esc="doc.x_company.country_id.name"/>
+                </div>
+                <div style="text-align: center; font-size: x-large; font-weight: bold;">
+                    <t t-esc="doc.x_company.vat"/>
+                </div>
+                <div class="corner-circle top-left"/>
+                <div class="corner-circle top-right"/>
+                <!-- Main report content -->
+                <br/>
+                <br/>
+                <!--<h1>Report Title</h1>            -->
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th style="text-align: left;">Name</th>
+                            <th style="text-align: left;">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bauart</td>
+                            <td>
+                                <t t-esc="dict(doc._fields['x_boiler_type'].selection).get(doc.x_boiler_type)"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Abgaswärmetauscher</td>
+                            <td>
+                                <t t-esc="dict(doc._fields['x_heat_exchanger'].selection).get(doc.x_heat_exchanger)"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Typ</td>
+                            <td>
+                                <t t-esc="doc.x_boiler_model.x_name"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Bauausführung</td>
+                            <td>
+                                <t t-esc="dict(doc._fields['x_installation_type'].selection).get(doc.x_installation_type)"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Herstelljahr</td>
+                            <td>
+                                <t t-esc="doc.x_manufacturing_year"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Herstell-Nr.</td>
+                            <td>
+                                <t t-esc="doc.x_manufacturing_number.name"/>
+                            </td>
+                        </tr>
+                        <tr style="border-bottom: hidden !important;">
+                            <td>
+                                <div class="corner-circle bottom-left"/>
+                            </td>
+                            <td>
+                                <div class="corner-circle bottom-right"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <!-- ================= Main Report Template for Kesselbugh===================   -->
+    <template id="studio_main_report_0b13eee6-e09b-449e-8cdf-d85f31b9cbb1">
+        <t t-name="studio_main_report">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <t t-call="aerni_boiler_book.studio_report_docume_929b52e3-2601-4cb3-b6bf-60f775fa4f41_document"/>
+                    <p style="page-break-after: always;"/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!--=============== Paper format for kesselbuch Report============-->
+    <record id="report_paperformat_13_332002d3" model="report.paperformat">
+        <field name="name">Kesselbuch Report</field>
+        <field name="default" eval="False"/>
+        <field name="format">custom</field>
+        <field name="page_height">116</field>
+        <field name="page_width">85</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">6.00</field>
+        <field name="margin_bottom">6.00</field>
+        <field name="margin_left">6.00</field>
+        <field name="margin_right">6.00</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">0</field>
+        <field name="disable_shrinking" eval="False"/>
+    </record>
+
+    <!--==========Report Action for Kesselbuch =========-->
+    <record id="kesselbuch_report_ceb2c484-28f1-4062-9fb4-3cb661bd44f8" model="ir.actions.report">
+        <field name="name">Kesselbuch Report</field>
+        <field name="model">x_boiler_book_bb</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="binding_model_id" ref="model_x_boiler_book_bb"/>
+        <field name="binding_type">report</field>
+        <field name="report_file">
+            aerni_boiler_book.studio_main_report_0b13eee6-e09b-449e-8cdf-d85f31b9cbb1
+        </field>
+        <field name="print_report_name">'Kesselbuch_Report_' + (object.display_name or '')</field>
+        <field name="binding_view_types">list,form</field>
+        <field name="display_name">Kesselbuch Report</field>
+        <field name="report_name">
+            aerni_boiler_book.studio_main_report_0b13eee6-e09b-449e-8cdf-d85f31b9cbb1
+        </field>
+        <field name="multi">False</field>
+        <field name="paperformat_id" ref="aerni_boiler_book.report_paperformat_13_332002d3"/>
+    </record>
+
+    <!--====================================== Inhaltsverzeichnis Report ==================================================================-->
+
+    <!--================= Document Report for Inhaltsverzeichnis =============================-->
+    <template id="studio_report_docume_1e22d549-db95-47ef-b42b-b29e03c78c47_document">
+        <t t-name="studio_report_document">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <p t-field="doc.x_list_of_contents" widget="html" style="font-size:12"
+                       t-if="doc.x_list_of_contents"/>
+                    <div class="oe_structure"/>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!--=============== Main Report for Inhaltsverzeichnis ===================================-->
+    <template id="studio_main_report_337460bc-1ed5-4cdb-8cad-b9c027c2334a">
+        <t t-name="studio_main_report">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="aerni_boiler_book.studio_report_docume_1e22d549-db95-47ef-b42b-b29e03c78c47_document"/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!--==========Report Action for Inhaltsverzeichnis =========-->
+    <record id="kesselbuch_bericht_4d7091c0-4c8a-41c7-a311-558a01f3b08e" model="ir.actions.report">
+        <field name="name">Inhaltsverzeichnis</field>
+        <field name="model">x_boiler_book_bb</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">
+            aerni_boiler_book.studio_main_report_337460bc-1ed5-4cdb-8cad-b9c027c2334a
+        </field>
+        <field name="binding_model_id" ref="model_x_boiler_book_bb"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Kesselbuch_Report_' + (object.display_name or '')</field>
+        <field name="binding_view_types">list,form</field>
+        <field name="display_name">Inhaltsverzeichnis</field>
+        <field name="report_file">
+            aerni_boiler_book.studio_main_report_337460bc-1ed5-4cdb-8cad-b9c027c2334a
+        </field>
+        <field name="multi">False</field>
+        <field name="paperformat_id" ref="base.paperformat_us"/>
+    </record>
+</odoo>
+
+

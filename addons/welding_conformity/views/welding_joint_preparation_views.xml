@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Joint Preparation Views -->
+    <record id="welding_joint_preparation_tree_view" model="ir.ui.view">
+        <field name="name">welding.joint.preparation.tree</field>
+        <field name="model">z_welding.joint.preparation</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="z_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_joint_preparation_form_view" model="ir.ui.view">
+        <field name="name">welding.joint.preparation.form</field>
+        <field name="model">z_welding.joint.preparation</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="z_name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="welding_joint_preparation_search_view" model="ir.ui.view">
+        <field name="name">welding.joint.preparation.search</field>
+        <field name="model">z_welding.joint.preparation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="z_name"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action for Joint Preparation -->
+    <record id="action_welding_joint_preparation" model="ir.actions.act_window">
+        <field name="name">Nahtvorbereitung</field>
+        <field name="res_model">z_welding.joint.preparation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Erstellen Sie eine neue Nahtvorbereitung!
+            </p>
+        </field>
+    </record>
+
+</odoo>

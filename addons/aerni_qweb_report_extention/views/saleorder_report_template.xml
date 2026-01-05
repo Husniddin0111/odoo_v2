@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit the Sale Order Report Template -->
+    <template id="report_saleorder_document_inherit" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//t[contains(@t-if, 'doc.partner_invoice_id != doc.partner_id')]" position="replace">
+            <t t-if="doc.partner_shipping_id == doc.partner_invoice_id or doc.partner_invoice_id != doc.partner_id
+            or doc.partner_shipping_id != doc.partner_invoice_id">
+                <t t-set="information_block">
+                    <div style="font-size:14px;line-height: 1.5;font-style: normal;">
+                        <strong>Rechnungsadresse:</strong>
+                        <div style="font-size:14px;line-height: 1.5;" t-field="doc.partner_invoice_id"
+                             t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;,
+                                     &quot;name&quot;, &quot;phone&quot;], &quot;no_marker&quot;: True, &quot;phone_icons&quot;: True}"/>
+                        <t t-if="doc.partner_invoice_id.email">
+                            <div>
+                                <strong>Email:</strong>
+                                <span t-esc="doc.partner_invoice_id.email"/>
+                            </div>
+                        </t>
+                        <br/>
+                        <strong>Lieferadresse:</strong>
+                        <div style="font-size:14px;line-height: 1.5;" t-field="doc.partner_shipping_id"
+                             t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;,
+                                    &quot;name&quot;, &quot;phone&quot;], &quot;no_marker&quot;: True, &quot;phone_icons&quot;: True}"/>
+                    </div>
+                </t>
+            </t>
+        </xpath>
+    </template>
+</odoo>

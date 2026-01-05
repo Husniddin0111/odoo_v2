@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+
+        <!-- Define the Kesselbuch Group under the above category -->
+        <record id="res_groups_172_ee6ac9fb" model="res.groups">
+            <field name="name">Kesselbuch</field>
+        </record>
+
+        <!-- Access for x_boiler_book_bb/kesselbuch -->
+        <record id="ir_model_access_1996_93df8009" model="ir.model.access">
+            <field name="name">Kesselbuch / x_boiler_book_bb</field>
+            <field name="model_id" ref="model_x_boiler_book_bb"/>
+            <field name="group_id" ref="aerni_boiler_book.res_groups_172_ee6ac9fb"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+
+        <!-- Access for x_bb_document/dokument -->
+        <record id="ir_model_access_1999_ed2989e0" model="ir.model.access">
+            <field name="name">Kesselbuch / x_bb_document</field>
+            <field name="model_id" ref="model_x_bb_document"/>
+            <field name="group_id" ref="aerni_boiler_book.res_groups_172_ee6ac9fb"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+
+        <!-- Access for x_bb_chapter/kapitel -->
+        <record id="ir_model_access_2391_ea54b2e1" model="ir.model.access">
+            <field name="name">Kesselbuch / x_bb_chapter</field>
+            <field name="model_id" ref="model_x_bb_chapter"/>
+            <field name="group_id" ref="aerni_boiler_book.res_groups_172_ee6ac9fb"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+
+        <!-- Access for x_bb_doctype/dokumentype -->
+        <record id="ir_model_access_1997_d32b0117" model="ir.model.access">
+            <field name="name">Kesselbuch / x_bb_doctype</field>
+            <field name="model_id" ref="model_x_bb_doctype"/>
+            <field name="group_id" ref="aerni_boiler_book.res_groups_172_ee6ac9fb"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- Access for x_bb_component/komponente -->
+        <record id="ir_model_access_1998_9c93042f" model="ir.model.access">
+            <field name="name">Kesselbuch / x_bb_component</field>
+            <field name="model_id" ref="model_x_bb_component"/>
+            <field name="group_id" ref="aerni_boiler_book.res_groups_172_ee6ac9fb"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+        <!-- Access for x_bb_component_maaccess_kesselbuch_x_bb_component_mainin/baugruppe -->
+        <record id="ir_model_access_1995_2164e498" model="ir.model.access">
+            <field name="name">Kesselbuch / x_bb_component_main</field>
+            <field name="model_id" ref="model_x_bb_component_main"/>
+            <field name="group_id" ref="aerni_boiler_book.res_groups_172_ee6ac9fb"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- Access for x_boiler_models -->
+        <record id="ir_model_access_2407_3c4771d6" model="ir.model.access">
+            <field name="name">Kesselbuch / x_boiler_models</field>
+            <field name="model_id" ref="model_x_boiler_models"/>
+            <field name="group_id" ref="aerni_boiler_book.res_groups_172_ee6ac9fb"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+    </data>
+</odoo>

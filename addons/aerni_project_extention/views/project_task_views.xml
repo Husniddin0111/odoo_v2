@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--
+    This inherited Kanban view sets the default sorting order of tasks
+    by their `date_end` field in ascending order (oldest dates first).
+
+    It specifically applies to the project.task model and affects how
+    tasks are visually ordered in the Kanban board.
+
+    This is intended for use in Produktion and CNC-Technik projects
+    to keep the most imminent tasks at the top.
+    -->
+    <record id="view_task_kanban" model="ir.ui.view">
+        <field name="name">project.task.view.kanban.inherit.project.kanban.date.sort.cnc.production</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="default_order">date_end asc</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

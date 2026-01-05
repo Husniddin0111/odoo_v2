@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.actions.server" id="action_sale_order_text_from_product">
+        <field name="sequence">1</field>
+        <field name="name">Verkaufstext von Produkt übernehmen</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_sale_text_from_product()
+        </field>
+    </record>
+</odoo>

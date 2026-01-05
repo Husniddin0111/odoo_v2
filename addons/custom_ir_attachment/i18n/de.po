@@ -1,0 +1,77 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-05 07:11+0000\n"
+"PO-Revision-Date: 2025-09-05 07:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+
+#. module: custom_ir_attachment
+#: model_terms:ir.ui.view,arch_db:custom_ir_attachment.view_product_template_form_inherit_attachments
+msgid "Attachments"
+msgstr "Anhänge"
+
+#. module: custom_ir_attachment
+#: model_terms:ir.ui.view,arch_db:custom_ir_attachment.view_product_template_form_inherit_attachments
+msgid "Variants"
+msgstr "Varianten"
+
+#. module: custom_ir_attachment
+#: model_terms:ir.ui.view,arch_db:custom_ir_attachment.view_product_template_form_inherit_attachments
+msgid "Valid Until"
+msgstr "Gültig bis"
+
+#. module: custom_ir_attachment
+#: model_terms:ir.ui.view,arch_db:custom_ir_attachment.view_product_template_form_inherit_attachments
+msgid "Type"
+msgstr "Typ"
+
+#. module: custom_ir_attachment
+#: model_terms:ir.ui.view,arch_db:custom_ir_attachment.view_product_product_form_inherit_attachments
+msgid "Attachments"
+msgstr "Anhänge"
+
+#. module: custom_ir_attachment
+#: model_terms:ir.ui.view,arch_db:custom_ir_attachment.view_product_product_form_inherit_attachments
+msgid "Variants"
+msgstr "Varianten"
+
+#. module: custom_ir_attachment
+#: model_terms:ir.ui.view,arch_db:custom_ir_attachment.view_product_product_form_inherit_attachments
+msgid "Valid Until"
+msgstr "Gültig bis"
+
+#. module: custom_ir_attachment
+#: model_terms:ir.ui.view,arch_db:custom_ir_attachment.view_product_product_form_inherit_attachments
+msgid "Type"
+msgstr "Typ"
+
+#. module: custom_ir_attachment
+#: model_terms:ir.ui.view,arch_db:custom_ir_attachment.view_new_form_attachments
+msgid "Attachments"
+msgstr "Anhänge"
+
+#. module: custom_ir_attachment
+#: model_terms:ir.ui.view,arch_db:custom_ir_attachment.view_new_form_attachments
+msgid "Valid Until"
+msgstr "Gültig bis"
+
+#. module: custom_ir_attachment
+#: model_terms:ir.ui.view,arch_db:custom_ir_attachment.view_new_form_attachments
+msgid "Type"
+msgstr "Typ"
+
+#. module: custom_ir_attachment
+#: model_terms:ir.ui.view,arch_db:custom_ir_attachment.view_new_form_attachments
+msgid "Variants"
+msgstr "Varianten"

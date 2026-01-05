@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <record id="welding_joint_quality_cp_a" model="z_welding.joint.quality">
+            <field name="name">CP A</field>
+            <field name="z_description">Höchste Sicherheitsanforderungen – z. B. geschweisste Teile mit sicherheitsrelevanter Funktion</field>
+        </record>
+        
+        <record id="welding_joint_quality_cp_b1" model="z_welding.joint.quality">
+            <field name="name">CP B1</field>
+            <field name="z_description">Hohe Anforderungen</field>
+        </record>
+        
+        <record id="welding_joint_quality_cp_b2" model="z_welding.joint.quality">
+            <field name="name">CP B2</field>
+            <field name="z_description">Mittlere Anforderungen</field>
+        </record>
+        
+        <record id="welding_joint_quality_cp_c1" model="z_welding.joint.quality">
+            <field name="name">CP C1</field>
+            <field name="z_description">Normale Anforderungen</field>
+        </record>
+        
+        <record id="welding_joint_quality_cp_c2" model="z_welding.joint.quality">
+            <field name="name">CP C2</field>
+            <field name="z_description">Eingeschränkte Anforderungen</field>
+        </record>
+        
+        <record id="welding_joint_quality_cp_c3" model="z_welding.joint.quality">
+            <field name="name">CP C3</field>
+            <field name="z_description">Geringe Anforderungen</field>
+        </record>
+        
+        <record id="welding_joint_quality_cp_d" model="z_welding.joint.quality">
+            <field name="name">CP D</field>
+            <field name="z_description">Sehr geringe oder keine schweisstechnische Relevanz</field>
+        </record>
+        
+    </data>
+</odoo>

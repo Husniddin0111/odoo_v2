@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Welding Feasibility Views -->
+    <record id="welding_feasibility_tree_view" model="ir.ui.view">
+        <field name="name">welding.feasibility.tree</field>
+        <field name="model">z_welding.feasibility</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_sale_order_id"/>
+                <field name="z_product_id"/>
+                <field name="z_welding_product_form_id"/>
+                <field name="z_drawing_number"/>
+                <field name="z_version"/>
+                <field name="z_date"/>
+                <field name="z_done_by_id"/>
+                <field name="z_done_by_role"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_feasibility_form_view" model="ir.ui.view">
+        <field name="name">welding.feasibility.form</field>
+        <field name="model">z_welding.feasibility</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Auftragsdaten">
+                            <field name="z_sale_order_id"/>
+                            <field name="z_product_id"/>
+                            <field name="z_welding_product_form_id"/>
+                            <field name="z_drawing_number"/>
+                            <field name="z_index_number"/>
+                        </group>
+                        <group string="Datum und Verantwortliche">
+                            <field name="z_date"/>
+                            <field name="z_version"/>
+                            <field name="z_done_by_id"/>
+                            <field name="z_done_by_role"/>
+                            <field name="z_approved_by_id"/>
+                            <field name="z_approved_by_role"/>
+                        </group>
+                    </group>
+                    
+                    <separator string="Material und Verfahren"/>
+                    <field name="z_procedure_parameter_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="z_template_id"/>
+                            <field name="z_base_material_id"/>
+                            <field name="z_welding_procedure_id"/>
+                            <field name="z_group_ids" widget="many2many_tags"/>
+                            <field name="z_welding_joint_type_ids" widget="many2many_tags"/>
+                            <field name="z_welding_filler_material_ids" widget="many2many_tags"/>
+                            <field name="z_welding_filler_material_purchase_ids" widget="many2many_tags"/>
+                            <field name="z_welding_certificate_template_ids" widget="many2many_tags"/>
+                            <field name="z_welding_procedure_qualification_id"/>
+                            <field name="z_welding_work_sample_id"/>
+                            <field name="z_smallest_pipe_diameter"/>
+                            <field name="z_sheet_thickness_from"/>
+                            <field name="z_sheet_thickness_to"/>
+                        </tree>
+                    </field>
+                    
+                    <group string="Normen und Klassifikationen">
+                        <field name="z_welding_norm_id"/>
+                        <field name="z_welding_inspection_classification_id"/>
+                        <field name="z_welding_construction_type_id"/>
+                        <field name="z_welding_joint_quality_id"/>
+                        <field name="z_welding_quality_level_iso5817_id"/>
+                        <field name="z_welding_ped_category_id"/>
+                    </group>
+                    <group>
+                        <group string="Abnahme">
+                            <field name="z_with_conformity"/>
+                            <field name="z_conformity_confirmed_by_id"/>
+                        </group>
+                        <group string="Herstellbarkeit">
+                            <field name="z_is_immediately_producible"/>
+                            <field name="z_extra_effort_required"/>
+                            <field name="z_extra_effort_duration_hours"/>
+                            <field name="z_extra_costs"/>
+                            <field name="z_extra_effort_costs"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Prüfverfahren">
+                            <field name="z_welding_testing_ids">
+                                <tree editable="bottom">
+                                    <field name="z_welding_feasibility_template_id" optional="show"/>
+                                    <field name="name" optional="show"/>
+                                    <field name="z_percentage" optional="show"/>
+                                    <field name="z_source" optional="show"/>
+                                    <field name="z_partner_id" optional="show"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Bemerkungen">
+                            <field name="z_notes"/>
+                        </page>
+                        <page string="Signatur">
+                            <group>
+                                <group string="Unterschrift Durchgeführt von">
+                                    <field name="z_signature_performed_by" widget="image" readonly="1" invisible="not z_signature_performed_by"/>
+                                    <p class="oe_edit_only">Meine gespeicherte Unterschrift für "Durchgeführt von":
+                                        <button name="action_set_signature_performed_by" string="setzen" type="object" class="btn btn-primary"/>
+                                        <button name="action_change_signature_performed_by" style="margin-left: 100px" string="ändern" type="object" 
+                                                class="btn btn-primary"/>
+                                    </p>
+                                </group>
+                                <group string="Signatur Details" invisible="not z_signature_performed_by">
+                                    <field name="z_signature_performed_by_date" readonly="1"/>
+                                    <field name="z_signature_performed_by_user_id" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="welding_feasibility_search_view" model="ir.ui.view">
+        <field name="name">welding.feasibility.search</field>
+        <field name="model">z_welding.feasibility</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="z_sale_order_id"/>
+                <field name="z_product_id"/>
+                <field name="z_welding_product_form_id"/>
+                <field name="z_drawing_number"/>
+                <field name="z_version"/>
+                <field name="z_done_by_id"/>
+                <group expand="0" string="Group By">
+                    <filter string="Datum" name="group_date" context="{'group_by': 'z_date'}"/>
+                    <filter string="Version" name="group_version" context="{'group_by': 'z_version'}"/>
+                    <filter string="Produktform" name="group_product_form" context="{'group_by': 'z_welding_product_form_id'}"/>
+                    <filter string="Durchgeführt von" name="group_done_by" context="{'group_by': 'z_done_by_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Welding Feasibility Template Views -->
+    <record id="welding_feasibility_template_tree_view" model="ir.ui.view">
+        <field name="name">welding.feasibility.template.tree</field>
+        <field name="model">z_welding.feasibility.template</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_percentage"/>
+                <field name="z_source"/>
+                <field name="z_partner_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_feasibility_template_form_view" model="ir.ui.view">
+        <field name="name">welding.feasibility.template.form</field>
+        <field name="model">z_welding.feasibility.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_percentage"/>
+                        <field name="z_source"/>
+                        <field name="z_partner_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Feasibility Testing Views -->
+    <record id="welding_feasibility_testing_tree_view" model="ir.ui.view">
+        <field name="name">welding.feasibility.testing.tree</field>
+        <field name="model">z_welding.feasibility.testing</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_welding_feasibility_template_id"/>
+                <field name="z_percentage"/>
+                <field name="z_source"/>
+                <field name="z_partner_id"/>
+                <field name="z_feasibility_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_feasibility_testing_form_view" model="ir.ui.view">
+        <field name="name">welding.feasibility.testing.form</field>
+        <field name="model">z_welding.feasibility.testing</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_welding_feasibility_template_id"/>
+                        <field name="z_percentage"/>
+                        <field name="z_source"/>
+                        <field name="z_partner_id"/>
+                        <field name="z_feasibility_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Feasibility Procedure Parameter Views -->
+    <record id="welding_feasibility_procedure_parameter_tree_view" model="ir.ui.view">
+        <field name="name">welding.feasibility.procedure.parameter.tree</field>
+        <field name="model">z_welding.feasibility.procedure_parameter</field>
+        <field name="arch" type="xml">
+            <tree multi_edit="1">
+                <field name="z_feasibility_id"/>
+                <field name="z_template_id"/>
+                <field name="z_base_material_id"/>
+                <field name="z_welding_procedure_id"/>
+                <field name="z_group_ids" widget="many2many_tags"/>
+                <field name="z_welding_joint_type_ids" widget="many2many_tags"/>
+                <field name="z_welding_filler_material_ids" widget="many2many_tags"/>
+                <field name="z_smallest_pipe_diameter"/>
+                <field name="z_sheet_thickness_from"/>
+                <field name="z_sheet_thickness_to"/>
+            </tree>
+        </field>
+    </record>
+
+        <record id="welding_feasibility_procedure_parameter_form_view" model="ir.ui.view">
+        <field name="name">welding.feasibility.procedure.parameter.form</field>
+        <field name="model">z_welding.feasibility.procedure_parameter</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Referenz">
+                            <field name="z_template_id"/>
+                            <field name="z_feasibility_id"/>
+                        </group>
+                        <group string="Material und Verfahren">  
+                            <field name="z_base_material_id"/>
+                            <field name="z_welding_procedure_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Eigenschaften">
+                            <field name="z_group_ids" widget="many2many_tags"/>
+                            <field name="z_welding_joint_type_ids" widget="many2many_tags"/>
+                            <field name="z_welding_filler_material_ids" widget="many2many_tags"/>
+                        </group>
+                        <group string="Prüfungen und Abmessungen">
+                            <field name="z_welding_certificate_template_ids" widget="many2many_tags"/>
+                            <field name="z_welding_work_sample_id"/>
+                            <field name="z_smallest_pipe_diameter"/>
+                            <field name="z_sheet_thickness_from"/>
+                            <field name="z_sheet_thickness_to"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Feasibility Procedure Parameter Template Views -->
+    <record id="welding_feasibility_procedure_parameter_template_tree_view" model="ir.ui.view">
+        <field name="name">welding.feasibility.procedure.parameter.template.tree</field>
+        <field name="model">z_welding.feasibility.procedure_parameter.template</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_base_material_id"/>
+                <field name="z_welding_procedure_id"/>
+                <field name="z_group_ids" widget="many2many_tags"/>
+                <field name="z_welding_joint_type_ids" widget="many2many_tags"/>
+                <field name="z_welding_filler_material_ids" widget="many2many_tags"/>
+                <field name="z_smallest_pipe_diameter"/>
+                <field name="z_sheet_thickness_from"/>
+                <field name="z_sheet_thickness_to"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_feasibility_procedure_parameter_template_form_view" model="ir.ui.view">
+        <field name="name">welding.feasibility.procedure.parameter.template.form</field>
+        <field name="model">z_welding.feasibility.procedure_parameter.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Material und Verfahren">
+                            <field name="z_base_material_id"/>
+                            <field name="z_welding_procedure_id"/>
+                            <field name="z_group_ids" widget="many2many_tags"/>
+                            <field name="z_welding_joint_type_ids" widget="many2many_tags"/>
+                            <field name="z_welding_filler_material_ids" widget="many2many_tags"/>
+                        </group>
+                        <group string="Prüfungen und Abmessungen">
+                            <field name="z_welding_certificate_template_ids" widget="many2many_tags"/>
+                            <field name="z_welding_work_sample_id"/>
+                            <field name="z_smallest_pipe_diameter"/>
+                            <field name="z_sheet_thickness_from"/>
+                            <field name="z_sheet_thickness_to"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+</odoo>

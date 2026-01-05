@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Welding Certificate Template Views -->
+    <record id="welding_certificate_template_tree_view" model="ir.ui.view">
+        <field name="name">welding.certificate.template.tree</field>
+        <field name="model">z_welding.certificate.template</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_welding_procedure_id"/>
+                <field name="z_welding_product_form_id"/>
+                <field name="z_diameter_tested"/>
+                <field name="z_width_tested"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_certificate_template_form_view" model="ir.ui.view">
+        <field name="name">welding.certificate.template.form</field>
+        <field name="model">z_welding.certificate.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Grunddaten">
+                            <field name="name"/>
+                            <field name="z_welding_procedure_specification_id"/>
+                            <field name="z_welding_procedure_id"/>
+                            <field name="z_welding_product_form_id"/>
+                        </group>
+                        <group string="Gruppen und Nahtarten">
+                            <field name="z_group_ids" widget="many2many_tags"/>
+                            <field name="z_welding_joint_type_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Getestete Werte">
+                            <field name="z_diameter_tested"/>
+                            <field name="z_width_tested"/>
+                        </group>
+                        <group string="Geltungsbereich Durchmesser">
+                            <field name="z_diameter_applicable_min"/>
+                            <field name="z_diameter_applicable_max"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Geltungsbereich Dicke">
+                            <field name="z_width_applicable_min"/>
+                            <field name="z_width_applicable_max"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Certificate Employee Views -->
+    <record id="welding_certificate_employee_tree_view" model="ir.ui.view">
+        <field name="name">welding.certificate.employee.tree</field>
+        <field name="model">z_welding.certificate.employee</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_hr_employee_id"/>
+                <field name="z_analytic_account_id"/>
+                <field name="z_date"/>
+                <field name="z_welding_certificate_template_id"/>
+                <field name="z_last_signed_on"/>
+                <field name="z_last_signed_by"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_certificate_employee_form_view" model="ir.ui.view">
+        <field name="name">welding.certificate.employee.form</field>
+        <field name="model">z_welding.certificate.employee</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Mitarbeiter">
+                            <field name="z_hr_employee_id"/>
+                            <field name="z_analytic_account_id"/>
+                        </group>
+                        <group string="Prüfung">
+                            <field name="z_date"/>
+                            <field name="z_welding_certificate_template_id"/>
+                        </group>
+                        <group string="Unterzeichnung">
+                            <field name="z_last_signed_on"/>
+                            <field name="z_last_signed_by"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="welding_certificate_employee_search_view" model="ir.ui.view">
+        <field name="name">welding.certificate.employee.search</field>
+        <field name="model">z_welding.certificate.employee</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="z_hr_employee_id"/>
+                <field name="z_analytic_account_id"/>
+                <field name="z_welding_certificate_template_id"/>
+                <group expand="0" string="Group By">
+                                        <filter string="Mitarbeiter" name="group_employee" context="{'group_by': 'z_hr_employee_id'}"/>
+                    <filter string="Kostenstelle" name="group_analytic_account" context="{'group_by': 'z_analytic_account_id'}"/>
+                    <filter string="Datum" name="group_date" context="{'group_by': 'z_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Welding Signing Views -->
+    <record id="welding_signing_tree_view" model="ir.ui.view">
+        <field name="name">welding.signing.tree</field>
+        <field name="model">z_welding.signing</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_certificate_employee_id"/>
+                <field name="z_signed_on"/>
+                <field name="z_signed_by"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Welding Signing Views -->
+    <record id="welding_signing_tree_view" model="ir.ui.view">
+        <field name="name">welding.signing.tree</field>
+        <field name="model">z_welding.signing</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_certificate_employee_id"/>
+                <field name="z_signed_on"/>
+                <field name="z_signed_by"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_signing_form_view" model="ir.ui.view">
+        <field name="name">welding.signing.form</field>
+        <field name="model">z_welding.signing</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_certificate_employee_id"/>
+                        <field name="z_signed_on"/>
+                        <field name="z_signed_by"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Mass Signing Wizard View -->
+    <record id="welding_certificate_mass_signing_wizard_form_view" model="ir.ui.view">
+        <field name="name">welding.certificate.signing.wizard.form</field>
+        <field name="model">z_welding.certificate.signing.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="z_signed_by"/>
+                        <field name="z_signed_on"/>
+                    </group>
+                    <field name="certificate_ids">
+                        <tree>
+                            <field name="name"/>
+                            <field name="z_hr_employee_id"/>
+                            <field name="z_date"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_sign_certificates" string="Unterzeichnen" type="object" class="btn-primary"/>
+                    <button string="Abbrechen" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <record id="welding_quality_level_iso5817_b" model="z_welding.quality.level.iso5817">
+            <field name="name">B – Stringent</field>
+            <field name="z_description">Höchste Anforderungen, z. B. für Druckgeräte, Bahn</field>
+        </record>
+        
+        <record id="welding_quality_level_iso5817_c" model="z_welding.quality.level.iso5817">
+            <field name="name">C – Intermediate</field>
+            <field name="z_description">Mittlere Anforderungen, Standard im Maschinenbau</field>
+        </record>
+        
+        <record id="welding_quality_level_iso5817_d" model="z_welding.quality.level.iso5817">
+            <field name="name">D – Moderate</field>
+            <field name="z_description">Niedrige Anforderungen, z. B. unkritische Bauteile</field>
+        </record>
+        
+    </data>
+</odoo>

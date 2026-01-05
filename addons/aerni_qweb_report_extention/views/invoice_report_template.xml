@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_invoice_custom" inherit_id="account.report_invoice_document">
+        <xpath expr="//t[@t-if='o.partner_shipping_id and (o.partner_shipping_id != o.partner_id)']"
+               position="attributes">
+            <attribute name="t-if">o.partner_shipping_id</attribute>
+        </xpath>
+        <xpath expr="//address[@t-field='o.partner_id']" position="replace">
+            <div t-field="o.partner_id"
+                 t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: True}"
+                 style="margin-left: -30px;"/>
+            <t t-if="o.partner_id.email">
+                <div>
+                    <b>Email:</b>
+                    <t t-esc="o.partner_id.email"/>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

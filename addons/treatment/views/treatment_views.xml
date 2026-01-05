@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        
+        <!-- Form View - Base View (matching Studio exactly) -->
+        <record id="view_treatment_form" model="ir.ui.view">
+            <field name="name">x_treatment.form</field>
+            <field name="model">x_treatment</field>
+            <field name="arch" type="xml">
+                <form string="Treatment">
+                    <sheet string="Treatment">
+                        <div class="oe_title">
+                            <h1>
+                                <field name="x_name" required="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <field name="x_studio_treatment_short" string="Treatment Abbreviation"/>
+                        </group>
+                        <group string="Supplier Informationen">
+                            <field name="x_studio_treatment_suppliers" string="Treatment Suppliers">
+                                <tree>
+                                    <field name="complete_name"/>
+                                </tree>
+                            </field>
+                        </group>
+                        <group string="Standard Texts">
+                            <field name="x_studio_field_NekvY" domain="[('x_treatment_id','=',id)]">
+                                <form>
+                                    <group string="Bearbeitungsschritt" invisible="True">
+                                        <field name="x_treatment_id"/>
+                                    </group>
+                                    <group string="Textvorlagen Einkaufstexte für diesen Bearbeitungsschritt">
+                                        <field name="x_name" string="Einkaufstexte"/>
+                                    </group>
+                                </form>
+                                <tree>
+                                    <field name="x_name"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Studio Extension View - adds x_studio_dauer and context -->
+        <record id="view_treatment_form_studio_extension" model="ir.ui.view">
+            <field name="name">x_treatment.form.studio.extension</field>
+            <field name="model">x_treatment</field>
+            <field name="inherit_id" ref="view_treatment_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='x_studio_treatment_short']" position="after">
+                    <field name="x_studio_dauer" string="Dauer" help="in Arbeitstagen"/>
+                </xpath>
+                <xpath expr="//field[@name='x_studio_field_NekvY']" position="attributes">
+                    <attribute name="context">{ 'default_x_treatment_id': active_id}</attribute>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Tree/List View - matching Studio exactly -->
+        <record id="view_treatment_tree" model="ir.ui.view">
+            <field name="name">x_treatment.tree</field>
+            <field name="model">x_treatment</field>
+            <field name="arch" type="xml">
+                <tree string="Treatment">
+                    <field name="x_name"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Search View - simplified to match Studio -->
+        <record id="view_treatment_search" model="ir.ui.view">
+            <field name="name">x_treatment.search</field>
+            <field name="model">x_treatment</field>
+            <field name="arch" type="xml">
+                <search string="Bearbeitungsschritte">
+                    <field name="x_name"/>
+                    <field name="x_studio_treatment_short" string="Treatment Abbreviation"/>
+                    <field name="x_studio_treatment_suppliers"/>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Window Action -->
+        <record id="action_treatment" model="ir.actions.act_window">
+            <field name="name">Bearbeitungsschritte</field>
+            <field name="res_model">x_treatment</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Erstellen Sie Ihren ersten Bearbeitungsschritt!
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

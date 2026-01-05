@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <record id="welding_norm_en_15085" model="z_welding.norm">
+            <field name="name">EN 15085</field>
+        </record>
+        
+        <record id="welding_norm_en_iso_3834_2" model="z_welding.norm">
+            <field name="name">EN ISO 3834-2</field>
+        </record>
+        
+        <record id="welding_norm_2014_68_eu" model="z_welding.norm">
+            <field name="name">2014/68/EU</field>
+        </record>
+        
+    </data>
+</odoo>

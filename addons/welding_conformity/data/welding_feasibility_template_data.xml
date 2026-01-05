@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <record id="welding_feasibility_template_visual_testing" model="z_welding.feasibility.template">
+            <field name="name">Sichtprüfung (VT)</field>
+        </record>
+        
+        <record id="welding_feasibility_template_penetrant_magnetic" model="z_welding.feasibility.template">
+            <field name="name">Eindring-/Magnetische Prüfung (PT / MT)</field>
+        </record>
+        
+        <record id="welding_feasibility_template_radiographic" model="z_welding.feasibility.template">
+            <field name="name">Durchstrahlungsprüfung (RT)</field>
+        </record>
+        
+        <record id="welding_feasibility_template_pressure" model="z_welding.feasibility.template">
+            <field name="name">Druckprobe</field>
+        </record>
+        
+    </data>
+</odoo>

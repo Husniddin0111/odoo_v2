@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        
+        <!-- Form View -->
+        <record id="view_supplier_contract_form" model="ir.ui.view">
+            <field name="name">x_supplier_contracts.form</field>
+            <field name="model">x_supplier_contracts</field>
+            <field name="arch" type="xml">
+                <form string="Lieferantenverträge">
+                    <sheet>
+                        <group>
+                            <field name="x_name"/>
+                            <field name="x_supplier" string="Partner"/>
+                            <field name="x_type"/>
+                            <field name="x_owner"/>
+                            <field name="x_is_active"/>
+                            <field name="x_next_termination_date_deadline" string="Nächste Kündigung möglich bis" 
+                                   invisible="x_type not in ('supplier_contract')"/>
+                            <field name="x_next_termination_date_deadline" string="Ablaufdatum" 
+                                   invisible="x_type in ('supplier_contract')"/>
+                            <field name="x_no_deadline"/>
+                            <field name="x_reminder_weeks"/>
+                            <field name="x_company_id"/>
+                            <field name="x_is_sensitive_data"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Tree/List View -->
+        <record id="view_supplier_contract_tree" model="ir.ui.view">
+            <field name="name">x_supplier_contracts.tree</field>
+            <field name="model">x_supplier_contracts</field>
+            <field name="arch" type="xml">
+                <tree string="Lieferantenverträge" delete="false">
+                    <field name="x_name"/>
+                    <field name="x_is_active" optional="show"/>
+                    <field name="x_type" optional="show"/>
+                    <field name="x_supplier" optional="show"/>
+                    <field name="x_next_termination_date_deadline" optional="show" string="Ablauf- oder Kündigungsfrist"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Search View -->
+        <record id="view_supplier_contract_search" model="ir.ui.view">
+            <field name="name">x_supplier_contracts.search</field>
+            <field name="model">x_supplier_contracts</field>
+            <field name="arch" type="xml">
+                <search string="Lieferantenverträge">
+                    <field name="x_name"/>
+                    <field name="x_supplier"/>
+                    <field name="x_owner"/>
+                    <group name="studio_group_by">
+                        <filter name="studio_group_by_z0nDp" string="Typ" context="{'group_by': 'x_type'}"/>
+                        <filter name="studio_group_by_g8ZPn" string="Verantwortlich" context="{'group_by': 'x_owner'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Window Action -->
+        <record id="action_supplier_contracts" model="ir.actions.act_window">
+            <field name="name">Lieferantenverträge</field>
+            <field name="res_model">x_supplier_contracts</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'default_x_is_active': True}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Erstellen Sie Ihren ersten Lieferantenvertrag!
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

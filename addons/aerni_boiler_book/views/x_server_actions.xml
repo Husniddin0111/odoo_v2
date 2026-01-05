@@ -1,0 +1,364 @@
+<odoo>
+    <data>
+        <!--================Server Action: X_bb_document modek===================-->
+
+        <!-- ===================== Server Action for Open Preview Document=====================-->
+        <record id="ir_act_server_3025_51d98bba" model="ir.actions.server">
+            <field name="name">Open the attachment preview from kanban</field>
+            <field name="model_id" ref="model_x_bb_document"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+action = {
+    'name': ('Document'),
+    'res_model': 'x_bb_document',
+    'res_id':record.id,
+    'type': 'ir.actions.act_window',
+    'views': [(7070, 'form')],
+    'view_mode': 'form',
+    'target': 'new',
+}]]></field>
+        </record>
+
+        <!--===================== Server Action for Open Preview Document=====================-->
+        <record id="ir_act_server_2537_0a5ae619" model="ir.actions.server">
+            <field name="name">Kategorie ergänzen</field>
+            <field name="model_id" ref="model_x_bb_document"/> <!-- model: x_bb_document -->
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+# Available variables:
+#  - env: Odoo Environment on which the action is triggered
+#  - model: Odoo Model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: Odoo function to compare floats based on specific precisions
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - UserError: Warning Exception to use with raise
+#  - Command: x2Many commands namespace
+# To return an action, assign: action = {...}
+
+def to_id(object):
+  if object:
+    return object.id
+  else:
+    return None
+
+log_value = None
+
+categ = None
+if record.x_product_product:
+  categ = record.x_product_product.categ_id
+  log_value = "KPXYZ1"
+
+if to_id(categ) != to_id(record.x_product_categ_id):
+  record.write({'x_product_categ_id': to_id(categ)})
+  log_value = "KPXYZ2"
+
+# if log_value:
+#   log(log_value)
+
+                    ]]></field>
+        </record>
+
+        <!-- ===================== Server Action: Fill ResID for attachments =====================-->
+        <record id="ir_act_server_2652_b0955d06" model="ir.actions.server">
+            <field name="name">Fill ResID for attachments</field>
+            <field name="model_id" ref="model_x_bb_document"/> <!-- attach to x_bb_document -->
+            <field name="state">code</field>
+            <field name="binding_model_id" ref="model_x_bb_document"/> <!-- attach to model -->
+            <field name="binding_type">action</field>
+            <field name="code"><![CDATA[
+# Available variables:
+#  - env: Odoo Environment on which the action is triggered
+#  - model: Odoo Model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: Odoo function to compare floats based on specific precisions
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - UserError: Warning Exception to use with raise
+#  - Command: x2Many commands namespace
+# To return an action, assign: action = {...}
+
+for attachment in record.x_attachment_uploads:
+  if not attachment.res_id:
+    attachment.write({'res_id': record.id,})
+    # log("kpxyz1")
+            ]]></field>
+        </record>
+
+        <!-- ===================== Server Action: Fill ResID for attachments =====================-->
+        <record id="ir_act_server_2653_edd7e165" model="ir.actions.server">
+            <field name="name">Fill ResID for attachments</field>
+            <field name="model_id" ref="model_x_bb_document"/> <!-- attach to x_bb_document -->
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+        for attachment in record.x_attachment_uploads:
+            if not attachment.res_id:
+                attachment.write({'res_id': record.id})
+                    ]]></field>
+        </record>
+
+
+        <!-- ===================== Server Action:Nur ein Anhang erlauben =====================-->
+        <record id="ir_act_server_2549_1128db7a" model="ir.actions.server">
+            <field name="name">Nur ein Anhang erlauben</field>
+            <field name="model_id" ref="model_x_bb_document"/> <!-- attach to x_bb_document -->
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+if record.x_bb_doctype: #3 = Produkt
+  if record.x_bb_doctype.x_name == "Produkt":
+    for attachment in record.x_attachment_uploads:
+      if "image" not in attachment.mimetype:
+        raise UserError("Wenn PRODUKT als TYP ausgewählt ist können nur Bilder hochgeladen werden.")
+
+if len(record.x_attachment_uploads) > 1:
+  for attachment in record.x_attachment_uploads:
+    if "image" not in attachment.mimetype:
+      raise UserError("Es kann maximal ein Anhang hochgeladen werden. Ausnahme: ausschliesslich Bilder.")
+
+                    ]]></field>
+        </record>
+
+        <!--======================= Server Action: x_boiler_book_bb model =============================-->
+
+        <!--============== Server Action:Anhänge von Produkten laden =====================-->
+        <record id="ir_act_server_3056_dc1bd1c7" model="ir.actions.server">
+            <field name="name">Anhänge von Produkten laden</field>
+            <field name="model_id" ref="model_x_boiler_book_bb"/>
+            <field name="state">code</field>
+            <field name="binding_model_id" ref="model_x_boiler_book_bb"/>
+            <field name="binding_type">action</field>
+            <field name="code"><![CDATA[
+def to_id(obj):
+    return obj.id if obj else None
+
+def copy_attachment(attachment, product, bom_id, boiler_book, source=""):
+    """Copy attachment to boiler book document if valid and not duplicate"""
+    do = False
+    if not attachment.x_valid_until:
+        do = True
+    elif attachment.x_valid_until >= datetime.date.today():
+        do = True
+
+    if do and attachment.datas:
+        # Avoid duplicate documents
+        exists = env['x_bb_document'].search([
+            ('x_attachment_template', '=', attachment.id),
+            ('x_active', 'in', [True, False])
+        ])
+        log(f"    exists  ↳ {exists}")
+
+        if not exists:
+            new_attachment = attachment.copy({
+                'x_product_template': None,
+                'x_product': None,
+            })
+            env['x_bb_document'].create({
+                'x_boiler_book_bb': boiler_book.id,
+                'x_name': attachment.name,
+                'x_bb_doctype': to_id(attachment.x_doc_type),
+                'x_attachment_uploads': [(4, new_attachment.id)],
+                'x_share_customer': True,
+                'x_do_not_copy': True,
+                'x_product_product': product.id,
+                'x_bill_of_material': bom_id,
+                'x_attachment_template': attachment.id,
+                'x_active': True,
+            })
+            log(f"  ✓ Copied attachment from {source}: {attachment.name}")
+
+def process_product_attachments(product, bom_id, boiler_book, source=""):
+    """Process all attachments for a product"""
+    # Product variant attachments
+    try:
+        for attachment in product.variant_attachment_ids:
+            copy_attachment(attachment, product, bom_id, boiler_book, source)
+    except:
+        pass
+
+    # Product template attachments
+    try:
+        all_template_attachments = product.product_tmpl_id.attachment_ids
+        template_attachments = all_template_attachments.filtered(
+            lambda att: not att.variant_ids
+        )
+        for attachment in template_attachments:
+            copy_attachment(attachment, product, bom_id, boiler_book, source)
+    except:
+        pass
+
+boiler_book = record
+processed_components = set()
+
+# --- Process Sale Orders linked to Boiler Book ---
+for sale_order in boiler_book.x_sale_orders:
+    log(f"\n📋 Processing Sale Order: {sale_order.name}")
+
+    zeks = env['x_purchase'].search([
+        ('x_sale_order', '=', sale_order.id),
+        ('x_req_submitted', '>', 0)
+    ])
+
+    for zek in zeks:
+        try:
+            bom_id = zek.x_mrp_bom.id if zek.x_mrp_bom else None
+            product = zek.x_product
+
+            process_product_attachments(product, bom_id, boiler_book, "x_purchase")
+            processed_components.add(product.id)
+        except Exception as e:
+            log(f"    ⚠ Error processing x_purchase: {e}")
+
+    for line in sale_order.order_line:
+        if not line.product_id:
+            continue
+
+        bom = None
+
+        try:
+            if line.x_mrp_bom:
+                bom = line.x_mrp_bom
+        except:
+            pass
+
+        # Search for BOM if not found
+        if not bom:
+            # Search for product-specific BOM
+            bom = env['mrp.bom'].search([
+                ('product_id', '=', line.product_id.id),
+                ('company_id', 'in', [sale_order.company_id.id, False])
+            ], limit=1)
+
+            # Fall back to product template BOM
+            if not bom:
+                bom = env['mrp.bom'].search([
+                    ('product_tmpl_id', '=', line.product_id.product_tmpl_id.id),
+                    ('product_id', '=', False),
+                    ('company_id', 'in', [sale_order.company_id.id, False])
+                ], limit=1)
+
+        if bom:
+            log(f"    • BOM found: {bom.id}")
+
+            # Process all components in this BOM
+            for component_line in bom.bom_line_ids:
+                product = component_line.product_id
+
+                # Skip if already processed from x_purchase
+                if product.id in processed_components:
+                    continue
+
+                process_product_attachments(product, bom.id, boiler_book, "BOM line")
+                processed_components.add(product.id)
+        else:
+            log(f"    • No BOM found for: {line.product_id.display_name}")
+
+    for line in sale_order.order_line:
+        if not line.product_id:
+            continue
+
+        product = line.product_id
+
+        # Skip if already processed
+        if product.id in processed_components:
+            continue
+
+        # Get BOM ID if available
+        bom_id = None
+        try:
+            if line.x_mrp_bom:
+                bom_id = line.x_mrp_bom.id
+        except:
+            pass
+
+        process_product_attachments(product, bom_id, boiler_book, "Sale order line")
+        processed_components.add(product.id)
+]]></field>
+        </record>
+
+        <!--================= Server Action:Dokumentation für Kunde erstellen ===================-->
+        <record id="ir_act_server_3004_29db06d8" model="ir.actions.server">
+            <field name="name">Dokumentation für Kunde erstellen</field>
+            <field name="model_id" ref="model_x_boiler_book_bb"/>
+            <field name="state">code</field>
+            <field name="binding_model_id" ref="model_x_boiler_book_bb"/>
+            <field name="binding_type">action</field>
+            <field name="code"><![CDATA[
+def create_document_document(document, folder, attachment):
+        attachment_copy = attachment.copy()
+        if document.x_document_number:
+            name = document.x_document_number + " "
+        else:
+            name = "0 "
+        name += document.x_name
+
+        new_document = env['documents.document'].sudo().create({
+            'name': name,  # Name of the document
+            'folder_id': folder.id,             # The ID of the folder where the document is stored
+            'owner_id': env.context.get('uid'),              # The ID of the owner (res.users record)
+            'type': 'binary',           # The type of the document (e.g., 'binary' for file upload)
+            'attachment_id': attachment_copy.id,
+        })
+
+folder_name = "Kundendoku: " + str(record.x_name)
+folder_description = "Kundendokumentation als Auszug aus unserem Kesselbuch."
+
+folder = record.env['documents.folder'].sudo().search([('name', '=', folder_name)], limit=1)
+if not folder:
+    folder = record.env['documents.folder'].sudo().create({
+        'name': folder_name,
+        'description': folder_description,
+        'x_boiler_book_bb': record.id,
+    })
+
+documents = env['x_bb_document'].sudo().search([('x_boiler_book_bb','=', record.id), ('x_boiler_book_bb','=', record.id), ('x_share_customer','=', True)])
+for document in documents:
+    for attachment in document.x_attachment_uploads:
+        create_document_document(document, folder, attachment)
+    #for attachment in document.x_attachments_link:
+    #    create_document_document(document, folder, attachment)
+    ]]></field>
+        </record>
+        <!--==================== Server Action:Kesselbuch duplizieren =====================-->
+        <record id="ir_act_server_3000_f445b8a2" model="ir.actions.server">
+            <field name="name">Kesselbuch duplizieren</field>
+            <field name="model_id" ref="model_x_boiler_book_bb"/> <!-- attach to x_bb_document -->
+            <field name="state">code</field>
+            <field name="binding_model_id" ref="model_x_boiler_book_bb"/> <!-- attach to model -->
+            <field name="binding_type">action</field>
+            <field name="code"><![CDATA[
+def to_id(object):
+  if object:
+    return object.id
+  else:
+    return None
+
+documents = env['x_bb_document'].search([('x_boiler_book_bb','=', record.id)])
+new_record = env['x_boiler_book_bb'].create({
+  'x_name': str(record.x_name) + " KOPIE",
+  })
+
+for document in documents:
+    if not document.x_do_not_copy:
+        new_document = env['x_bb_document'].create({
+              'x_name': document.x_name,
+              'x_boiler_book_bb': new_record.id,
+              'x_bb_component_main': to_id(document.x_bb_component_main),
+              'x_bb_doctype': to_id(document.x_bb_doctype),
+              'x_bb_component': to_id(document.x_bb_component),
+              'x_instructions': document.x_instructions,
+              'x_share_customer': document.x_share_customer,
+              'x_do_not_copy': document.x_do_not_copy,
+              'x_bb_chapter': to_id(document.x_bb_chapter),
+              'x_active': True,
+          })
+
+            ]]></field>
+        </record>
+
+
+    </data>
+
+</odoo>

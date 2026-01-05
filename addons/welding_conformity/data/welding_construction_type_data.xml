@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <record id="welding_construction_type_ct1" model="z_welding.construction.type">
+            <field name="name">CT 1</field>
+        </record>
+        
+        <record id="welding_construction_type_ct2" model="z_welding.construction.type">
+            <field name="name">CT 2</field>
+        </record>
+        
+        <record id="welding_construction_type_ct3" model="z_welding.construction.type">
+            <field name="name">CT 3</field>
+        </record>
+        
+        <record id="welding_construction_type_ct4" model="z_welding.construction.type">
+            <field name="name">CT 4</field>
+        </record>
+        
+    </data>
+</odoo>

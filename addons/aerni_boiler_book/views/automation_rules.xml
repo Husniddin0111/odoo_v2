@@ -1,0 +1,28 @@
+<odoo>
+    <!--  Automation rule for Kategorie erganzen  -->
+    <record id="base_automation_465_62916743" model="base.automation">
+        <field name="name">Kategorie ergänzen</field>
+        <field name="model_id" ref="model_x_bb_document"/> <!-- Target model -->
+        <field name="trigger">on_create_or_write</field> <!-- Trigger on create + update -->
+        <field name="active">True</field>
+        <field name="action_server_ids" eval="[(6, 0, [ref('ir_act_server_2537_0a5ae619')])]"/>
+    </record>
+
+    <!-- Automation rule for Fill ResID For attachemnts-->
+    <record id="base_automation_509_b6753424" model="base.automation">
+        <field name="name">Fill ResID for attachments</field>
+        <field name="model_id" ref="model_x_bb_document"/> <!-- Target model -->
+        <field name="trigger">on_write</field> <!-- Trigger on create + update -->
+        <field name="active">True</field>
+        <field name="action_server_ids" eval="[(6, 0, [ref('ir_act_server_2653_edd7e165')])]"/>
+    </record>
+
+    <!--  Automation rule for Nur ein Anhang erlauben  -->
+    <record id="base_automation_470_37d34cbf" model="base.automation">
+        <field name="name">Nur ein Anhang erlauben</field>
+        <field name="model_id" ref="model_x_bb_document"/> <!-- Target model -->
+        <field name="trigger">on_create_or_write</field> <!-- Trigger on create + update -->
+        <field name="active">True</field>
+        <field name="action_server_ids" eval="[(6, 0, [ref('ir_act_server_2549_1128db7a')])]"/>
+    </record>
+</odoo>

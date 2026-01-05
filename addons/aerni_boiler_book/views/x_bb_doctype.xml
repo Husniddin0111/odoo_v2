@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Default form view -->
+    <record id="default_form_view_fo_5749b9ec-ffad-4336-9406-fa2970b6e46b" model="ir.ui.view">
+        <field name="name">Default form view for ir.model(1402,)</field>
+        <field name="model">x_bb_doctype</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet string="Kesselbuch Dokumenttyp">
+                    <group col="4">
+                        <field name="x_name"/>
+                        <separator/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Default tree view -->
+    <record id="default_tree_view_fo_fc34e53d-665a-4db0-988c-e5b497d155f6" model="ir.ui.view">
+        <field name="name">Default tree view for ir.model(1402,)</field>
+        <field name="model">x_bb_doctype</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <tree string="Kesselbuch Dokumenttyp">
+                <field name="x_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="odoo_studio_default__241f3053-f4ac-4187-b760-ccb4ff3ebcf6" model="ir.ui.view">
+        <field name="name">Odoo Studio: Default form view for ir.model(1402,) customization</field>
+        <field name="model">x_bb_doctype</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="default_form_view_fo_5749b9ec-ffad-4336-9406-fa2970b6e46b"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form[1]/sheet[1]" position="after">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="dokumenttyp_cf3b4a3a-1eab-49fb-bfb9-f280e27e2eb2" model="ir.actions.act_window">
+        <field name="name">Dokumenttyp</field>
+        <field name="res_model">x_bb_doctype</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Dies ist Ihre neue Aktion.
+            </p>
+            <p>
+                Standardmäßig enthält sie eine Listen- und eine Formularansicht und möglicherweise
+                andere Ansichtstypen, je nachdem, welche Optionen Sie für Ihr Modell gewählt haben.
+            </p>
+            <p>
+                Sie können mit der Anpassung dieser Bildschirme beginnen, indem Sie auf das
+                Studio-Symbol
+                oben rechts klicken (können Sie auch diese Hilfemeldung dort anpassen).
+            </p>
+        </field>
+    </record>
+</odoo>

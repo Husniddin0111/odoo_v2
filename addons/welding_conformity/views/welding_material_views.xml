@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Welding Material Filler Views -->
+    <record id="welding_material_filler_tree_view" model="ir.ui.view">
+        <field name="name">welding.material.filler.tree</field>
+        <field name="model">z_welding.material.filler</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="z_abbreviation"/>
+                <field name="name"/>
+                <field name="display_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_material_filler_form_view" model="ir.ui.view">
+        <field name="name">welding.material.filler.form</field>
+        <field name="model">z_welding.material.filler</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="z_abbreviation"/>
+                            <field name="display_name"/>
+                        </group>
+                        <group>
+                            <field name="z_description"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Einkaufsoptionen">
+                            <field name="z_welding_material_filler_purchase_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="z_partner_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Material Filler Purchase Views -->
+    <record id="welding_material_filler_purchase_tree_view" model="ir.ui.view">
+        <field name="name">welding.material.filler.purchase.tree</field>
+        <field name="model">z_welding.material.filler.purchase</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_partner_id"/>
+                <field name="z_welding_material_filler_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_material_filler_purchase_form_view" model="ir.ui.view">
+        <field name="name">welding.material.filler.purchase.form</field>
+        <field name="model">z_welding.material.filler.purchase</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_partner_id"/>
+                        <field name="z_welding_material_filler_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Gas Views -->
+    <record id="welding_gas_tree_view" model="ir.ui.view">
+        <field name="name">welding.gas.tree</field>
+        <field name="model">z_welding.gas</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="z_abbreviation"/>
+                <field name="name"/>
+                <field name="display_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_gas_form_view" model="ir.ui.view">
+        <field name="name">welding.gas.form</field>
+        <field name="model">z_welding.gas</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_abbreviation"/>
+                        <field name="display_name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Electrode Views -->
+    <record id="welding_electrode_tree_view" model="ir.ui.view">
+        <field name="name">welding.electrode.tree</field>
+        <field name="model">z_welding.electrode</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="z_abbreviation"/>
+                <field name="name"/>
+                <field name="display_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_electrode_form_view" model="ir.ui.view">
+        <field name="name">welding.electrode.form</field>
+        <field name="model">z_welding.electrode</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_abbreviation"/>
+                        <field name="display_name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Material Filler Detail Views -->
+    <record id="welding_material_filler_detail_tree_view" model="ir.ui.view">
+        <field name="name">welding.material.filler.detail.tree</field>
+        <field name="model">z_welding.material.filler.detail</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="z_abbreviation"/>
+                <field name="name"/>
+                <field name="display_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_material_filler_detail_form_view" model="ir.ui.view">
+        <field name="name">welding.material.filler.detail.form</field>
+        <field name="model">z_welding.material.filler.detail</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_abbreviation"/>
+                        <field name="display_name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

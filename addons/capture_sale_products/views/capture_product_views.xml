@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Form view for capture_product -->
+        <record id="capture_product_form_view" model="ir.ui.view">
+            <field name="name">capture.product.form</field>
+            <field name="model">capture.product</field>
+            <field name="arch" type="xml">
+                <form string="Produkterfassung Verkauf">
+                    <header>
+                        <field name="z_state" widget="statusbar"
+                            statusbar_visible="new,in_progress,done,target_created,cancel" />
+                        <button name="action_done" string="Fertig" type="object"
+                            class="oe_highlight"
+                            invisible="z_state != 'in_progress'" />
+                        <button name="action_submit_and_fetch_parseur" string="Beauftragen"
+                            type="object" class="btn-primary"
+                            invisible="z_state != 'new' or (not z_attachment_id and not z_attachment_datas) or z_task_id" />
+                        <field name="z_task_id" invisible="1" />
+                        <field name="z_attachment_type" invisible="1" />
+                        <button name="action_show_comment_form" string="Kommentar" type="object" />
+                        <button name="action_cancel" string="Abbrechen" type="object"
+                            invisible="z_state in ['done', 'cancel']" />
+                        <button name="action_create_sale_order"
+                            string="Verkaufsauftrag anlegen"
+                            type="object"
+                            class="btn-primary"
+                            invisible="z_state in ['target_created','cancel'] 
+                                        or not z_capture_product_items 
+                                        or z_attachment_type not in ['order','inquiry']" />
+                        <button name="action_process_again"
+                            string="Erneut Verarbeiten"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="z_state != 'done'" />
+                        <button name="action_create_products"
+                            string="Produkte erstellen"
+                            type="object"
+                            class="btn-primary"
+                            invisible="not z_capture_product_items
+                                    or z_attachment_type != 'bom'" />
+                        <!-- <button name="action_fill_target_products_for_bom"
+                            string="Zielproduckt für Stückliste füllen"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="not z_capture_product_items
+                                    or z_attachment_type != 'bom'" /> -->
+                        <button name="action_create_bills_of_materials"
+                            type="object"
+                            string="Stücklisten Erstellen"
+                            class="btn btn-primary"
+                            invisible="not z_capture_product_items
+                                    or z_attachment_type != 'bom'" />
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="z_name" />
+                                <field name="z_company_id" />
+                                <field name="z_partner_id" />
+                                <field name="z_task_id" readonly="1" />
+                                <field name="z_state" invisible="1" />
+                            </group>
+                            <group>
+                                <field name="z_anhang_status" readonly="1" />
+                                <field name="z_attachment_id"
+                                    options="{'no_open': True, 'no_create': True, 'no_search': True}"
+                                    domain="[('res_id', '=', id)]" />
+                                <field name="z_parseur_document_id" readonly="1" />
+                                <field name="z_parseur_response_data" invisible="1" />
+                                <field name="z_target_product"
+                                    invisible="z_attachment_type != 'bom'" />
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Positionen" name="items_page">
+                                <field name="z_capture_product_items"
+                                    widget="section_and_note_one2many" nolabel="1">
+                                    <tree multi_edit="1"
+                                        editable="bottom"
+                                        delete="1"
+                                        create="1"
+                                        default_order="z_position asc">
+                                        <field name="z_position" sortable="true" />
+                                        <field name="name" />
+                                        <field name="z_description" />
+                                        <field name="z_drawing_number" />
+                                        <field name="z_index" sortable="true" />
+                                        <field name="z_material_certificate" />
+                                        <field name="z_customer_article_number" />
+                                        <field name="z_product_id" />
+                                        <field name="z_product_index" optional="hide" />
+                                        <field name="z_quantity" />
+                                        <field name="z_delivery_date" />
+                                        <!-- <field name="z_target_product_id"
+                                            string="Target Product"
+                                            invisible="parent.z_attachment_type != 'bom'" /> -->
+                                    </tree>
+                                </field>
+                                <field name="z_attachment_datas"
+                                    widget="pdf_viewer"
+                                    invisible="not z_attachment_datas and z_state != 'new'" />
+                            </page>
+
+                            <page string="Parseur-Antwort" name="parseur_response"
+                                invisible="not z_parseur_response_data">
+                                <field name="z_parseur_response_data" widget="text" readonly="1"
+                                    nolabel="1" />
+                            </page>
+
+                            <page string="Fertigungsschritte"
+                                name="manufacture_steps"
+                                invisible="z_attachment_type != 'bom'">
+
+                                <field name="z_manufacture_step_ids">
+                                    <tree editable="bottom">
+                                        <field name="sequence" />
+                                        <field name="name" />
+                                        <field name="workcenter_id" />
+                                        <field name="duration" />
+                                        <field name="is_fixed" />
+                                    </tree>
+                                </field>
+                            </page>
+
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Comment form view for capture_product -->
+        <record id="capture_product_comment_form_view" model="ir.ui.view">
+            <field name="name">capture.product.comment.form</field>
+            <field name="model">capture.product</field>
+            <field name="arch" type="xml">
+                <form string="Kommentar - Produkterfassung Verkauf">
+                    <sheet>
+                        <group>
+                            <field name="z_anhang_status" readonly="1" />
+                            <field name="z_attachment_id"
+                                options="{'no_open': True, 'no_create': True, 'no_search': True}" />
+                            <field name="z_attachment_datas" filename="z_attachment_filename" />
+                            <field name="z_attachment_filename" invisible="1" />
+                            <field name="z_partner_id" />
+                            <field name="z_state" widget="state" />
+                        </group>
+
+                        <!-- Parseur data fields -->
+                        <group string="Parseur Data">
+                            <field name="z_parseur_document_id" />
+                            <field name="z_parseur_response_data" widget="text" readonly="1" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree view for capture_product -->
+        <record id="capture_product_tree_view" model="ir.ui.view">
+            <field name="name">capture.product.tree</field>
+            <field name="model">capture.product</field>
+            <field name="arch" type="xml">
+                <tree string="Produkterfassung Verkauf">
+                    <field name="create_date" string="Erstellt am" />
+                    <field name="create_uid" string="Erstellt von" />
+                    <field name="z_name" string="Name" />
+                    <field name="z_partner_id" string="Kunde" />
+                    <field name="z_state" string="Status" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- Instructions wizard form view -->
+        <record id="capture_product_instructions_wizard_form_view" model="ir.ui.view">
+            <field name="name">capture.product.instructions.wizard.form</field>
+            <field name="model">capture.product.instructions.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Anleitung">
+                    <sheet>
+                        <field name="z_instructions" widget="html" />
+                    </sheet>
+                    <footer>
+                        <button string="Schließen" class="btn-secondary" special="cancel" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action for capture_product -->
+        <record id="action_capture_product" model="ir.actions.act_window">
+            <field name="name">Produkterfassung Verkauf</field>
+            <field name="res_model">capture.product</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="capture_product_tree_view" />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Erstellen Sie eine neue Produkterfassung!
+                </p>
+            </field>
+        </record>
+
+        <!-- View references for the action -->
+        <record id="action_capture_product_view_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1" />
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="capture_product_tree_view" />
+            <field name="act_window_id" ref="action_capture_product" />
+        </record>
+
+        <record id="action_capture_product_view_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2" />
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="capture_product_form_view" />
+            <field name="act_window_id" ref="action_capture_product" />
+        </record>
+
+        <!-- Menu items -->
+        <menuitem id="menu_capture_sale_products_root"
+            name="Produkterfassung"
+            web_icon="capture_sale_products,static/description/icon.png"
+            sequence="10"
+            groups="capture_sale_products.group_capture_special_users" />
+        <menuitem id="menu_capture_product"
+            name="Produkterfassung Verkauf"
+            parent="menu_capture_sale_products_root"
+            action="action_capture_product"
+            sequence="10"
+            groups="capture_sale_products.group_capture_special_users" />
+
+    </data>
+</odoo>

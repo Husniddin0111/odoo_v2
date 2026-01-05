@@ -1,0 +1,333 @@
+<odoo>
+    <!-- ===================== TREE VIEW ===================== -->
+    <record id="default_tree_view_fo_df7709f0-bb81-47a7-b2bb-4ce12b87fe7c" model="ir.ui.view">
+        <field name="name">Default tree view for ir.model(1406)</field>
+        <field name="model">x_bb_document</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <tree string="Kesselbuch Dokument">
+                <field name="x_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ===================== FORM VIEW ===================== -->
+    <record id="ir_ui_view_5314_2f09fc68" model="ir.ui.view">
+        <field name="name">x_bb_document.form</field>
+        <field name="model">x_bb_document</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Dokument">
+                            <field name="x_name"/>
+                            <field name="x_boiler_book_bb"/>
+                        </group>
+                        <group invisible="x_bb_doctype == 3" string="Vorlage">
+                            <field name="x_instructions"/>
+                            <field name="x_share_customer" widget="boolean_toggle"/>
+                            <field name="x_do_not_copy"/>
+                            <field name="x_bb_chapter" invisible="not x_share_customer"/>
+                        </group>
+                        <group invisible="x_bb_doctype != 3">
+                            <field name="x_product_image" widget="image"
+                                   options="{'size': [250, 250]}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Kategorisierung">
+                            <field name="x_bb_component_main" string="Baugruppe"/>
+                            <field name="x_bb_component" string="Komponente"/>
+                            <field name="x_bb_doctype" string="Typ"/>
+                        </group>
+                        <group string="Zuordnung">
+                            <field name="x_project_task"/>
+                        </group>
+                    </group>
+
+                    <group string="Produkt">
+                        <field name="x_product_product"/>
+                        <field name="x_product_categ_id" readonly="1"/>
+                    </group>
+
+                    <group string="Anhang">
+                        <group string="UPLOAD dieses Kesselbuch">
+                            <field name="x_attachment_uploads"
+                                   widget="many2many_binary"/> <!-- 3 = Produkt -->
+                            <field name="x_attachment_id" readonly="1" invisible="1"/>
+                            <field name="x_type" readonly="1" invisible="1"/>
+                            <field name="x_mimetype" readonly="1" invisible="1"/>
+                        </group>
+                        <group string="VERLINKT vom Produkt"
+                               invisible="x_bb_doctype != 3"> <!-- 3 = Produkt -->
+                            <field name="x_attachments_link" widget="many2many_binary"/>
+                            <field name="x_datasheet_product" widget="url"/>
+                            <field name="x_datasheet_template" widget="url"/>
+                        </group>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--        ===================== FORM VIEW 2 =====================-->
+    <record id="ir_ui_view_7070_4aaeb268" model="ir.ui.view">
+        <field name="name">view_x_bb_document_form2</field>
+        <field name="model">x_bb_document</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Kesselbuch Dokument">
+                <style>
+                    .dropdown-toggle {
+                    display: none !important;
+                    }
+                    .custom-pdf-viewer iframe {
+                    width: 100% !important;
+                    height: calc(100vh - 200px) !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    border: none !important;
+                    }
+                    .custom-pdf-viewer {
+                    overflow: hidden;
+                    padding: 0 !important;
+                    margin: 0 !important;
+                    }
+                    .custom-pdf-viewer .fa-pencil,
+                    .custom-pdf-viewer .fa-trash {
+                    display: none !important;
+                    }
+                </style>
+
+                <!-- Fields -->
+                <field name="x_mimetype" invisible="1"/>
+                <field name="x_datas" string="Anhänge"
+                       widget="pdf_viewer"
+                       class="custom-pdf-viewer"
+                       invisible="x_mimetype != 'application/pdf'"/>
+                <field name="x_datas" string="Anhänge"
+                       widget="image"
+                       invisible="x_mimetype == 'application/pdf'"/>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ===================== KANBAN VIEW ===================== -->
+    <record id="ir_ui_view_5313_d850142b" model="ir.ui.view">
+        <field name="name">x_bb_document.kanban</field>
+        <field name="model">x_bb_document</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <kanban create="true"
+                    default_group_by="x_bb_component_main"> <!-- default_group_by="x_bb_component" -->
+                <field name="id"/>
+                <field name="x_attachment_id"/>
+                <field name="x_type"/>
+                <field name="x_mimetype"/>
+                <field name="x_datas"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_area o_kanban_attachment oe_kanban_global_click">
+                            <div class="o_kanban_image">
+                                <div class="o_kanban_image_wrapper">
+                                    <t t-if="record.x_mimetype.value == 'application/pdf' or record.x_mimetype.value == 'image/png' or           record.x_mimetype.value == 'image/jpeg' or           record.x_mimetype.value == 'image/jpg' or           record.x_mimetype.value == 'image/gif'">
+                                        <t t-if="record.x_product_image.value">
+                                            <button name="%(aerni_boiler_book.ir_act_server_3025_51d98bba)d"
+                                                    type="action"
+                                                    style="border: none; background: none; padding: 0;">
+                                                <img width="100" height="100" alt="Document"
+                                                     class="o_attachment_image"
+                                                     t-att-src="kanban_image('x_bb_document', 'x_product_image', record.id.raw_value)"
+                                                     invisible="x_product_image == False"/>
+                                            </button>
+                                        </t>
+
+                                        <t t-else="">
+                                            <button name="%(aerni_boiler_book.ir_act_server_3025_51d98bba)d"
+                                                    type="action"
+                                                    style="border: none; background: none; padding: 0;">
+                                                <t t-set="webimage"
+                                                   t-value="new RegExp('image.*(gif|jpeg|jpg|png)').test(record.x_mimetype.value)"/>
+                                                <div t-if="record.x_type.raw_value == 'url'"
+                                                     class="o_url_image fa fa-link fa-3x text-muted"
+                                                     aria-label="Image is a link"/>
+                                                <div t-else="!webimage"
+                                                     class="o_image o_image_thumbnail"
+                                                     t-att-data-mimetype="record.x_mimetype.value"/>
+                                            </button>
+                                        </t>
+                                    </t>
+                                    <t t-else="">
+                                        <t t-if="record.x_product_image.value">
+                                            <img width="100" height="100" alt="Document"
+                                                 class="o_attachment_image"
+                                                 t-att-src="kanban_image('x_bb_document', 'x_product_image', record.id.raw_value)"
+                                                 invisible="x_product_image == False"/>
+                                        </t>
+
+                                        <t t-else="">
+                                            <t t-set="webimage"
+                                               t-value="new RegExp('image.*(gif|jpeg|jpg|png)').test(record.x_mimetype.value)"/>
+                                            <div t-if="record.x_type.raw_value == 'url'"
+                                                 class="o_url_image fa fa-link fa-3x text-muted"
+                                                 aria-label="Image is a link"/>
+                                            <div t-else="!webimage"
+                                                 class="o_image o_image_thumbnail"
+                                                 t-att-data-mimetype="record.x_mimetype.value"/>
+                                        </t>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_title" style="margin-top: 10px;">
+                                        <!-- Title area ... -->
+                                        <field name="x_name"/>
+                                        <br/>
+                                    </div>
+                                    <div class="o_kanban_record_body"
+                                         style="word-wrap: break-word; overflow-wrap: break-word; max-width: 100%;">
+                                        <!-- Other content area  ... -->
+                                        <div style="word-break: break-word;">
+                                            <field name="x_attachments_link"
+                                                   widget="many2many_binary"
+                                                   invisible="x_attachments_link == False"/>
+                                            <field name="x_datasheet_product" widget="url"
+                                                   invisible="x_datasheet_product == False"/>
+                                            <field name="x_datasheet_template" widget="url"
+                                                   invisible="x_datasheet_template == False"/>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left">
+                                            <field name="x_bb_component" select="multi"
+                                                   icon="fa-steam"
+                                                   enable_counters="1" color="#3346FF"/>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right">
+                                            <!--<field name="x_bb_component" select="multi" icon="fa-cogs" enable_counters="1" color="#82E0AA"/>-->
+                                        </div>
+                                    </div> <!-- o_kanban_record_bottom -->
+                                    <div class="oe_clear"/>
+                                    <!--<field name="x_bb_doctype" color="#FFFC33"/>-->
+                                    <field name="x_product_image" invisible="1"/>
+                                </div>
+                            </div> <!-- oe_kanban_content -->
+                        </div> <!-- oe_kanban_global_click -->
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <!-- ===================== SEARCH VIEW ===================== -->
+    <record id="default_search_view__fbb023dc-712c-4d91-b3af-cfc32b04e028" model="ir.ui.view">
+        <field name="name">Default search view for ir.model(1406,)</field>
+        <field name="model">x_bb_document</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <search string="Kesselbuch Dokument">
+                <field name="x_name"/>
+                <searchpanel>
+                    <field name="x_bb_component_main" select="multi" icon="fa-steam"
+                           enable_counters="1"
+                           color="#3346FF"/>
+                    <field name="x_bb_component" select="multi" icon="fa-cogs" enable_counters="1"
+                           color="#82E0AA"/>
+                    <field name="x_bb_doctype" select="multi" icon="fa-file-text"
+                           enable_counters="1"
+                           color="#FFFC33"/>
+                    <field name="x_product_categ_id" select="multi" icon="fa-shopping-cart"
+                           enable_counters="1" color="#E59866"/>
+                    <field name="x_product_product" select="multi" icon="fa-product-hunt"
+                           enable_counters="1"
+                           color="#F5B041"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- ===================== INHERITANCE kanban view ===================== -->
+    <record id="ir_ui_view_7069_b3936365" model="ir.ui.view">
+        <field name="name">x_bb_document_2.kanban</field>
+        <field name="model">x_bb_document</field>
+        <field name="priority">100</field>
+        <field name="inherit_id" ref="ir_ui_view_5313_d850142b"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='x_product_image']" position="after">
+                <field name="activity_ids" widget="kanban_activity"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ===================== INHERITANCE search view===================== -->
+    <record id="odoo_studio_default__75540c26-1003-4629-bf2d-b3170fff09c4"
+            model="ir.ui.view">
+        <field name="name">Odoo Studio: Default search view for ir.model(1406,) customization
+        </field>
+        <field name="priority">99</field>
+        <field name="model">x_bb_document</field>
+        <field name="inherit_id"
+               ref="default_search_view__fbb023dc-712c-4d91-b3af-cfc32b04e028"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='x_name']" position="after">
+                <filter domain="[(&quot;x_active&quot;, &quot;!=&quot;, True)]"
+                        name="studio_filter_7i0_1ieq4fuqu" string="Archived"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ===================== INHERITANCE Form view===================== -->
+    <record id="odoo_studio_x_bb_doc_4ac66eaa-d923-463e-b72c-29ee6014a48c" model="ir.ui.view">
+        <field name="name">Odoo Studio: x_bb_document.form customization</field>
+        <field name="model">x_bb_document</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="ir_ui_view_5314_2f09fc68"/> <!-- adjust if different -->
+        <field name="arch" type="xml">
+            <!-- Add hidden field after x_product_categ_id -->
+            <xpath expr="//field[@name='x_product_categ_id']" position="after">
+                <field name="x_active" invisible="1"/>
+            </xpath>
+            <!-- Add chatter below the sheet -->
+            <xpath expr="//form/sheet" position="after">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <!-- ===================== windows action===================== -->
+    <record id="alle_dokumente_0d6e9c57-3ebf-4bf4-9ca5-53db3e24468d" model="ir.actions.act_window">
+        <field name="name">Alle Dokumente</field>
+        <field name="res_model">x_bb_document</field>
+        <field name="view_mode">kanban,form,tree</field>
+        <field name="context">{'default_x_active': True}</field>
+        <field name="target">current</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Dies ist Ihre neue Aktion.
+            </p>
+            <p>
+                Standardmäßig enthält sie eine Kanban-, Listen- und eine Formularansicht und
+                möglicherweise
+                andere Ansichtstypen, je nachdem, welche Optionen Sie für Ihr Modell gewählt haben.
+            </p>
+            <p>
+                Sie können mit der Anpassung dieser Bildschirme beginnen, indem Sie auf das
+                Studio-Symbol
+                oben rechts klicken (können Sie auch diese Hilfemeldung dort anpassen).
+            </p>
+        </field>
+
+    </record>
+
+</odoo>
+
+

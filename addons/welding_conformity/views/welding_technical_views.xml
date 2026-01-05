@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Welding Procedure Views -->
+    <record id="welding_procedure_tree_view" model="ir.ui.view">
+        <field name="name">welding.procedure.tree</field>
+        <field name="model">z_welding.procedure</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_description"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_procedure_form_view" model="ir.ui.view">
+        <field name="name">welding.procedure.form</field>
+        <field name="model">z_welding.procedure</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Product Form Views -->
+    <record id="welding_product_form_tree_view" model="ir.ui.view">
+        <field name="name">welding.product.form.tree</field>
+        <field name="model">z_welding.product.form</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_product_form_form_view" model="ir.ui.view">
+        <field name="name">welding.product.form.form</field>
+        <field name="model">z_welding.product.form</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Fugal Form Views -->
+    <record id="welding_fugal_form_tree_view" model="ir.ui.view">
+        <field name="name">welding.fugal.form.tree</field>
+        <field name="model">z_welding.fugal.form</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_fugal_form_form_view" model="ir.ui.view">
+        <field name="name">welding.fugal.form.form</field>
+        <field name="model">z_welding.fugal.form</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Arc Type Views -->
+    <record id="welding_arc_type_tree_view" model="ir.ui.view">
+        <field name="name">welding.arc.type.tree</field>
+        <field name="model">z_welding.arc.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="z_abbreviation"/>
+                <field name="name"/>
+                <field name="display_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_arc_type_form_view" model="ir.ui.view">
+        <field name="name">welding.arc.type.form</field>
+        <field name="model">z_welding.arc.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_abbreviation"/>
+                        <field name="display_name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Position ISO 6947 Views -->
+    <record id="welding_position_iso6947_tree_view" model="ir.ui.view">
+        <field name="name">welding.position.iso6947.tree</field>
+        <field name="model">z_welding.position.iso6947</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="z_abbreviation"/>
+                <field name="name"/>
+                <field name="display_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_position_iso6947_form_view" model="ir.ui.view">
+        <field name="name">welding.position.iso6947.form</field>
+        <field name="model">z_welding.position.iso6947</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_abbreviation"/>
+                        <field name="display_name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Weld Execution Type Views -->
+    <record id="weld_execution_type_tree_view" model="ir.ui.view">
+        <field name="name">weld.execution.type.tree</field>
+        <field name="model">z_weld.execution.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="z_abbreviation"/>
+                <field name="name"/>
+                <field name="z_denotation_en"/>
+                <field name="display_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="weld_execution_type_form_view" model="ir.ui.view">
+        <field name="name">weld.execution.type.form</field>
+        <field name="model">z_weld.execution.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="z_abbreviation"/>
+                        <field name="z_denotation_en"/>
+                        <field name="display_name"/>
+                        <field name="z_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Welding Position ISO 6947 Views -->
+    <record id="welding_position_iso6947_tree_view" model="ir.ui.view">
+        <field name="name">welding.position.iso6947.tree</field>
+        <field name="model">z_welding.position.iso6947</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_abbreviation"/>
+                <field name="display_name"/>
+                <field name="z_description"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_position_iso6947_form_view" model="ir.ui.view">
+        <field name="name">welding.position.iso6947.form</field>
+        <field name="model">z_welding.position.iso6947</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Grunddaten">
+                            <field name="name"/>
+                            <field name="z_abbreviation"/>
+                        </group>
+                        <group string="Beschreibung">
+                            <field name="z_description" nolabel="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="welding_position_iso6947_search_view" model="ir.ui.view">
+        <field name="name">welding.position.iso6947.search</field>
+        <field name="model">z_welding.position.iso6947</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="z_abbreviation"/>
+                <field name="display_name"/>
+                <field name="z_description"/>
+                <group expand="0" string="Group By">
+                    <filter string="Abkürzung" name="group_abbreviation" context="{'group_by': 'z_abbreviation'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Welding Work Sample Views -->
+    <record id="welding_work_sample_tree_view" model="ir.ui.view">
+        <field name="name">welding.work.sample.tree</field>
+        <field name="model">z_welding.work.sample</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="z_employee_id"/>
+                <field name="z_date"/>
+                <field name="z_status"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="welding_work_sample_form_view" model="ir.ui.view">
+        <field name="name">welding.work.sample.form</field>
+        <field name="model">z_welding.work.sample</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Allgemeine Informationen">
+                            <field name="z_employee_id"/>
+                            <field name="z_date"/>
+                            <field name="z_status"/>
+                        </group>
+                        <group string="Beschreibung">
+                            <field name="z_description" nolabel="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="welding_work_sample_search_view" model="ir.ui.view">
+        <field name="name">welding.work.sample.search</field>
+        <field name="model">z_welding.work.sample</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="z_employee_id"/>
+                <field name="z_status"/>
+                <group expand="0" string="Group By">
+                    <filter string="Mitarbeiter" name="group_employee" context="{'group_by': 'z_employee_id'}"/>
+                    <filter string="Status" name="group_status" context="{'group_by': 'z_status'}"/>
+                    <filter string="Datum" name="group_date" context="{'group_by': 'z_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

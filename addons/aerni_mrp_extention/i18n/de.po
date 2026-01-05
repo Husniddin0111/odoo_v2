@@ -1,0 +1,103 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* aerni_mrp_extention
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-18 05:01+0000\n"
+"PO-Revision-Date: 2025-09-18 05:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_form_view_inherit
+msgid "Aerni-Termin"
+msgstr ""
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_form_view_inherit
+msgid "Anlieferung Rohmaterial"
+msgstr ""
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_form_view_inherit
+msgid "Arbeitsplätze"
+msgstr ""
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_form_view_inherit
+msgid "Barcode_ID"
+msgstr ""
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_form_view_inherit
+msgid "Bearbeitung"
+msgstr ""
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_workorder_form_view_inherit
+msgid "Done"
+msgstr "Erledigt"
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_form_view_inherit
+msgid "Empfang Vorbereitet"
+msgstr ""
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_form_view_inherit
+msgid ""
+"Kann in der Fertigungsauftragsübersicht als Spalte eingeblendet werden. "
+"Taucht nicht auf dem ausgedruckten Fertigunsauftrag auf."
+msgstr ""
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_form_view_inherit
+msgid "Kostenstelle"
+msgstr ""
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_form_view_inherit
+msgid "Kostenstellen der Arbeitsplätze"
+msgstr ""
+
+#. module: aerni_mrp_extention
+#: model:ir.model.fields,field_description:aerni_mrp_extention.field_mrp_production__material_delivery
+msgid "Material Delivery"
+msgstr "Anlieferung Datum"
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_form_view_inherit
+msgid "Material gerichtet"
+msgstr ""
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_form_view_inherit
+msgid "Odoo Notiz"
+msgstr ""
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_workorder_form_view_inherit
+msgid "Pause"
+msgstr ""
+
+#. module: aerni_mrp_extention
+#: model:ir.model,name:aerni_mrp_extention.model_mrp_production
+msgid "Production Order"
+msgstr "Fertigungsauftrag"
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_workorder_form_view_inherit
+msgid "Start"
+msgstr ""
+
+#. module: aerni_mrp_extention
+#: model_terms:ir.ui.view,arch_db:aerni_mrp_extention.mrp_production_form_view_inherit
+msgid "Status Anlieferung Rohmaterial"
+msgstr ""

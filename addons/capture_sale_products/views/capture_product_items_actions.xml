@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <!-- 1. Produkt aus CAD-Import erstellen -->
+    <record id="capture_items_action_create_products" model="ir.actions.server">
+      <field name="name">1. Produkt erstellen</field>
+      <field name="model_id" ref="model_capture_product_items"/>
+      <field name="state">code</field>
+      <field name="sequence">1</field>
+      <field name="code"><![CDATA[
+action = records.action_create_products()
+]]></field>
+      <field name="binding_type">action</field>
+      <field name="binding_model_id" ref="model_capture_product_items"/>
+    </record>
+
+    <!-- 2. Zielproduckt für Stückliste füllen -->
+    <!-- <record id="capture_items_action_fill_targets" model="ir.actions.server">
+      <field name="name">2. Zielproduckt für Stückliste füllen</field>
+      <field name="model_id" ref="model_capture_product_items"/>
+      <field name="state">code</field>
+      <field name="sequence">2</field>
+      <field name="code"><![CDATA[
+action = records.action_mass_fill_targets()
+]]></field>
+      <field name="binding_type">action</field>
+      <field name="binding_model_id" ref="model_capture_product_items"/>
+    </record> -->
+
+    <!-- 3. Stücklisten Erstellen -->
+    <record id="capture_items_action_mass_create_boms" model="ir.actions.server">
+      <field name="name">3. Stücklisten Erstellen</field>
+      <field name="model_id" ref="model_capture_product_items"/>
+      <field name="state">code</field>
+      <field name="sequence">3</field>
+      <field name="code"><![CDATA[
+action = records.action_mass_create_boms()
+]]></field>
+      <field name="binding_type">action</field>
+      <field name="binding_model_id" ref="model_capture_product_items"/>
+    </record>
+
+  </data>
+</odoo>

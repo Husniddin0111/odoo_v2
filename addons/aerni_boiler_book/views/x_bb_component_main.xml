@@ -1,0 +1,61 @@
+<odoo>
+    <!-- ===================== Form view===================== -->
+    <record id="default_form_view_fo_f19b4af3-80b9-484b-9253-33ae95544fc9" model="ir.ui.view">
+        <field name="name">Default form view for ir.model(1404)</field>
+        <field name="model">x_bb_component_main</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet string="Baugruppe">
+                    <group col="4">
+                        <field name="x_name"/>
+                        <separator/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ===================== INHERITANCE===================== -->
+    <record id="odoo_studio_default__491a5277-d97b-4f98-8ab0-6b54570eb12b" model="ir.ui.view">
+        <field name="name">x_bb_component_main.form.inherit.chatter</field>
+        <field name="model">x_bb_component_main</field>
+        <field name="priority">99</field>
+        <field name="inherit_id"
+               ref="default_form_view_fo_f19b4af3-80b9-484b-9253-33ae95544fc9"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="after">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!-- ===================== windows action===================== -->
+    <record id="baugruppe_e9cdcdc9-a814-4732-8b41-36d4493a7868" model="ir.actions.act_window">
+        <field name="name">Baugruppe</field>
+        <field name="res_model">x_bb_component_main</field>
+        <field name="view_mode">tree,form</field>
+        <!--        <field name="view_type">form</field>-->
+        <field name="target">current</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Dies ist Ihre neue Aktion.
+            </p>
+            <p>
+                Standardmäßig enthält sie eine Listen- und eine Formularansicht und möglicherweise
+                andere Ansichtstypen, je nachdem, welche Optionen Sie für Ihr Modell gewählt haben.
+            </p>
+            <p>
+                Sie können mit der Anpassung dieser Bildschirme beginnen, indem Sie auf das
+                Studio-Symbol
+                oben rechts klicken (können Sie auch diese Hilfemeldung dort anpassen).
+            </p>
+        </field>
+    </record>
+
+</odoo>

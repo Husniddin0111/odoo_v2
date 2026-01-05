@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Server Action -->
+    <record id="server_action_process_new_message" model="ir.actions.server">
+        <field name="name">Process New Messages</field>
+        <field name="model_id" ref="mail.model_mail_message"/>
+        <field name="state">code</field>
+        <field name="code">message = record
+try:
+    channels = message.channel_ids
+except Exception:
+    channels = False
+if channels:
+    for channel in channels:
+        channel.process_new_message()
+else:
+    try:
+        channel = message.channel_id
+    except Exception:
+        channel = False
+    if channel:
+        channel.process_new_message()</field>
+    </record>
+
+    <!-- Automated Action -->
+    <record id="automated_action_process_new_message" model="base.automation">
+        <field name="name">Process New Messages</field>
+        <field name="model_id" ref="mail.model_mail_message"/>
+        <field name="trigger">on_create</field>
+        <field name="active" eval="True"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('external_api_connector.server_action_process_new_message')])]"/>
+    </record>
+</odoo>

@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- FA Workshop Report Template - Improved Layout -->
+    <template id="report_fertigungsauftrag_w">
+        <t t-name="fa_workshop_reports.report_fertigungsauftrag_w">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page" style="line-height: 1.2; font-size: 11px;">
+                            <h2 style="font-size: 36px; margin-bottom: 8px;"><t t-esc="'Fertigungsauftrag Werkstatt ' + str(doc.name)"/></h2>
+                            
+                            <div class="g-0" style="text-align:left; margin-left:0; padding-left: 0;">
+                                <div class="row">
+                                    <!-- Left Column: Customer Data -->
+                                    <div class="col-6">
+                                        <strong>Kundendaten</strong><br/>
+                                        <div class="row" t-if="doc.x_studio_verkaufsauftrag and doc.x_studio_verkaufsauftrag.partner_id and doc.x_studio_verkaufsauftrag.partner_id.parent_id">
+                                            <div class="col-5">Adresse</div>
+                                            <div class="col-7">
+                                                <span t-esc="doc.x_studio_verkaufsauftrag.partner_id.parent_id.name"/>
+                                            </div>
+                                        </div>
+                                        <div class="row" t-if="doc.x_studio_verkaufsauftrag and doc.x_studio_verkaufsauftrag.partner_id">
+                                            <div class="col-5">Kontaktperson</div>
+                                            <div class="col-7">
+                                                <span t-esc="doc.x_studio_verkaufsauftrag.partner_id.name"/>
+                                            </div>
+                                        </div>
+                                        <div class="row" t-if="doc.x_studio_verkaufsauftrag and doc.x_studio_verkaufsauftrag.partner_id and doc.x_studio_verkaufsauftrag.partner_id.phone">
+                                            <div class="col-5">Telefon</div>
+                                            <div class="col-7">
+                                                <span t-esc="doc.x_studio_verkaufsauftrag.partner_id.phone"/>
+                                            </div>
+                                        </div>
+                                        <div class="row" t-if="doc.x_studio_verkaufsauftrag">
+                                            <div class="col-5">Kundenreferenz</div>
+                                            <div class="col-7">
+                                                <t t-if="doc.x_studio_verkaufsauftrag.x_studio_betreffend" t-esc="doc.x_studio_verkaufsauftrag.x_studio_betreffend"/>
+                                                <t t-if="doc.x_studio_verkaufsauftrag.x_studio_betreffend and doc.x_studio_verkaufsauftrag.client_order_ref"><br/></t>
+                                                <t t-if="doc.x_studio_verkaufsauftrag.client_order_ref" t-esc="doc.x_studio_verkaufsauftrag.client_order_ref"/>
+                                            </div>
+                                        </div>
+                                        <br/>
+                                        <strong>Aerni AG</strong><br/>
+                                        <div class="row">
+                                            <div class="col-5">Projektleiter</div>
+                                            <div class="col-7" t-if="doc.x_studio_verkaufsauftrag and doc.x_studio_verkaufsauftrag.user_id">
+                                                <span t-esc="doc.x_studio_verkaufsauftrag.user_id.name"/>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-5">Controlling</div>
+                                            <div class="col-5">
+                                                <br/>
+                                                <div style="border-bottom: 1px solid black;width:60%;"/>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-5">Schweisser</div>
+                                            <div class="col-5">
+                                                <br/>
+                                                <div style="border-bottom: 1px solid black;width:60%;"/>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Column: Barcode and Order Details -->
+                                    <div class="col-6">
+                                        <t t-if="doc.x_studio_barcode_id">
+                                            <t t-set="link" t-value="str('/web/image/')+str(doc.x_studio_barcode_id)"/>
+                                            <p><img t-att-src="link"/></p>
+                                        </t>
+                                        <strong>Auftrags-Details</strong><br/>
+                                        <div class="row">
+                                            <div class="col-5">Auftrags-Nr.</div>
+                                            <div class="col-7" t-if="doc.origin">
+                                                <span t-esc="doc.origin"/>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-5">Zeichnungs-Nr.</div>
+                                            <div class="col-7" t-if="doc.product_id.x_studio_zeichnungsnummer">
+                                                <t t-esc="str(doc.product_id.x_studio_zeichnungsnummer)"/>
+                                                <t t-if="doc.product_id.x_studio_indexnummer" t-esc="' / ' + str(doc.product_id.x_studio_indexnummer)"/>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-5">Objekt</div>
+                                            <div class="col-7" t-if="doc.product_id.name">
+                                                <span t-esc="doc.product_id.name"/>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-5">Artikelnummer</div>
+                                            <div class="col-7" t-if="doc.product_id.default_code">
+                                                <span t-esc="doc.product_id.default_code"/>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-5">Menge</div>
+                                            <div class="col-7" t-if="doc.product_qty">
+                                                <span t-esc="doc.product_qty"/>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-5">Vorgabezeit</div>
+                                            <div class="col-7" t-if="doc.x_studio_soll_zeith and doc.x_studio_soll_zeith > 0">
+                                                <span t-esc="str(doc.x_studio_soll_zeith) + ' Stunden'"/>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-5">Liefertermin b.</div>
+                                            <div class="col-7" t-if="doc.x_date_deadline">
+                                                <span t-field="doc.x_date_deadline" t-options='{"widget": "datetime"}'/>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-5">Anzahl Mitarbeiter</div>
+                                            <div class="col-5">
+                                                <br/>
+                                                <div style="border-bottom: 1px solid black;width:60%;"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- Target Times per Work Order -->
+                            <div style="border-bottom: 2px solid black;"/>
+                            <strong>Arbeitsaufträge mit Sollzeiten</strong><br/>
+                            <t t-if="doc.workorder_ids">
+                                <table class="table table-sm o_main_table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:15%; text-align:center;">Nr.</th>
+                                            <th style="width:70%; text-align:left;">Auszuführende Arbeiten</th>
+                                            <th style="width:15%; text-align:center;">Sollzeit (h)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody style="font-size:10px;">
+                                        <t t-set="count" t-value="1"/>
+                                        <t t-foreach="doc.workorder_ids" t-as="workorder">
+                                            <t t-if="'Material rüsten' not in workorder.name">
+                                                <tr>
+                                                    <td style="text-align: center;">
+                                                        <span t-esc="str(count) + '.)'"/>
+                                                    </td>
+                                                    <td>
+                                                        <span t-esc="workorder.name"/>
+                                                    </td>
+                                                    <td style="text-align: center;">
+                                                        <span t-esc="workorder.x_target_time_h if workorder.x_target_time_h else '—'"/>
+                                                    </td>
+                                                </tr>
+                                                <t t-set="count" t-value="count + 1"/>
+                                            </t>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <p style="font-style: italic; color: #666;">Keine Arbeitsaufträge gefunden.</p>
+                            </t>
+
+                            <!-- Bemerkungen Section -->
+                            <div style="border-bottom: 2px solid black;"/>
+                            <strong>Bemerkungen:</strong><br/>
+                            <div style="margin: 8px 0; min-height: 30px; font-size: 10px;">
+                                <!-- Space for manual remarks -->
+                            </div>
+
+                            <!-- Inspection Table with SVTI Compliance -->
+                            <div style="border-bottom: 2px solid black;"/>
+                            <strong>Prüfung</strong><br/>
+                            <table class="table table-sm o_main_table">
+                                <col style="border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                <col style="border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                <col style="border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                <col style="border-right: 1px solid silver; border-bottom: 1px solid silver"/>
+                                <col style="border-bottom: 1px solid silver"/>
+                                <thead>
+                                    <th style="width:40%;text-align:left;">Prüfschritt</th>
+                                    <th style="width:12%;text-align:left;">Datum</th>
+                                    <th style="width:20%;text-align:left;">Name</th>
+                                    <th style="width:13%;text-align:left;">Visum</th>
+                                    <th style="width:15%;text-align:center;">Erledigt</th>
+                                </thead>
+                                <tbody style="font-size:10px;border: 1px solid silver;">
+                                    <tr><td>Material-Eingangskontrolle</td><td/><td/><td/><td style="text-align:center;">❒</td></tr>
+                                    <tr><td>Material-Atteste kontrollieren</td><td/><td/><td/><td style="text-align:center;">❒</td></tr>
+                                    <tr><td>Masskontrolle nach dem Anzeichnen</td><td/><td/><td/><td style="text-align:center;">❒</td></tr>
+                                    <tr><td>Schweissen der Baugruppe gemäss WPS-Ordner Nr. 6</td><td/><td/><td/><td style="text-align:center;">❒</td></tr>
+                                    <tr><td>Masskontrolle nach dem Schweissen</td><td/><td/><td/><td style="text-align:center;">❒</td></tr>
+                                    <tr><td>PT-Prüfung (Farbeindringprüfung) extern, Protokoll Nr.</td><td/><td/><td/><td style="text-align:center;">❒</td></tr>
+                                    <tr><td>MT-Prüfung (Magnetpulverprüfung) extern, Protokoll Nr.</td><td/><td/><td/><td style="text-align:center;">❒</td></tr>
+                                    <tr><td>RT-Prüfung (Röntgenprüfung) extern, Protokoll Nr.</td><td/><td/><td/><td style="text-align:center;">❒</td></tr>
+                                    <tr><td>UT-Prüfung (Ultraschallprüfung) extern, Protokoll Nr.</td><td/><td/><td/><td style="text-align:center;">❒</td></tr>
+                                    <tr><td>VT-Prüfung (Sichtprüfung), Protokoll Nr.</td><td/><td/><td/><td style="text-align:center;">❒</td></tr>
+                                    <tr><td>VT-Prüfung (Sichtprüfung) ohne Protokoll</td><td/><td/><td/><td style="text-align:center;">❒</td></tr>
+                                    <tr><td>Druckprobe, Protokoll Nr.</td><td/><td/><td/><td style="text-align:center;">❒</td></tr>
+                                    <tr><td>Auswärts-Operationen (Lackieren, Verzinken, Härten, etc.)</td><td/><td/><td/><td style="text-align:center;">❒</td></tr>
+                                    <tr><td>Versandbereitschaft, Ausgangskontrolle</td><td/><td/><td/><td style="text-align:center;">❒</td></tr>
+                                </tbody>
+                            </table>
+
+                            <!-- BOM Components -->
+                            <div style="border-bottom: 2px solid black;"/>
+                            <strong>Komponenten (Stückliste)</strong><br/>
+                            <t t-if="doc.move_raw_ids">
+                                <table class="table table-sm o_main_table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:30%; text-align:left;">Komponenten</th>
+                                            <th style="width:18%; text-align:left;">Zeichnungs-Nr.</th>
+                                            <th style="width:15%; text-align:left;">Odoo Art. No.</th>
+                                            <th style="width:15%; text-align:left;">Lieferant</th>
+                                            <th style="width:12%; text-align:left;">Datum</th>
+                                            <th style="width:10%; text-align:center;">Menge</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody style="font-size:10px;">
+                                        <t t-set="count" t-value="1"/>
+                                        <t t-foreach="doc.move_raw_ids" t-as="move">
+                                            <tr>
+                                                <td><span t-esc="str(count) + '.) ' + move.product_id.name if move.product_id else '—'"/></td>
+                                                <td>
+                                                    <t t-if="move.product_id.x_studio_zeichnungsnummer">
+                                                        <t t-esc="str(move.product_id.x_studio_zeichnungsnummer)"/>
+                                                        <t t-if="move.product_id.x_studio_indexnummer" t-esc="' / ' + str(move.product_id.x_studio_indexnummer)"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span t-esc="'—'"/>
+                                                    </t>
+                                                </td>
+                                                <td><span t-esc="move.product_id.default_code if move.product_id and move.product_id.default_code else '—'"/></td>
+                                                <td>
+                                                    <t t-if="move.x_studio_lieferant">
+                                                        <t t-esc="move.x_studio_lieferant"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span t-esc="'—'"/>
+                                                    </t>
+                                                </td>
+                                                <td>
+                                                    <t t-if="move.x_studio_anlieferungsdatum">
+                                                        <t t-esc="move.x_studio_anlieferungsdatum"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span t-esc="'—'"/>
+                                                    </t>
+                                                </td>
+                                                <td style="text-align: center;"><span t-esc="move.product_uom_qty if move.product_uom_qty else '—'"/></td>
+                                            </tr>
+                                            <t t-set="count" t-value="count + 1"/>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <p style="font-style: italic; color: #666;">Keine Stückliste gefunden.</p>
+                            </t>
+
+                            <!-- Mandatory Work Steps Section - COMMENTED OUT (Duplicate content) -->
+                            <!--
+                            <div style="border-bottom: 2px solid black;"/>
+                            <strong>Pflichtarbeitsgänge (individuell anpassbar)</strong><br/>
+                            <div style="margin: 8px 0;">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <table class="table table-sm">
+                                            <tr><td><span class="checkbox"/>Material-Eingangskontrolle</td></tr>
+                                            <tr><td><span class="checkbox"/>Masskontrolle nach dem Anzeichnen</td></tr>
+                                            <tr><td><span class="checkbox"/>Schweissen gemäss WPS</td></tr>
+                                            <tr><td><span class="checkbox"/>Masskontrolle nach dem Schweissen</td></tr>
+                                            <tr><td><span class="checkbox"/>PT-Prüfung (extern)</td></tr>
+                                            <tr><td><span class="checkbox"/>MT-Prüfung (extern)</td></tr>
+                                            <tr><td><span class="checkbox"/>RT-Prüfung (extern)</td></tr>
+                                        </table>
+                                    </div>
+                                    <div class="col-6">
+                                        <table class="table table-sm">
+                                            <tr><td><span class="checkbox"/>UT-Prüfung (extern)</td></tr>
+                                            <tr><td><span class="checkbox"/>VT-Prüfung</td></tr>
+                                            <tr><td><span class="checkbox"/>Druckprobe</td></tr>
+                                            <tr><td><span class="checkbox"/>Auswärts-Operationen</td></tr>
+                                            <tr><td><span class="checkbox"/>Versandbereitschaft</td></tr>
+                                            <tr><td><span class="checkbox"/>Werkstoffzeugnis 3.1</td></tr>
+                                            <tr><td><span class="checkbox"/>Kennzeichnung nach MP2305</td></tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            -->
+
+                            <!-- Signature Section -->
+                            <div style="border-bottom: 2px solid black;"/>
+                            <table class="table table-sm o_main_table">
+                                <div class="g-0" style="text-align:left; margin-left:0; padding-left: 0;">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <strong>Datum</strong><br/>
+                                            <div style="border-bottom: 1px solid black;width:60%; margin-top: 5px;"/>
+                                        </div>
+                                        <div class="col-6">
+                                            <strong>Verantwortlich</strong><br/>
+                                            <div style="border-bottom: 1px solid black;width:60%; margin-top: 5px;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </table>
+
+                            <!-- Repeated Title at End -->
+                            <div style="margin-top: 30px; page-break-before: avoid;">
+                                <h2 style="font-size: 36px; margin-bottom: 8px;"><t t-esc="'Fertigungsauftrag Werkstatt ' + str(doc.name)"/></h2>
+                            </div>
+
+                            <style>
+                                table tr{
+                                    border-left:hidden !important;
+                                    border-right:hidden !important;
+                                }
+                                p {
+                                    margin: 0em;
+                                }
+                            </style>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

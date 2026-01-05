@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="welding_conformity.SignatureWidget" owl="1">
+        <div class="o_signature_widget">
+            <div class="signature_area" style="border: 2px solid #ccc; border-radius: 5px; padding: 10px; background: #f9f9f9;">
+                <div style="margin-bottom: 10px;">
+                    <strong>Digitale Signatur:</strong>
+                </div>
+                <canvas t-ref="signature_canvas" style="border: 1px solid #ddd; background: white; cursor: crosshair;"></canvas>
+                <div style="margin-top: 10px;">
+                    <button type="button" class="btn btn-secondary btn-sm" t-on-click="clearSignature">
+                        <i class="fa fa-eraser"/> Löschen
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm ml-2" t-on-click="saveSignature">
+                        <i class="fa fa-check"/> Signatur speichern
+                    </button>
+                </div>
+                <div style="margin-top: 5px;">
+                    <small class="text-muted">Zeichnen Sie Ihre Signatur mit der Maus oder dem Finger</small>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
